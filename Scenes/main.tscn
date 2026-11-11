@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://jccnashu7h5r"]
+
+[ext_resource type="Texture2D" uid="uid://dy78qtwysl24q" path="res://Assets/Sky_Day_BlueSky_Equirect.png" id="1_8gbba"]
+[ext_resource type="PackedScene" uid="uid://gh6w3gkuhnf7" path="res://Scenes/forest_gray_box.tscn" id="2_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://Scenes/proto_controller.tscn" id="3_kry3j"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_37xuy"]
+panorama = ExtResource("1_8gbba")
+
+[sub_resource type="Sky" id="Sky_21xkr"]
+sky_material = SubResource("PanoramaSkyMaterial_37xuy")
+
+[sub_resource type="Environment" id="Environment_6bp64"]
+background_mode = 2
+sky = SubResource("Sky_21xkr")
+glow_enabled = true
+
+[node name="Main" type="Node3D" unique_id=887948926]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=141184019]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+light_color = Color(1, 0.96736616, 0.7778915, 1)
+light_energy = 3.1
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1889934298]
+environment = SubResource("Environment_6bp64")
+
+[node name="Forest-GrayBox" parent="." unique_id=214404312 instance=ExtResource("2_jjvhh")]
+
+[node name="ProtoController" parent="." unique_id=209029593 instance=ExtResource("3_kry3j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4320307, 0.6290674, 1.5517414)

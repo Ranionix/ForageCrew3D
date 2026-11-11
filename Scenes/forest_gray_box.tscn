@@ -1,0 +1,2911 @@
+[gd_scene format=3 uid="uid://gh6w3gkuhnf7"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_0y7bb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u0axm"]
+size = Vector3(100, 1, 80)
+
+[sub_resource type="BoxMesh" id="BoxMesh_08o2g"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0y7bb"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0y7bb"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_0y7bb"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_0y7bb"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_0y7bb"]
+
+[node name="Forest-GrayBox" type="Node3D" unique_id=214404312]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=492452448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3661089, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=533946556]
+transform = Transform3D(99.37201, 0, 0, 0, 1, 0, 0, 0, 79.976166, 0, 0, 0)
+mesh = SubResource("BoxMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1237292963]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+shape = SubResource("BoxShape3D_u0axm")
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="." unique_id=410448537]
+transform = Transform3D(3.7127767, 0, 0, 0, 0.81292623, 0, 0, 0, 1, 0, 0.77385545, -3.7614498)
+mesh = SubResource("BoxMesh_08o2g")
+
+[node name="Trees" type="Node3D" parent="." unique_id=1823731576]
+
+[node name="TreePack" type="Node3D" parent="Trees" unique_id=323938876]
+
+[node name="Tree" type="Node3D" parent="Trees/TreePack" unique_id=515105233]
+transform = Transform3D(0.47529593, 0, 0.879826, 0, 1, 0, -0.879826, 0, 0.47529593, 6.916086, 0, 3.1027489)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack/Tree" unique_id=515283218]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack/Tree/Log" unique_id=1916251258]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack/Tree" unique_id=1030806284]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack/Tree" unique_id=1318812900]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack/Tree" unique_id=1761921925]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack/Tree" unique_id=785938981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree2" type="Node3D" parent="Trees/TreePack" unique_id=1805753438]
+transform = Transform3D(0.8743817, 0, -0.4852387, 0, 1, 0, 0.4852387, 0, 0.8743817, 7.5613217, 0, 1.7355685)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack/Tree2" unique_id=310978396]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack/Tree2/Log" unique_id=1268952474]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack/Tree2" unique_id=150801025]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack/Tree2" unique_id=736515165]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack/Tree2" unique_id=1244568912]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack/Tree2" unique_id=2126268777]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree3" type="Node3D" parent="Trees/TreePack" unique_id=550392526]
+transform = Transform3D(0.6275271, 0, 0.7785947, 0, 1, 0, -0.7785947, 0, 0.6275271, 3.5286293, 0, -1.2017803)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack/Tree3" unique_id=1094698821]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack/Tree3/Log" unique_id=2026324153]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack/Tree3" unique_id=264678068]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack/Tree3" unique_id=1333075503]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack/Tree3" unique_id=1610047234]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack/Tree3" unique_id=1593363358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree4" type="Node3D" parent="Trees/TreePack" unique_id=2107970175]
+transform = Transform3D(0.11691291, 0, 0.9931422, 0, 1, 0, -0.9931422, 0, 0.11691291, 11.555998, 0, 0)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack/Tree4" unique_id=348964387]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack/Tree4/Log" unique_id=172146113]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack/Tree4" unique_id=1913960581]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack/Tree4" unique_id=1396470237]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack/Tree4" unique_id=321713299]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack/Tree4" unique_id=1812448724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree5" type="Node3D" parent="Trees/TreePack" unique_id=1874043047]
+transform = Transform3D(0.57943, 0, 0.81502205, 0, 1, 0, -0.81502205, 0, 0.57943, 2.3553412, 0, 5.183753)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack/Tree5" unique_id=290129308]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack/Tree5/Log" unique_id=1383081125]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack/Tree5" unique_id=1483570661]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack/Tree5" unique_id=127649079]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack/Tree5" unique_id=1208032311]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack/Tree5" unique_id=832457869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree6" type="Node3D" parent="Trees/TreePack" unique_id=1500820076]
+transform = Transform3D(0.5170891, 0, -0.8559316, 0, 1, 0, 0.8559316, 0, 0.5170891, 15.248594, 0, 7.924526)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack/Tree6" unique_id=35893140]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack/Tree6/Log" unique_id=1299029184]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack/Tree6" unique_id=244648683]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack/Tree6" unique_id=23635149]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack/Tree6" unique_id=1381336556]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack/Tree6" unique_id=879810052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree7" type="Node3D" parent="Trees/TreePack" unique_id=64875222]
+transform = Transform3D(0.9560592, 0, 0.29317364, 0, 1, 0, -0.29317364, 0, 0.9560592, 4.86549, 0, 10.452383)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack/Tree7" unique_id=830347112]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack/Tree7/Log" unique_id=550962869]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack/Tree7" unique_id=2030835172]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack/Tree7" unique_id=1723334279]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack/Tree7" unique_id=2059628962]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack/Tree7" unique_id=1526720444]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree8" type="Node3D" parent="Trees/TreePack" unique_id=1320188170]
+transform = Transform3D(0.6890572, 0, 0.72470695, 0, 1, 0, -0.72470695, 0, 0.6890572, -0.7307441, 0, 10.452383)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack/Tree8" unique_id=651261406]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack/Tree8/Log" unique_id=1293743669]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack/Tree8" unique_id=1711248414]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack/Tree8" unique_id=972493095]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack/Tree8" unique_id=1579371938]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack/Tree8" unique_id=702565171]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree9" type="Node3D" parent="Trees/TreePack" unique_id=361376334]
+transform = Transform3D(0.6895893, 0, -0.7242006, 0, 1, 0, 0.7242006, 0, 0.6895893, -0.7307441, 0, -2.8203936)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack/Tree9" unique_id=142265383]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack/Tree9/Log" unique_id=1161065739]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack/Tree9" unique_id=554986059]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack/Tree9" unique_id=1720300194]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack/Tree9" unique_id=1920029583]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack/Tree9" unique_id=817755637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree10" type="Node3D" parent="Trees/TreePack" unique_id=1461785018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.744583, 0, 4.807232)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack/Tree10" unique_id=2074747756]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack/Tree10/Log" unique_id=1108130129]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack/Tree10" unique_id=952323809]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack/Tree10" unique_id=1561683905]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack/Tree10" unique_id=697763626]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack/Tree10" unique_id=1470068114]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="TreePack2" type="Node3D" parent="Trees" unique_id=781218450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.668795, 0, 0)
+
+[node name="Tree" type="Node3D" parent="Trees/TreePack2" unique_id=529685404]
+transform = Transform3D(0.47529593, 0, 0.879826, 0, 1, 0, -0.879826, 0, 0.47529593, 6.916086, 0, 3.1027489)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack2/Tree" unique_id=200686400]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack2/Tree/Log" unique_id=1571396514]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack2/Tree" unique_id=1644630530]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack2/Tree" unique_id=2037987387]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack2/Tree" unique_id=1870695751]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack2/Tree" unique_id=12162281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree2" type="Node3D" parent="Trees/TreePack2" unique_id=681562105]
+transform = Transform3D(0.8743817, 0, -0.4852387, 0, 1, 0, 0.4852387, 0, 0.8743817, 7.5613217, 0, 1.7355685)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack2/Tree2" unique_id=1809611601]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack2/Tree2/Log" unique_id=1279937654]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack2/Tree2" unique_id=652489126]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack2/Tree2" unique_id=768284720]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack2/Tree2" unique_id=1926204558]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack2/Tree2" unique_id=1053929745]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree3" type="Node3D" parent="Trees/TreePack2" unique_id=256919457]
+transform = Transform3D(0.6275271, 0, 0.7785947, 0, 1, 0, -0.7785947, 0, 0.6275271, 3.5286293, 0, -1.2017803)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack2/Tree3" unique_id=1583544816]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack2/Tree3/Log" unique_id=2062754427]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack2/Tree3" unique_id=1120430682]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack2/Tree3" unique_id=2039087741]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack2/Tree3" unique_id=1822588419]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack2/Tree3" unique_id=1080180571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree4" type="Node3D" parent="Trees/TreePack2" unique_id=749836902]
+transform = Transform3D(0.11691291, 0, 0.9931422, 0, 1, 0, -0.9931422, 0, 0.11691291, 11.555998, 0, 0)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack2/Tree4" unique_id=2086431029]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack2/Tree4/Log" unique_id=1210947848]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack2/Tree4" unique_id=1044173839]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack2/Tree4" unique_id=259425257]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack2/Tree4" unique_id=419495450]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack2/Tree4" unique_id=1334048829]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree5" type="Node3D" parent="Trees/TreePack2" unique_id=39516923]
+transform = Transform3D(0.57943, 0, 0.81502205, 0, 1, 0, -0.81502205, 0, 0.57943, 2.3553412, 0, 5.183753)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack2/Tree5" unique_id=430650475]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack2/Tree5/Log" unique_id=1113607256]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack2/Tree5" unique_id=601859108]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack2/Tree5" unique_id=849209505]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack2/Tree5" unique_id=470499552]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack2/Tree5" unique_id=1341416362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree6" type="Node3D" parent="Trees/TreePack2" unique_id=649008325]
+transform = Transform3D(0.5170891, 0, -0.8559316, 0, 1, 0, 0.8559316, 0, 0.5170891, 15.248594, 0, 7.924526)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack2/Tree6" unique_id=951308139]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack2/Tree6/Log" unique_id=332344511]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack2/Tree6" unique_id=1378688097]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack2/Tree6" unique_id=226224155]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack2/Tree6" unique_id=1395531194]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack2/Tree6" unique_id=373144897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree7" type="Node3D" parent="Trees/TreePack2" unique_id=1440364332]
+transform = Transform3D(0.9560592, 0, 0.29317364, 0, 1, 0, -0.29317364, 0, 0.9560592, 4.86549, 0, 10.452383)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack2/Tree7" unique_id=369192808]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack2/Tree7/Log" unique_id=1511151239]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack2/Tree7" unique_id=72139153]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack2/Tree7" unique_id=952148393]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack2/Tree7" unique_id=1245854285]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack2/Tree7" unique_id=164806718]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree8" type="Node3D" parent="Trees/TreePack2" unique_id=2138534129]
+transform = Transform3D(0.6890572, 0, 0.72470695, 0, 1, 0, -0.72470695, 0, 0.6890572, -0.7307441, 0, 10.452383)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack2/Tree8" unique_id=1487360870]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack2/Tree8/Log" unique_id=1919572166]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack2/Tree8" unique_id=462734978]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack2/Tree8" unique_id=941639391]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack2/Tree8" unique_id=1564340392]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack2/Tree8" unique_id=1138474318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree9" type="Node3D" parent="Trees/TreePack2" unique_id=973945821]
+transform = Transform3D(0.6895893, 0, -0.7242006, 0, 1, 0, 0.7242006, 0, 0.6895893, -0.7307441, 0, -2.8203936)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack2/Tree9" unique_id=390413094]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack2/Tree9/Log" unique_id=2048884806]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack2/Tree9" unique_id=1153202427]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack2/Tree9" unique_id=829959136]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack2/Tree9" unique_id=2004688998]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack2/Tree9" unique_id=1387426491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree10" type="Node3D" parent="Trees/TreePack2" unique_id=1674917916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.744583, 0, 4.807232)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack2/Tree10" unique_id=2026060645]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack2/Tree10/Log" unique_id=842280770]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack2/Tree10" unique_id=1579099193]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack2/Tree10" unique_id=537210458]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack2/Tree10" unique_id=1971453432]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack2/Tree10" unique_id=1688065374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="TreePack3" type="Node3D" parent="Trees" unique_id=1233995142]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.668795, 0, -12.1679535)
+
+[node name="Tree" type="Node3D" parent="Trees/TreePack3" unique_id=307380077]
+transform = Transform3D(0.47529593, 0, 0.879826, 0, 1, 0, -0.879826, 0, 0.47529593, 6.916086, 0, 3.1027489)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack3/Tree" unique_id=2037689870]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack3/Tree/Log" unique_id=1865192050]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack3/Tree" unique_id=870106807]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack3/Tree" unique_id=888346399]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack3/Tree" unique_id=897347951]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack3/Tree" unique_id=1416445166]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree2" type="Node3D" parent="Trees/TreePack3" unique_id=119658721]
+transform = Transform3D(0.8743817, 0, -0.4852387, 0, 1, 0, 0.4852387, 0, 0.8743817, 7.5613217, 0, 1.7355685)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack3/Tree2" unique_id=311432707]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack3/Tree2/Log" unique_id=264068244]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack3/Tree2" unique_id=470172098]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack3/Tree2" unique_id=591169231]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack3/Tree2" unique_id=384147570]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack3/Tree2" unique_id=1615999662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree3" type="Node3D" parent="Trees/TreePack3" unique_id=1477955993]
+transform = Transform3D(0.6275271, 0, 0.7785947, 0, 1, 0, -0.7785947, 0, 0.6275271, 3.5286293, 0, -1.2017803)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack3/Tree3" unique_id=1568892605]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack3/Tree3/Log" unique_id=899889238]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack3/Tree3" unique_id=1739382146]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack3/Tree3" unique_id=812241571]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack3/Tree3" unique_id=1673655355]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack3/Tree3" unique_id=1794962484]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree4" type="Node3D" parent="Trees/TreePack3" unique_id=1414893629]
+transform = Transform3D(0.11691291, 0, 0.9931422, 0, 1, 0, -0.9931422, 0, 0.11691291, 11.555998, 0, 0)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack3/Tree4" unique_id=896377507]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack3/Tree4/Log" unique_id=586740118]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack3/Tree4" unique_id=1346337142]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack3/Tree4" unique_id=493722353]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack3/Tree4" unique_id=747228257]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack3/Tree4" unique_id=675545317]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree5" type="Node3D" parent="Trees/TreePack3" unique_id=2061235615]
+transform = Transform3D(0.57943, 0, 0.81502205, 0, 1, 0, -0.81502205, 0, 0.57943, 2.3553412, 0, 5.183753)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack3/Tree5" unique_id=301198816]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack3/Tree5/Log" unique_id=219151004]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack3/Tree5" unique_id=1140213959]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack3/Tree5" unique_id=1925996401]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack3/Tree5" unique_id=1908366817]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack3/Tree5" unique_id=685774388]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree6" type="Node3D" parent="Trees/TreePack3" unique_id=1307733698]
+transform = Transform3D(0.5170891, 0, -0.8559316, 0, 1, 0, 0.8559316, 0, 0.5170891, 15.248594, 0, 7.924526)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack3/Tree6" unique_id=1258378476]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack3/Tree6/Log" unique_id=1141792068]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack3/Tree6" unique_id=1668888475]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack3/Tree6" unique_id=624572639]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack3/Tree6" unique_id=1992347872]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack3/Tree6" unique_id=1603499535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree7" type="Node3D" parent="Trees/TreePack3" unique_id=294296809]
+transform = Transform3D(0.9560592, 0, 0.29317364, 0, 1, 0, -0.29317364, 0, 0.9560592, 4.86549, 0, 10.452383)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack3/Tree7" unique_id=2031646717]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack3/Tree7/Log" unique_id=1906140545]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack3/Tree7" unique_id=1574358553]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack3/Tree7" unique_id=606179469]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack3/Tree7" unique_id=527636472]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack3/Tree7" unique_id=766563049]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree8" type="Node3D" parent="Trees/TreePack3" unique_id=1791203460]
+transform = Transform3D(0.6890572, 0, 0.72470695, 0, 1, 0, -0.72470695, 0, 0.6890572, -0.7307441, 0, 10.452383)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack3/Tree8" unique_id=1468332602]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack3/Tree8/Log" unique_id=1237248514]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack3/Tree8" unique_id=402961216]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack3/Tree8" unique_id=1092124001]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack3/Tree8" unique_id=1240171152]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack3/Tree8" unique_id=2049278012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree9" type="Node3D" parent="Trees/TreePack3" unique_id=1456287099]
+transform = Transform3D(0.6895893, 0, -0.7242006, 0, 1, 0, 0.7242006, 0, 0.6895893, -0.7307441, 0, -2.8203936)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack3/Tree9" unique_id=1228546922]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack3/Tree9/Log" unique_id=670974652]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack3/Tree9" unique_id=179649613]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack3/Tree9" unique_id=1486067562]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack3/Tree9" unique_id=1024466909]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack3/Tree9" unique_id=488069064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree10" type="Node3D" parent="Trees/TreePack3" unique_id=1893369633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.744583, 0, 4.807232)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack3/Tree10" unique_id=479480074]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack3/Tree10/Log" unique_id=774664128]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack3/Tree10" unique_id=401927580]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack3/Tree10" unique_id=1331925676]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack3/Tree10" unique_id=513742735]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack3/Tree10" unique_id=817644015]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="TreePack4" type="Node3D" parent="Trees" unique_id=1227162657]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.13615, 0, -12.1679535)
+
+[node name="Tree" type="Node3D" parent="Trees/TreePack4" unique_id=201466933]
+transform = Transform3D(0.47529593, 0, 0.879826, 0, 1, 0, -0.879826, 0, 0.47529593, 6.916086, 0, 3.1027489)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack4/Tree" unique_id=1019888622]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack4/Tree/Log" unique_id=2043114930]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack4/Tree" unique_id=227798907]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack4/Tree" unique_id=505334419]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack4/Tree" unique_id=1075446675]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack4/Tree" unique_id=136817466]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree2" type="Node3D" parent="Trees/TreePack4" unique_id=774022047]
+transform = Transform3D(0.8743817, 0, -0.4852387, 0, 1, 0, 0.4852387, 0, 0.8743817, 7.5613217, 0, 1.7355685)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack4/Tree2" unique_id=13046072]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack4/Tree2/Log" unique_id=58104425]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack4/Tree2" unique_id=1217336270]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack4/Tree2" unique_id=1758219441]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack4/Tree2" unique_id=2022711566]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack4/Tree2" unique_id=1289870695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree3" type="Node3D" parent="Trees/TreePack4" unique_id=1633028187]
+transform = Transform3D(0.6275271, 0, 0.7785947, 0, 1, 0, -0.7785947, 0, 0.6275271, 3.5286293, 0, -1.2017803)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack4/Tree3" unique_id=1542745729]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack4/Tree3/Log" unique_id=1369490482]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack4/Tree3" unique_id=329231845]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack4/Tree3" unique_id=594407658]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack4/Tree3" unique_id=100692924]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack4/Tree3" unique_id=45355489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree4" type="Node3D" parent="Trees/TreePack4" unique_id=844167003]
+transform = Transform3D(0.11691291, 0, 0.9931422, 0, 1, 0, -0.9931422, 0, 0.11691291, 11.555998, 0, 0)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack4/Tree4" unique_id=1122213276]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack4/Tree4/Log" unique_id=582827437]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack4/Tree4" unique_id=799597185]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack4/Tree4" unique_id=29598547]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack4/Tree4" unique_id=97962510]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack4/Tree4" unique_id=892233262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree5" type="Node3D" parent="Trees/TreePack4" unique_id=212916319]
+transform = Transform3D(0.57943, 0, 0.81502205, 0, 1, 0, -0.81502205, 0, 0.57943, 2.3553412, 0, 5.183753)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack4/Tree5" unique_id=902698780]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack4/Tree5/Log" unique_id=595099154]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack4/Tree5" unique_id=166136444]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack4/Tree5" unique_id=1721995140]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack4/Tree5" unique_id=411672030]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack4/Tree5" unique_id=1746204370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree6" type="Node3D" parent="Trees/TreePack4" unique_id=1046279124]
+transform = Transform3D(0.5170891, 0, -0.8559316, 0, 1, 0, 0.8559316, 0, 0.5170891, 15.248594, 0, 7.924526)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack4/Tree6" unique_id=54576790]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack4/Tree6/Log" unique_id=1879963471]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack4/Tree6" unique_id=1223498625]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack4/Tree6" unique_id=2024357391]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack4/Tree6" unique_id=1518310019]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack4/Tree6" unique_id=941289193]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree7" type="Node3D" parent="Trees/TreePack4" unique_id=151092949]
+transform = Transform3D(0.9560592, 0, 0.29317364, 0, 1, 0, -0.29317364, 0, 0.9560592, 4.86549, 0, 10.452383)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack4/Tree7" unique_id=384589497]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack4/Tree7/Log" unique_id=1439877386]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack4/Tree7" unique_id=507196455]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack4/Tree7" unique_id=566166417]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack4/Tree7" unique_id=738695296]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack4/Tree7" unique_id=1224872485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree8" type="Node3D" parent="Trees/TreePack4" unique_id=1345788560]
+transform = Transform3D(0.6890572, 0, 0.72470695, 0, 1, 0, -0.72470695, 0, 0.6890572, -0.7307441, 0, 10.452383)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack4/Tree8" unique_id=1859985745]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack4/Tree8/Log" unique_id=619042804]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack4/Tree8" unique_id=35870809]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack4/Tree8" unique_id=1231540364]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack4/Tree8" unique_id=1721564571]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack4/Tree8" unique_id=1018593504]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree9" type="Node3D" parent="Trees/TreePack4" unique_id=459587980]
+transform = Transform3D(0.6895893, 0, -0.7242006, 0, 1, 0, 0.7242006, 0, 0.6895893, -0.7307441, 0, -2.8203936)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack4/Tree9" unique_id=687805873]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack4/Tree9/Log" unique_id=503361500]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack4/Tree9" unique_id=1749296048]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack4/Tree9" unique_id=793090745]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack4/Tree9" unique_id=171388154]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack4/Tree9" unique_id=730733503]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree10" type="Node3D" parent="Trees/TreePack4" unique_id=392060944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.744583, 0, 4.807232)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack4/Tree10" unique_id=566126214]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack4/Tree10/Log" unique_id=304699653]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack4/Tree10" unique_id=1228889519]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack4/Tree10" unique_id=2093802749]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack4/Tree10" unique_id=1799928414]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack4/Tree10" unique_id=891707181]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="TreePack9" type="Node3D" parent="Trees" unique_id=261459937]
+transform = Transform3D(-0.99823743, 0, -0.059346505, 0, 1, 0, 0.059346505, 0, -0.99823743, 48.171513, 0, 12.701241)
+
+[node name="Tree" type="Node3D" parent="Trees/TreePack9" unique_id=863169885]
+transform = Transform3D(0.47529593, 0, 0.879826, 0, 1, 0, -0.879826, 0, 0.47529593, 6.916086, 0, 3.1027489)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack9/Tree" unique_id=1432562686]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack9/Tree/Log" unique_id=1757611724]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack9/Tree" unique_id=758752821]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack9/Tree" unique_id=1977712485]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack9/Tree" unique_id=1099878447]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack9/Tree" unique_id=1886143397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree2" type="Node3D" parent="Trees/TreePack9" unique_id=631267722]
+transform = Transform3D(0.8743817, 0, -0.4852387, 0, 1, 0, 0.4852387, 0, 0.8743817, 7.5613217, 0, 1.7355685)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack9/Tree2" unique_id=761388155]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack9/Tree2/Log" unique_id=92337587]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack9/Tree2" unique_id=1693072003]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack9/Tree2" unique_id=567332199]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack9/Tree2" unique_id=1465628356]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack9/Tree2" unique_id=109906172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree3" type="Node3D" parent="Trees/TreePack9" unique_id=1857084942]
+transform = Transform3D(0.6275271, 0, 0.7785947, 0, 1, 0, -0.7785947, 0, 0.6275271, 3.5286293, 0, -1.2017803)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack9/Tree3" unique_id=1054725329]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack9/Tree3/Log" unique_id=557995420]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack9/Tree3" unique_id=87940363]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack9/Tree3" unique_id=1795332780]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack9/Tree3" unique_id=470077654]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack9/Tree3" unique_id=1789624029]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree4" type="Node3D" parent="Trees/TreePack9" unique_id=193940149]
+transform = Transform3D(0.11691291, 0, 0.9931422, 0, 1, 0, -0.9931422, 0, 0.11691291, 11.555998, 0, 0)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack9/Tree4" unique_id=2072515339]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack9/Tree4/Log" unique_id=582883355]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack9/Tree4" unique_id=2102390138]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack9/Tree4" unique_id=2072033341]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack9/Tree4" unique_id=656511316]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack9/Tree4" unique_id=2005491718]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree5" type="Node3D" parent="Trees/TreePack9" unique_id=894725866]
+transform = Transform3D(0.57943, 0, 0.81502205, 0, 1, 0, -0.81502205, 0, 0.57943, 2.3553412, 0, 5.183753)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack9/Tree5" unique_id=1737103690]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack9/Tree5/Log" unique_id=727510723]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack9/Tree5" unique_id=23250634]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack9/Tree5" unique_id=121837480]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack9/Tree5" unique_id=885703918]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack9/Tree5" unique_id=1223925340]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree6" type="Node3D" parent="Trees/TreePack9" unique_id=37455856]
+transform = Transform3D(0.5170891, 0, -0.8559316, 0, 1, 0, 0.8559316, 0, 0.5170891, 15.248594, 0, 7.924526)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack9/Tree6" unique_id=100304771]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack9/Tree6/Log" unique_id=1050923747]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack9/Tree6" unique_id=1507716549]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack9/Tree6" unique_id=1015306901]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack9/Tree6" unique_id=1092911285]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack9/Tree6" unique_id=759181395]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree7" type="Node3D" parent="Trees/TreePack9" unique_id=1042353809]
+transform = Transform3D(0.9560592, 0, 0.29317364, 0, 1, 0, -0.29317364, 0, 0.9560592, 4.86549, 0, 10.452383)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack9/Tree7" unique_id=1255906895]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack9/Tree7/Log" unique_id=1229883038]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack9/Tree7" unique_id=1236818921]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack9/Tree7" unique_id=1670105384]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack9/Tree7" unique_id=1068019153]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack9/Tree7" unique_id=1551804906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree8" type="Node3D" parent="Trees/TreePack9" unique_id=84923167]
+transform = Transform3D(0.6890572, 0, 0.72470695, 0, 1, 0, -0.72470695, 0, 0.6890572, -0.7307441, 0, 10.452383)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack9/Tree8" unique_id=2125562146]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack9/Tree8/Log" unique_id=571628029]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack9/Tree8" unique_id=1269781870]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack9/Tree8" unique_id=1548488370]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack9/Tree8" unique_id=330296872]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack9/Tree8" unique_id=1304625846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree9" type="Node3D" parent="Trees/TreePack9" unique_id=802278614]
+transform = Transform3D(0.6895893, 0, -0.7242006, 0, 1, 0, 0.7242006, 0, 0.6895893, -0.7307441, 0, -2.8203936)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack9/Tree9" unique_id=1819208807]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack9/Tree9/Log" unique_id=1769466600]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack9/Tree9" unique_id=1990325063]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack9/Tree9" unique_id=245087718]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack9/Tree9" unique_id=1859358123]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack9/Tree9" unique_id=1696479155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree10" type="Node3D" parent="Trees/TreePack9" unique_id=1233964564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.744583, 0, 4.807232)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack9/Tree10" unique_id=1913199666]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack9/Tree10/Log" unique_id=608912669]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack9/Tree10" unique_id=1281034605]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack9/Tree10" unique_id=103735392]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack9/Tree10" unique_id=96514536]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack9/Tree10" unique_id=1733928538]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="TreePack5" type="Node3D" parent="Trees" unique_id=1741067021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.13615, 0, -29.738882)
+
+[node name="Tree" type="Node3D" parent="Trees/TreePack5" unique_id=1358000512]
+transform = Transform3D(0.47529593, 0, 0.879826, 0, 1, 0, -0.879826, 0, 0.47529593, 6.916086, 0, 3.1027489)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack5/Tree" unique_id=508411028]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack5/Tree/Log" unique_id=1059925635]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack5/Tree" unique_id=107033231]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack5/Tree" unique_id=1682342947]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack5/Tree" unique_id=1534930887]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack5/Tree" unique_id=1803517843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree2" type="Node3D" parent="Trees/TreePack5" unique_id=1472817855]
+transform = Transform3D(0.8743817, 0, -0.4852387, 0, 1, 0, 0.4852387, 0, 0.8743817, 7.5613217, 0, 1.7355685)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack5/Tree2" unique_id=2132186998]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack5/Tree2/Log" unique_id=1621774212]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack5/Tree2" unique_id=83152164]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack5/Tree2" unique_id=395202024]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack5/Tree2" unique_id=1476967777]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack5/Tree2" unique_id=1423023361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree3" type="Node3D" parent="Trees/TreePack5" unique_id=480024216]
+transform = Transform3D(0.6275271, 0, 0.7785947, 0, 1, 0, -0.7785947, 0, 0.6275271, 3.5286293, 0, -1.2017803)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack5/Tree3" unique_id=1750687765]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack5/Tree3/Log" unique_id=1059233148]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack5/Tree3" unique_id=747986407]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack5/Tree3" unique_id=2076395696]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack5/Tree3" unique_id=1752311171]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack5/Tree3" unique_id=1405167561]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree4" type="Node3D" parent="Trees/TreePack5" unique_id=357847355]
+transform = Transform3D(0.11691291, 0, 0.9931422, 0, 1, 0, -0.9931422, 0, 0.11691291, 11.555998, 0, 0)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack5/Tree4" unique_id=1893709979]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack5/Tree4/Log" unique_id=571781968]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack5/Tree4" unique_id=1490013062]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack5/Tree4" unique_id=1778329620]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack5/Tree4" unique_id=1847299342]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack5/Tree4" unique_id=584378786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree5" type="Node3D" parent="Trees/TreePack5" unique_id=980819172]
+transform = Transform3D(0.57943, 0, 0.81502205, 0, 1, 0, -0.81502205, 0, 0.57943, 2.3553412, 0, 5.183753)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack5/Tree5" unique_id=832142283]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack5/Tree5/Log" unique_id=501285649]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack5/Tree5" unique_id=1352553250]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack5/Tree5" unique_id=1482873617]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack5/Tree5" unique_id=1552318570]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack5/Tree5" unique_id=811576756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree6" type="Node3D" parent="Trees/TreePack5" unique_id=266278841]
+transform = Transform3D(0.5170891, 0, -0.8559316, 0, 1, 0, 0.8559316, 0, 0.5170891, 15.248594, 0, 7.924526)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack5/Tree6" unique_id=1584220202]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack5/Tree6/Log" unique_id=1632064489]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack5/Tree6" unique_id=1655964600]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack5/Tree6" unique_id=76554250]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack5/Tree6" unique_id=868911189]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack5/Tree6" unique_id=1510263256]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree7" type="Node3D" parent="Trees/TreePack5" unique_id=1504382054]
+transform = Transform3D(0.9560592, 0, 0.29317364, 0, 1, 0, -0.29317364, 0, 0.9560592, 4.86549, 0, 10.452383)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack5/Tree7" unique_id=1025122453]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack5/Tree7/Log" unique_id=1395041900]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack5/Tree7" unique_id=549391354]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack5/Tree7" unique_id=922185092]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack5/Tree7" unique_id=1028749039]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack5/Tree7" unique_id=1224377682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree8" type="Node3D" parent="Trees/TreePack5" unique_id=2075305588]
+transform = Transform3D(0.6890572, 0, 0.72470695, 0, 1, 0, -0.72470695, 0, 0.6890572, -0.7307441, 0, 10.452383)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack5/Tree8" unique_id=243779376]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack5/Tree8/Log" unique_id=521829649]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack5/Tree8" unique_id=790052949]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack5/Tree8" unique_id=1337849279]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack5/Tree8" unique_id=185743386]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack5/Tree8" unique_id=2144134767]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree9" type="Node3D" parent="Trees/TreePack5" unique_id=276558967]
+transform = Transform3D(0.6895893, 0, -0.7242006, 0, 1, 0, 0.7242006, 0, 0.6895893, -0.7307441, 0, -2.8203936)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack5/Tree9" unique_id=1561753144]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack5/Tree9/Log" unique_id=1421521884]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack5/Tree9" unique_id=1224722376]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack5/Tree9" unique_id=1902432192]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack5/Tree9" unique_id=541921120]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack5/Tree9" unique_id=1966018936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree10" type="Node3D" parent="Trees/TreePack5" unique_id=1627745157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.744583, 0, 4.807232)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack5/Tree10" unique_id=1401953523]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack5/Tree10/Log" unique_id=1680528564]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack5/Tree10" unique_id=593950716]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack5/Tree10" unique_id=1882010373]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack5/Tree10" unique_id=1956020925]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack5/Tree10" unique_id=400459463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="TreePack6" type="Node3D" parent="Trees" unique_id=130455186]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.620392, 0, -29.738882)
+
+[node name="Tree" type="Node3D" parent="Trees/TreePack6" unique_id=1745382255]
+transform = Transform3D(0.47529593, 0, 0.879826, 0, 1, 0, -0.879826, 0, 0.47529593, 6.916086, 0, 3.1027489)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack6/Tree" unique_id=336297930]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack6/Tree/Log" unique_id=2096151083]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack6/Tree" unique_id=519594805]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack6/Tree" unique_id=1556049066]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack6/Tree" unique_id=59243351]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack6/Tree" unique_id=2068324067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree2" type="Node3D" parent="Trees/TreePack6" unique_id=2146390826]
+transform = Transform3D(0.8743817, 0, -0.4852387, 0, 1, 0, 0.4852387, 0, 0.8743817, 7.5613217, 0, 1.7355685)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack6/Tree2" unique_id=1067600196]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack6/Tree2/Log" unique_id=1637312233]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack6/Tree2" unique_id=432780071]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack6/Tree2" unique_id=296781607]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack6/Tree2" unique_id=145923864]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack6/Tree2" unique_id=365049931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree3" type="Node3D" parent="Trees/TreePack6" unique_id=179510592]
+transform = Transform3D(0.6275271, 0, 0.7785947, 0, 1, 0, -0.7785947, 0, 0.6275271, 3.5286293, 0, -1.2017803)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack6/Tree3" unique_id=1785900106]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack6/Tree3/Log" unique_id=1043488150]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack6/Tree3" unique_id=1887795100]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack6/Tree3" unique_id=253302189]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack6/Tree3" unique_id=606302426]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack6/Tree3" unique_id=1761382325]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree4" type="Node3D" parent="Trees/TreePack6" unique_id=409292937]
+transform = Transform3D(0.11691291, 0, 0.9931422, 0, 1, 0, -0.9931422, 0, 0.11691291, 11.555998, 0, 0)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack6/Tree4" unique_id=19588976]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack6/Tree4/Log" unique_id=220262478]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack6/Tree4" unique_id=289342215]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack6/Tree4" unique_id=1724804514]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack6/Tree4" unique_id=1641382205]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack6/Tree4" unique_id=6153061]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree5" type="Node3D" parent="Trees/TreePack6" unique_id=2092373051]
+transform = Transform3D(0.57943, 0, 0.81502205, 0, 1, 0, -0.81502205, 0, 0.57943, 2.3553412, 0, 5.183753)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack6/Tree5" unique_id=453081654]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack6/Tree5/Log" unique_id=152896466]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack6/Tree5" unique_id=271247303]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack6/Tree5" unique_id=1381757061]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack6/Tree5" unique_id=589828774]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack6/Tree5" unique_id=1343779281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree6" type="Node3D" parent="Trees/TreePack6" unique_id=2146868391]
+transform = Transform3D(0.5170891, 0, -0.8559316, 0, 1, 0, 0.8559316, 0, 0.5170891, 15.248594, 0, 7.924526)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack6/Tree6" unique_id=18383637]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack6/Tree6/Log" unique_id=1363564115]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack6/Tree6" unique_id=465544642]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack6/Tree6" unique_id=848254553]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack6/Tree6" unique_id=314363840]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack6/Tree6" unique_id=1801215064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree7" type="Node3D" parent="Trees/TreePack6" unique_id=1182007337]
+transform = Transform3D(0.9560592, 0, 0.29317364, 0, 1, 0, -0.29317364, 0, 0.9560592, 4.86549, 0, 10.452383)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack6/Tree7" unique_id=2114558954]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack6/Tree7/Log" unique_id=112531275]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack6/Tree7" unique_id=857059799]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack6/Tree7" unique_id=911369904]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack6/Tree7" unique_id=836258356]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack6/Tree7" unique_id=339569338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree8" type="Node3D" parent="Trees/TreePack6" unique_id=1188702970]
+transform = Transform3D(0.6890572, 0, 0.72470695, 0, 1, 0, -0.72470695, 0, 0.6890572, -0.7307441, 0, 10.452383)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack6/Tree8" unique_id=959861886]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack6/Tree8/Log" unique_id=12607347]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack6/Tree8" unique_id=1662961279]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack6/Tree8" unique_id=1062681622]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack6/Tree8" unique_id=1063614348]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack6/Tree8" unique_id=1541146392]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree9" type="Node3D" parent="Trees/TreePack6" unique_id=1546270577]
+transform = Transform3D(0.6895893, 0, -0.7242006, 0, 1, 0, 0.7242006, 0, 0.6895893, -0.7307441, 0, -2.8203936)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack6/Tree9" unique_id=956185095]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack6/Tree9/Log" unique_id=785921111]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack6/Tree9" unique_id=409201244]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack6/Tree9" unique_id=113762589]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack6/Tree9" unique_id=199643759]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack6/Tree9" unique_id=694860357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree10" type="Node3D" parent="Trees/TreePack6" unique_id=2125625654]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.744583, 0, 4.807232)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack6/Tree10" unique_id=621596658]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack6/Tree10/Log" unique_id=1434630081]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack6/Tree10" unique_id=1620303975]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack6/Tree10" unique_id=175024604]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack6/Tree10" unique_id=969255053]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack6/Tree10" unique_id=362055266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="TreePack7" type="Node3D" parent="Trees" unique_id=1994534285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.137394, 0, -19.694324)
+
+[node name="Tree" type="Node3D" parent="Trees/TreePack7" unique_id=1374732031]
+transform = Transform3D(0.47529593, 0, 0.879826, 0, 1, 0, -0.879826, 0, 0.47529593, 6.916086, 0, 3.1027489)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack7/Tree" unique_id=433662078]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack7/Tree/Log" unique_id=167881864]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack7/Tree" unique_id=484463420]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack7/Tree" unique_id=1131925472]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack7/Tree" unique_id=1676842195]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack7/Tree" unique_id=1420397348]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree2" type="Node3D" parent="Trees/TreePack7" unique_id=1017419541]
+transform = Transform3D(0.8743817, 0, -0.4852387, 0, 1, 0, 0.4852387, 0, 0.8743817, 7.5613217, 0, 1.7355685)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack7/Tree2" unique_id=1154806174]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack7/Tree2/Log" unique_id=911151419]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack7/Tree2" unique_id=124051816]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack7/Tree2" unique_id=817883635]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack7/Tree2" unique_id=440627060]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack7/Tree2" unique_id=655601252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree3" type="Node3D" parent="Trees/TreePack7" unique_id=1205458902]
+transform = Transform3D(0.6275271, 0, 0.7785947, 0, 1, 0, -0.7785947, 0, 0.6275271, 3.5286293, 0, -1.2017803)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack7/Tree3" unique_id=269116662]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack7/Tree3/Log" unique_id=1434325072]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack7/Tree3" unique_id=314079877]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack7/Tree3" unique_id=1883986332]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack7/Tree3" unique_id=2138352858]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack7/Tree3" unique_id=2093887630]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree4" type="Node3D" parent="Trees/TreePack7" unique_id=1603854665]
+transform = Transform3D(0.11691291, 0, 0.9931422, 0, 1, 0, -0.9931422, 0, 0.11691291, 11.555998, 0, 0)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack7/Tree4" unique_id=596927797]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack7/Tree4/Log" unique_id=1478352161]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack7/Tree4" unique_id=1539562250]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack7/Tree4" unique_id=2121925979]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack7/Tree4" unique_id=1174230194]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack7/Tree4" unique_id=1124379238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree5" type="Node3D" parent="Trees/TreePack7" unique_id=276148117]
+transform = Transform3D(0.57943, 0, 0.81502205, 0, 1, 0, -0.81502205, 0, 0.57943, 2.3553412, 0, 5.183753)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack7/Tree5" unique_id=683195913]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack7/Tree5/Log" unique_id=1364631882]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack7/Tree5" unique_id=1009797178]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack7/Tree5" unique_id=970943970]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack7/Tree5" unique_id=1793034745]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack7/Tree5" unique_id=790946673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree6" type="Node3D" parent="Trees/TreePack7" unique_id=1479399505]
+transform = Transform3D(0.5170891, 0, -0.8559316, 0, 1, 0, 0.8559316, 0, 0.5170891, 15.248594, 0, 7.924526)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack7/Tree6" unique_id=792173911]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack7/Tree6/Log" unique_id=368129127]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack7/Tree6" unique_id=63086388]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack7/Tree6" unique_id=1173940257]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack7/Tree6" unique_id=291077381]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack7/Tree6" unique_id=1895008738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree7" type="Node3D" parent="Trees/TreePack7" unique_id=69180501]
+transform = Transform3D(0.9560592, 0, 0.29317364, 0, 1, 0, -0.29317364, 0, 0.9560592, 4.86549, 0, 10.452383)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack7/Tree7" unique_id=1059967785]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack7/Tree7/Log" unique_id=477054318]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack7/Tree7" unique_id=253209501]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack7/Tree7" unique_id=1820762609]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack7/Tree7" unique_id=263145521]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack7/Tree7" unique_id=651129893]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree8" type="Node3D" parent="Trees/TreePack7" unique_id=239278557]
+transform = Transform3D(0.6890572, 0, 0.72470695, 0, 1, 0, -0.72470695, 0, 0.6890572, -0.7307441, 0, 10.452383)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack7/Tree8" unique_id=674645870]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack7/Tree8/Log" unique_id=2126412269]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack7/Tree8" unique_id=728756360]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack7/Tree8" unique_id=443982852]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack7/Tree8" unique_id=1415062713]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack7/Tree8" unique_id=1192500832]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree9" type="Node3D" parent="Trees/TreePack7" unique_id=1421769176]
+transform = Transform3D(0.6895893, 0, -0.7242006, 0, 1, 0, 0.7242006, 0, 0.6895893, -0.7307441, 0, -2.8203936)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack7/Tree9" unique_id=517389222]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack7/Tree9/Log" unique_id=404457482]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack7/Tree9" unique_id=1964384729]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack7/Tree9" unique_id=727822928]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack7/Tree9" unique_id=1899005656]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack7/Tree9" unique_id=500892969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree10" type="Node3D" parent="Trees/TreePack7" unique_id=752046934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.744583, 0, 4.807232)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack7/Tree10" unique_id=2059550178]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack7/Tree10/Log" unique_id=245214688]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack7/Tree10" unique_id=1077743142]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack7/Tree10" unique_id=430510498]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack7/Tree10" unique_id=735838427]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack7/Tree10" unique_id=1229156696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="TreePack8" type="Node3D" parent="Trees" unique_id=288482284]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26152992, 0, -29.228312)
+
+[node name="Tree" type="Node3D" parent="Trees/TreePack8" unique_id=557096566]
+transform = Transform3D(0.47529593, 0, 0.879826, 0, 1, 0, -0.879826, 0, 0.47529593, 6.916086, 0, 3.1027489)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack8/Tree" unique_id=708085554]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack8/Tree/Log" unique_id=580103260]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack8/Tree" unique_id=1887322895]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack8/Tree" unique_id=118170748]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack8/Tree" unique_id=1065981642]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack8/Tree" unique_id=1131574022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree2" type="Node3D" parent="Trees/TreePack8" unique_id=1494401384]
+transform = Transform3D(0.8743817, 0, -0.4852387, 0, 1, 0, 0.4852387, 0, 0.8743817, 7.5613217, 0, 1.7355685)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack8/Tree2" unique_id=1322553589]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack8/Tree2/Log" unique_id=53319014]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack8/Tree2" unique_id=492688998]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack8/Tree2" unique_id=1070816158]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack8/Tree2" unique_id=776226679]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack8/Tree2" unique_id=536782715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree3" type="Node3D" parent="Trees/TreePack8" unique_id=340753559]
+transform = Transform3D(0.6275271, 0, 0.7785947, 0, 1, 0, -0.7785947, 0, 0.6275271, 3.5286293, 0, -1.2017803)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack8/Tree3" unique_id=1549099932]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack8/Tree3/Log" unique_id=565086250]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack8/Tree3" unique_id=861232622]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack8/Tree3" unique_id=1589678433]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack8/Tree3" unique_id=1493473475]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack8/Tree3" unique_id=964016583]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree4" type="Node3D" parent="Trees/TreePack8" unique_id=558383722]
+transform = Transform3D(0.11691291, 0, 0.9931422, 0, 1, 0, -0.9931422, 0, 0.11691291, 11.555998, 0, 0)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack8/Tree4" unique_id=70622397]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack8/Tree4/Log" unique_id=1027572195]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack8/Tree4" unique_id=1449847721]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack8/Tree4" unique_id=308957131]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack8/Tree4" unique_id=1134297810]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack8/Tree4" unique_id=1589065794]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree5" type="Node3D" parent="Trees/TreePack8" unique_id=1104703238]
+transform = Transform3D(0.57943, 0, 0.81502205, 0, 1, 0, -0.81502205, 0, 0.57943, 2.3553412, 0, 5.183753)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack8/Tree5" unique_id=198524189]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack8/Tree5/Log" unique_id=1606667489]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack8/Tree5" unique_id=2005417346]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack8/Tree5" unique_id=357095999]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack8/Tree5" unique_id=800979871]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack8/Tree5" unique_id=1163998780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree6" type="Node3D" parent="Trees/TreePack8" unique_id=1206159276]
+transform = Transform3D(0.5170891, 0, -0.8559316, 0, 1, 0, 0.8559316, 0, 0.5170891, 15.248594, 0, 7.924526)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack8/Tree6" unique_id=799836460]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack8/Tree6/Log" unique_id=2119493676]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack8/Tree6" unique_id=1839305480]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack8/Tree6" unique_id=1033261968]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack8/Tree6" unique_id=481622191]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack8/Tree6" unique_id=1844210041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree7" type="Node3D" parent="Trees/TreePack8" unique_id=274819560]
+transform = Transform3D(0.9560592, 0, 0.29317364, 0, 1, 0, -0.29317364, 0, 0.9560592, 4.86549, 0, 10.452383)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack8/Tree7" unique_id=618084093]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack8/Tree7/Log" unique_id=716325105]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack8/Tree7" unique_id=234956304]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack8/Tree7" unique_id=586064382]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack8/Tree7" unique_id=1405846599]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack8/Tree7" unique_id=1431012491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree8" type="Node3D" parent="Trees/TreePack8" unique_id=204420838]
+transform = Transform3D(0.6890572, 0, 0.72470695, 0, 1, 0, -0.72470695, 0, 0.6890572, -0.7307441, 0, 10.452383)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack8/Tree8" unique_id=492028096]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack8/Tree8/Log" unique_id=1128012062]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack8/Tree8" unique_id=703558923]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack8/Tree8" unique_id=1342351654]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack8/Tree8" unique_id=261640057]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack8/Tree8" unique_id=1819454553]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree9" type="Node3D" parent="Trees/TreePack8" unique_id=1281391993]
+transform = Transform3D(0.6895893, 0, -0.7242006, 0, 1, 0, 0.7242006, 0, 0.6895893, -0.7307441, 0, -2.8203936)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack8/Tree9" unique_id=1612975302]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack8/Tree9/Log" unique_id=2037893582]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack8/Tree9" unique_id=667299161]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack8/Tree9" unique_id=1845123014]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack8/Tree9" unique_id=1630247313]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack8/Tree9" unique_id=1775722501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Tree10" type="Node3D" parent="Trees/TreePack8" unique_id=2145158901]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.744583, 0, 4.807232)
+
+[node name="Log" type="MeshInstance3D" parent="Trees/TreePack8/Tree10" unique_id=1233733670]
+transform = Transform3D(0.40967324, 0, 0, 0, 1.0893394, 0, 0, 0, 0.43502292, 4.000787, 1.1172438, 0)
+mesh = SubResource("CylinderMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/TreePack8/Tree10/Log" unique_id=1752330041]
+transform = Transform3D(1.0386992, 0, 0, 0, 1.3799202, 0, 0, 0, 1.0000002, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees/TreePack8/Tree10" unique_id=2038441027]
+transform = Transform3D(1.5008388, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.3585932, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees/TreePack8/Tree10" unique_id=914807265]
+transform = Transform3D(1.2709029, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 2.973838, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees/TreePack8/Tree10" unique_id=150650395]
+transform = Transform3D(1.0943038, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.4446907, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees/TreePack8/Tree10" unique_id=1298478837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.023664, 3.9018936, 0)
+mesh = SubResource("PrismMesh_0y7bb")
+
+[node name="Rocks" type="Node3D" parent="." unique_id=873521738]
+
+[node name="RockPack" type="Node3D" parent="Rocks" unique_id=606536340]
+transform = Transform3D(0.6069252, 0, -0.794759, 0, 1, 0, 0.794759, 0, 0.6069252, 41.042072, 0, -13.855545)
+
+[node name="Rock" type="Node3D" parent="Rocks/RockPack" unique_id=1920976603]
+transform = Transform3D(0.8494988, -0.016708797, 0.527326, 0.019665204, 0.99980664, 0, -0.527224, 0.010369972, 0.8496631, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack/Rock" unique_id=1684761550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack/Rock/MeshInstance3D" unique_id=274319045]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="Rock2" type="Node3D" parent="Rocks/RockPack" unique_id=780416676]
+transform = Transform3D(0.69400585, -0.15110664, -0.70393384, 0.13465704, 0.98771673, -0.07926567, 0.7072648, -0.039778795, 0.7058288, -0.15557742, 1.115414, -2.5988727)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack/Rock2" unique_id=878355153]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack/Rock2/MeshInstance3D" unique_id=1624333862]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="Rock10" type="Node3D" parent="Rocks/RockPack" unique_id=1159591634]
+transform = Transform3D(0.69400585, -0.15110664, -0.70393384, 0.13465704, 0.98771673, -0.07926567, 0.7072648, -0.039778795, 0.7058288, -0.3680995, 0.9605603, -2.3608518)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack/Rock10" unique_id=669258278]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack/Rock10/MeshInstance3D" unique_id=1869015077]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="Rock3" type="Node3D" parent="Rocks/RockPack" unique_id=1614030330]
+transform = Transform3D(0.9193655, 0.0045298804, -0.39337832, 0.0007680673, 0.9999112, 0.013309372, 0.39340362, -0.0125383185, 0.91928035, -6.6483793, -0.27036032, -2.5988727)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack/Rock3" unique_id=323297450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack/Rock3/MeshInstance3D" unique_id=795649100]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="Rock4" type="Node3D" parent="Rocks/RockPack" unique_id=140550129]
+transform = Transform3D(0.93122476, -0.010038189, -0.3643071, 0.015990878, 0.99978334, 0.01332693, 0.36409435, -0.018235957, 0.9311835, -6.6483793, -0.27036032, -2.5988727)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack/Rock4" unique_id=1949654163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack/Rock4/MeshInstance3D" unique_id=830104455]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="Rock5" type="Node3D" parent="Rocks/RockPack" unique_id=1947099333]
+transform = Transform3D(0.8942712, -0.028283866, -0.4466308, 0.037513588, 0.99922603, 0.011833822, 0.4459504, -0.027337369, 0.8946401, -7.348713, -0.28582782, -2.4396536)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack/Rock5" unique_id=2034103657]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack/Rock5/MeshInstance3D" unique_id=110204975]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="Rock6" type="Node3D" parent="Rocks/RockPack" unique_id=499258255]
+transform = Transform3D(-0.27501288, -0.015589913, 0.96131426, 0.012168108, 0.9997321, 0.019694, -0.96136355, 0.017113488, -0.2747494, -7.348713, -0.28582782, -2.4396536)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack/Rock6" unique_id=1354410965]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack/Rock6/MeshInstance3D" unique_id=1128923693]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="Rock7" type="Node3D" parent="Rocks/RockPack" unique_id=1969261061]
+transform = Transform3D(0.7973181, -0.015589913, 0.60335803, 0.02275787, 0.9997322, -0.004242149, -0.6031303, 0.01711349, 0.7974593, -10.230296, -0.36807692, -0.2598834)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack/Rock7" unique_id=1089712956]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack/Rock7/MeshInstance3D" unique_id=651900949]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="Rock8" type="Node3D" parent="Rocks/RockPack" unique_id=44544594]
+transform = Transform3D(0.7973181, -0.015589913, 0.60335803, 0.02275787, 0.9997322, -0.004242149, -0.6031303, 0.01711349, 0.7974593, 2.1539805, -0.019424818, -9.345643)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack/Rock8" unique_id=99093663]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack/Rock8/MeshInstance3D" unique_id=551049921]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="Rock9" type="Node3D" parent="Rocks/RockPack" unique_id=1787669814]
+transform = Transform3D(0.7973181, -0.015589913, 0.60335803, 0.02275787, 0.9997322, -0.004242149, -0.6031303, 0.01711349, 0.7974593, 2.623479, -0.16474038, -8.730465)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack/Rock9" unique_id=1336947265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack/Rock9/MeshInstance3D" unique_id=1601405944]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="RockPack2" type="Node3D" parent="Rocks" unique_id=1171158682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.850357, 0, 0)
+
+[node name="Rock" type="Node3D" parent="Rocks/RockPack2" unique_id=249075595]
+transform = Transform3D(0.8494988, -0.016708797, 0.527326, 0.019665204, 0.99980664, 0, -0.527224, 0.010369972, 0.8496631, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack2/Rock" unique_id=1430238931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack2/Rock/MeshInstance3D" unique_id=502725562]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="Rock2" type="Node3D" parent="Rocks/RockPack2" unique_id=2003091812]
+transform = Transform3D(0.69400585, -0.15110664, -0.70393384, 0.13465704, 0.98771673, -0.07926567, 0.7072648, -0.039778795, 0.7058288, -0.15557742, 1.115414, -2.5988727)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack2/Rock2" unique_id=1292594939]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack2/Rock2/MeshInstance3D" unique_id=460454027]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="Rock10" type="Node3D" parent="Rocks/RockPack2" unique_id=181421103]
+transform = Transform3D(0.69400585, -0.15110664, -0.70393384, 0.13465704, 0.98771673, -0.07926567, 0.7072648, -0.039778795, 0.7058288, -0.3680995, 0.9605603, -2.3608518)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack2/Rock10" unique_id=2034474497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack2/Rock10/MeshInstance3D" unique_id=2036732457]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="Rock3" type="Node3D" parent="Rocks/RockPack2" unique_id=1519601393]
+transform = Transform3D(0.9193655, 0.0045298804, -0.39337832, 0.0007680673, 0.9999112, 0.013309372, 0.39340362, -0.0125383185, 0.91928035, -6.6483793, -0.27036032, -2.5988727)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack2/Rock3" unique_id=1120186837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack2/Rock3/MeshInstance3D" unique_id=676368891]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="Rock4" type="Node3D" parent="Rocks/RockPack2" unique_id=438768145]
+transform = Transform3D(0.93122476, -0.010038189, -0.3643071, 0.015990878, 0.99978334, 0.01332693, 0.36409435, -0.018235957, 0.9311835, -6.6483793, -0.27036032, -2.5988727)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack2/Rock4" unique_id=1980961270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack2/Rock4/MeshInstance3D" unique_id=2100429067]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="Rock5" type="Node3D" parent="Rocks/RockPack2" unique_id=2043025291]
+transform = Transform3D(0.8942712, -0.028283866, -0.4466308, 0.037513588, 0.99922603, 0.011833822, 0.4459504, -0.027337369, 0.8946401, -7.348713, -0.28582782, -2.4396536)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack2/Rock5" unique_id=105238026]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack2/Rock5/MeshInstance3D" unique_id=805115473]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="Rock6" type="Node3D" parent="Rocks/RockPack2" unique_id=1335443913]
+transform = Transform3D(-0.27501288, -0.015589913, 0.96131426, 0.012168108, 0.9997321, 0.019694, -0.96136355, 0.017113488, -0.2747494, -7.348713, -0.28582782, -2.4396536)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack2/Rock6" unique_id=286392854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack2/Rock6/MeshInstance3D" unique_id=690678917]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="Rock7" type="Node3D" parent="Rocks/RockPack2" unique_id=1008160071]
+transform = Transform3D(0.7973181, -0.015589913, 0.60335803, 0.02275787, 0.9997322, -0.004242149, -0.6031303, 0.01711349, 0.7974593, -10.230296, -0.36807692, -0.2598834)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack2/Rock7" unique_id=1240533704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack2/Rock7/MeshInstance3D" unique_id=1201154356]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="Rock8" type="Node3D" parent="Rocks/RockPack2" unique_id=370126456]
+transform = Transform3D(0.7973181, -0.015589913, 0.60335803, 0.02275787, 0.9997322, -0.004242149, -0.6031303, 0.01711349, 0.7974593, 2.1539805, -0.019424818, -9.345643)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack2/Rock8" unique_id=541592983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack2/Rock8/MeshInstance3D" unique_id=1329776213]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="Rock9" type="Node3D" parent="Rocks/RockPack2" unique_id=2123060090]
+transform = Transform3D(0.7973181, -0.015589913, 0.60335803, 0.02275787, 0.9997322, -0.004242149, -0.6031303, 0.01711349, 0.7974593, 2.623479, -0.16474038, -8.730465)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack2/Rock9" unique_id=84674367]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack2/Rock9/MeshInstance3D" unique_id=2125799651]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="RockPack4" type="Node3D" parent="Rocks" unique_id=305260969]
+transform = Transform3D(0.92129105, 0, 0, 0, 0.71213335, 0, 0, 0, 0.81507534, 22.009666, 0, -20.442902)
+
+[node name="Rock" type="Node3D" parent="Rocks/RockPack4" unique_id=2072813819]
+transform = Transform3D(0.8494988, -0.016708797, 0.527326, 0.019665204, 0.99980664, 0, -0.527224, 0.010369972, 0.8496631, 0, 0, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Rocks/RockPack4/Rock" unique_id=288923148]
+transform = Transform3D(1, -1.3969839e-09, 2.9802322e-08, -9.313226e-10, 0.99999994, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack4/Rock/StaticBody3D" unique_id=1574113023]
+transform = Transform3D(1, 1.3969839e-09, 0, 0, 1.0000001, 0, -8.940697e-08, 2.7939677e-09, 1.0000002, -10.972847, 0.45812717, 0)
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack4/Rock/StaticBody3D" unique_id=161090920]
+transform = Transform3D(1, 1.8626451e-09, -2.9802322e-08, 4.656613e-10, 1.0000001, 0, -5.9604645e-08, 9.313226e-10, 1.0000001, -10.972847, 0.4581271, 9.536743e-07)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="Rock2" type="Node3D" parent="Rocks/RockPack4" unique_id=1021549731]
+transform = Transform3D(0.69400585, -0.15110664, -0.70393384, 0.13465704, 0.98771673, -0.07926567, 0.7072648, -0.039778795, 0.7058288, -0.15557742, 1.115414, -2.5988727)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack4/Rock2" unique_id=1260522121]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack4/Rock2/MeshInstance3D" unique_id=1088404836]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="Rock10" type="Node3D" parent="Rocks/RockPack4" unique_id=1204061844]
+transform = Transform3D(0.69400585, -0.15110664, -0.70393384, 0.13465704, 0.98771673, -0.07926567, 0.7072648, -0.039778795, 0.7058288, -0.3680995, 0.9605603, -2.3608518)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack4/Rock10" unique_id=224088052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack4/Rock10/MeshInstance3D" unique_id=403093681]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="Rock3" type="Node3D" parent="Rocks/RockPack4" unique_id=140905894]
+transform = Transform3D(0.9193655, 0.0045298804, -0.39337832, 0.0007680673, 0.9999112, 0.013309372, 0.39340362, -0.0125383185, 0.91928035, -6.6483793, -0.27036032, -2.5988727)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack4/Rock3" unique_id=1241147060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack4/Rock3/MeshInstance3D" unique_id=1218530236]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="Rock4" type="Node3D" parent="Rocks/RockPack4" unique_id=1673052482]
+transform = Transform3D(0.93122476, -0.010038189, -0.3643071, 0.015990878, 0.99978334, 0.01332693, 0.36409435, -0.018235957, 0.9311835, -6.6483793, -0.27036032, -2.5988727)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack4/Rock4" unique_id=301647703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack4/Rock4/MeshInstance3D" unique_id=204814420]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="Rock5" type="Node3D" parent="Rocks/RockPack4" unique_id=1574951369]
+transform = Transform3D(0.8942712, -0.028283866, -0.4466308, 0.037513588, 0.99922603, 0.011833822, 0.4459504, -0.027337369, 0.8946401, -7.348713, -0.28582782, -2.4396536)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack4/Rock5" unique_id=1943964122]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack4/Rock5/MeshInstance3D" unique_id=1141343047]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="Rock6" type="Node3D" parent="Rocks/RockPack4" unique_id=1988952580]
+transform = Transform3D(-0.27501288, -0.015589913, 0.96131426, 0.012168108, 0.9997321, 0.019694, -0.96136355, 0.017113488, -0.2747494, -7.348713, -0.28582782, -2.4396536)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack4/Rock6" unique_id=685529658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack4/Rock6/MeshInstance3D" unique_id=1163412711]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="Rock7" type="Node3D" parent="Rocks/RockPack4" unique_id=1766708474]
+transform = Transform3D(0.7973181, -0.015589913, 0.60335803, 0.02275787, 0.9997322, -0.004242149, -0.6031303, 0.01711349, 0.7974593, -10.230296, -0.36807692, -0.2598834)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack4/Rock7" unique_id=1819943478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack4/Rock7/MeshInstance3D" unique_id=1724258017]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="Rock8" type="Node3D" parent="Rocks/RockPack4" unique_id=652906248]
+transform = Transform3D(0.7973181, -0.015589913, 0.60335803, 0.02275787, 0.9997322, -0.004242149, -0.6031303, 0.01711349, 0.7974593, 2.1539805, -0.019424818, -9.345643)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack4/Rock8" unique_id=1589295304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack4/Rock8/MeshInstance3D" unique_id=1844266772]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="Rock9" type="Node3D" parent="Rocks/RockPack4" unique_id=1331478031]
+transform = Transform3D(0.7973181, -0.015589913, 0.60335803, 0.02275787, 0.9997322, -0.004242149, -0.6031303, 0.01711349, 0.7974593, 2.623479, -0.16474038, -8.730465)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack4/Rock9" unique_id=1278568280]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack4/Rock9/MeshInstance3D" unique_id=265070458]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="RockPack3" type="Node3D" parent="Rocks" unique_id=1492171141]
+transform = Transform3D(0.7542504, 0, 0.47503847, 0, 0.68456364, 0, -0.56864065, 0, 0.6300956, 17.702255, 0, 0)
+
+[node name="Rock" type="Node3D" parent="Rocks/RockPack3" unique_id=1310296650]
+transform = Transform3D(0.8494988, -0.016708797, 0.527326, 0.019665204, 0.99980664, 0, -0.527224, 0.010369972, 0.8496631, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack3/Rock" unique_id=159631576]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack3/Rock/MeshInstance3D" unique_id=771863074]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="Rock2" type="Node3D" parent="Rocks/RockPack3" unique_id=687001629]
+transform = Transform3D(0.69400585, -0.15110664, -0.70393384, 0.13465704, 0.98771673, -0.07926567, 0.7072648, -0.039778795, 0.7058288, -0.15557742, 1.115414, -2.5988727)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack3/Rock2" unique_id=315724586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack3/Rock2/MeshInstance3D" unique_id=1649550251]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="Rock10" type="Node3D" parent="Rocks/RockPack3" unique_id=1775792567]
+transform = Transform3D(0.69400585, -0.15110664, -0.70393384, 0.13465704, 0.98771673, -0.07926567, 0.7072648, -0.039778795, 0.7058288, -0.3680995, 0.9605603, -2.3608518)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack3/Rock10" unique_id=1950799052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack3/Rock10/MeshInstance3D" unique_id=1254968924]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="Rock3" type="Node3D" parent="Rocks/RockPack3" unique_id=1721728355]
+transform = Transform3D(0.9193655, 0.0045298804, -0.39337832, 0.0007680673, 0.9999112, 0.013309372, 0.39340362, -0.0125383185, 0.91928035, -6.6483793, -0.27036032, -2.5988727)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack3/Rock3" unique_id=1360560062]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack3/Rock3/MeshInstance3D" unique_id=34108881]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="Rock4" type="Node3D" parent="Rocks/RockPack3" unique_id=81211134]
+transform = Transform3D(0.93122476, -0.010038189, -0.3643071, 0.015990878, 0.99978334, 0.01332693, 0.36409435, -0.018235957, 0.9311835, -6.6483793, -0.27036032, -2.5988727)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack3/Rock4" unique_id=1231447996]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack3/Rock4/MeshInstance3D" unique_id=1016039246]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="Rock5" type="Node3D" parent="Rocks/RockPack3" unique_id=1370017174]
+transform = Transform3D(0.8942712, -0.028283866, -0.4466308, 0.037513588, 0.99922603, 0.011833822, 0.4459504, -0.027337369, 0.8946401, -7.348713, -0.28582782, -2.4396536)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack3/Rock5" unique_id=733207986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack3/Rock5/MeshInstance3D" unique_id=1942080439]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="Rock6" type="Node3D" parent="Rocks/RockPack3" unique_id=979943208]
+transform = Transform3D(-0.27501288, -0.015589913, 0.96131426, 0.012168108, 0.9997321, 0.019694, -0.96136355, 0.017113488, -0.2747494, -7.348713, -0.28582782, -2.4396536)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack3/Rock6" unique_id=2144252829]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack3/Rock6/MeshInstance3D" unique_id=185785307]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="Rock7" type="Node3D" parent="Rocks/RockPack3" unique_id=1458297539]
+transform = Transform3D(0.7973181, -0.015589913, 0.60335803, 0.02275787, 0.9997322, -0.004242149, -0.6031303, 0.01711349, 0.7974593, -10.230296, -0.36807692, -0.2598834)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack3/Rock7" unique_id=373600962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack3/Rock7/MeshInstance3D" unique_id=1486572941]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="Rock8" type="Node3D" parent="Rocks/RockPack3" unique_id=1636907951]
+transform = Transform3D(0.7973181, -0.015589913, 0.60335803, 0.02275787, 0.9997322, -0.004242149, -0.6031303, 0.01711349, 0.7974593, 2.1539805, -0.019424818, -9.345643)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack3/Rock8" unique_id=333662902]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack3/Rock8/MeshInstance3D" unique_id=81782199]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="Rock9" type="Node3D" parent="Rocks/RockPack3" unique_id=1174663624]
+transform = Transform3D(0.7973181, -0.015589913, 0.60335803, 0.02275787, 0.9997322, -0.004242149, -0.6031303, 0.01711349, 0.7974593, 2.623479, -0.16474038, -8.730465)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rocks/RockPack3/Rock9" unique_id=578522241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.972849, 0.45812702, 0)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rocks/RockPack3/Rock9/MeshInstance3D" unique_id=544624539]
+shape = SubResource("SphereShape3D_0y7bb")
