@@ -13,8 +13,11 @@ func _on_join_pressed() -> void:
 	##peer.create_client("127.0.0.1", 1027)
 	##multiplayer.multiplayer_peer = peer
 	#$CanvasLayer.hide()
+func _ready() -> void:
+	Networking.client_joined.connect(_on_client_joined)
 
-
+func _on_client_joined() -> void:
+	get_tree().change_scene_to_file("res://Scenes/main.tscn")
 #
 #func add_player(id = 1):
 	#var player = playerScene.instantiate()
