@@ -22,8 +22,8 @@ func spawn_player(peer_id: int) -> void:
 
 func initialize_player(player: CharacterBody3D) -> void:
 	player.position = $SpawnPoint.position
-	for other in players:
-		player.add_collision_exception_with(other)
+	#for other in players:
+		#player.add_collision_exception_with(other)
 	players.append(player)
 
 
