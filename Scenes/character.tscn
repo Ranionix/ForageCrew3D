@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://txiqvo8ar4u"]
+
+[ext_resource type="Script" uid="uid://cemis5e80vsb3" path="res://Scripts/character.gd" id="1_lkv7d"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_x7krd"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_x7krd"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qm8gh"]
+radius = 0.55029297
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_lkv7d"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=52503957]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+script = ExtResource("1_lkv7d")
+
+[node name="Body" type="CSGMesh3D" parent="." unique_id=769392331]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_x7krd")
+
+[node name="Eye L" type="CSGMesh3D" parent="Body" unique_id=290041812]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0.35190374, 0.48361957, 0.15171999)
+mesh = SubResource("SphereMesh_x7krd")
+
+[node name="Eyeball L" type="CSGMesh3D" parent="Body" unique_id=999387613]
+transform = Transform3D(0.165, 0, 0, 0, 0.165, 0, 0, 0, 0.165, 0.5348498, 0.48361957, 0.19321513)
+operation = 2
+mesh = SubResource("SphereMesh_x7krd")
+
+[node name="Eye R" type="CSGMesh3D" parent="Body" unique_id=1587981688]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0.35190374, 0.48361957, -0.243281)
+mesh = SubResource("SphereMesh_x7krd")
+
+[node name="Eyeball R" type="CSGMesh3D" parent="Body" unique_id=419826281]
+transform = Transform3D(0.165, 0, 0, 0, 0.165, 0, 0, 0, 0.165, 0.5348498, 0.48361957, -0.26993844)
+operation = 2
+mesh = SubResource("SphereMesh_x7krd")
+
+[node name="Collider" type="CollisionShape3D" parent="." unique_id=1371925855]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95807207, 0)
+shape = SubResource("CapsuleShape3D_qm8gh")
+
+[node name="CameraOrigin" type="Node3D" parent="." unique_id=1622240089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.028920412, 1.6098051, -1.2641513e-09)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraOrigin" unique_id=1121992168]
+spring_length = 2.0
+margin = 0.5
+
+[node name="Camera3D" type="Camera3D" parent="CameraOrigin/SpringArm3D" unique_id=103545962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.754432e-08, 0, 2)
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=728565419]
+replication_config = SubResource("SceneReplicationConfig_lkv7d")

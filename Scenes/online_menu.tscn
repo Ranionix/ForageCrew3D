@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://ogt5lb72nsn2"]
+
+[ext_resource type="Script" uid="uid://cp2wr6b6blbfv" path="res://Scripts/online_menu.gd" id="1_yem8b"]
+
+[node name="Online Menu" type="Node3D" unique_id=153521608]
+script = ExtResource("1_yem8b")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=60124130]
+
+[node name="Host" type="Button" parent="CanvasLayer" unique_id=1336932272]
+offset_right = 442.0
+offset_bottom = 154.0
+text = "HOST"
+metadata/_edit_use_anchors_ = true
+
+[node name="Join" type="Button" parent="CanvasLayer" unique_id=2056072995]
+offset_top = 179.0
+offset_right = 442.0
+offset_bottom = 333.0
+text = "JOIN"
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="CanvasLayer/Host" to="." method="_on_host_pressed"]
+[connection signal="pressed" from="CanvasLayer/Join" to="." method="_on_join_pressed"]
