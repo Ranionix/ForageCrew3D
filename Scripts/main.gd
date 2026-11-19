@@ -2,7 +2,7 @@ extends Node3D
 
 const CHARACTER = preload("uid://txiqvo8ar4u")
 
-var players: Array[CharacterBody3D]
+var players: Array[CharacterBody3D] = []
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

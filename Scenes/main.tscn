@@ -2,7 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://dy78qtwysl24q" path="res://Assets/Sky_Day_BlueSky_Equirect.png" id="1_8gbba"]
 [ext_resource type="Script" uid="uid://dpv0y7gvtmjla" path="res://Scripts/main.gd" id="1_kry3j"]
-[ext_resource type="PackedScene" uid="uid://txiqvo8ar4u" path="res://Scenes/character.tscn" id="2_8gbba"]
 [ext_resource type="PackedScene" uid="uid://gh6w3gkuhnf7" path="res://Scenes/forest_gray_box.tscn" id="2_jjvhh"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_37xuy"]
@@ -29,9 +28,6 @@ shadow_enabled = true
 environment = SubResource("Environment_6bp64")
 
 [node name="Forest-GrayBox" parent="." unique_id=214404312 instance=ExtResource("2_jjvhh")]
-
-[node name="CharacterBody3D" parent="." unique_id=52503957 instance=ExtResource("2_8gbba")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7027068, 0, 0)
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=346551265]
 _spawnable_scenes = PackedStringArray("uid://txiqvo8ar4u")

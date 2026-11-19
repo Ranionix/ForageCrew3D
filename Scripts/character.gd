@@ -34,7 +34,6 @@ func _physics_process(delta: float) -> void:
 		velocity.y = JUMP_VELOCITY
 		
 	if Input.is_action_just_pressed("quit"):
-		online_menu.exit_game(name.to_int())
 		get_tree().quit()
 		
 	# Get the input direction and handle the movement/deceleration.

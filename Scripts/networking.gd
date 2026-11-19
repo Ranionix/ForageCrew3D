@@ -13,7 +13,7 @@ func _ready() -> void:
 	Steam.lobby_joined.connect(on_lobby_joined)
 	Steam.join_requested.connect(on_join_requested)
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	Steam.run_callbacks()
 
 func host_lobby() -> void:
@@ -21,27 +21,26 @@ func host_lobby() -> void:
 	Steam.createLobby(LOBBY_TYPE, MAX_MEMBERS)
 	
 # Called after creating a local host
-func on_lobby_created(connect: int, lobby_id: int) -> void:
+func on_lobby_created(result: int, _lobby_id: int) -> void:
 	# Acting as a server
-	if connect == Steam.RESULT_OK:
+	if result == Steam.RESULT_OK:
 		peer = SteamMultiplayerPeer.new()
 		peer.server_relay = true
 		peer.create_host()
 		multiplayer.multiplayer_peer = peer
 		host_created.emit()
 		
-func on_lobby_joined(lobby_id: int, Lobby_permissions: int, locked: bool, response: int) -> void:
+func on_lobby_joined(lobby_id: int, _Lobby_permissions: int, _locked: bool, response: int) -> void:
 	if response == Steam.CHAT_ROOM_ENTER_RESPONSE_SUCCESS:
 		# If we are hosting
 		if Steam.getLobbyOwner(lobby_id) == Steam.getSteamID():
 			return
-		
 		peer =  SteamMultiplayerPeer.new()
 		peer.server_relay = true
 		peer.create_client(Steam.getLobbyOwner(lobby_id))
 		multiplayer.multiplayer_peer = peer
 		
 # Join attempts
-func on_join_requested(lobby_id: int, steam_id: int) -> void:
+func on_join_requested(lobby_id: int, _steam_id: int) -> void:
 	# Emitting "lobby_joined"
 	Steam.joinLobby(lobby_id)
