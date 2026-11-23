@@ -7,6 +7,7 @@ var players: Array[CharacterBody3D] = []
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Networking.host_created.connect(on_host_created)
+	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
 	
 func on_host_created() -> void:
 	# Spawn the server Player
@@ -15,6 +16,9 @@ func on_host_created() -> void:
 
 # Player just connected
 func spawn_player(peer_id: int) -> void:
+	if has_node(str(peer_id)):
+		return
+		
 	var new_player := CHARACTER.instantiate() as CharacterBody3D
 	new_player.name = str(peer_id)
 	add_child(new_player)
@@ -30,3 +34,6 @@ func initialize_player(player: CharacterBody3D) -> void:
 func _on_multiplayer_spawner_spawned(node: Node) -> void:
 	if node is CharacterBody3D:
 		initialize_player(node)
+		
+func _on_peer_disconnected(peer_id: int) -> void:
+	print("Peer disconnected: ", peer_id)
