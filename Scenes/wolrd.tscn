@@ -1,0 +1,1416 @@
+[gd_scene format=3 uid="uid://du5ybuoiwak4w"]
+
+[ext_resource type="PackedScene" uid="uid://myj5fv64n2s6" path="res://Assets/Foliage/FBX/Grass_Common_Short.fbx" id="2_0me8h"]
+[ext_resource type="PackedScene" uid="uid://dqxdv4ddv7ewm" path="res://Assets/World1.glb" id="2_hq4ef"]
+[ext_resource type="PackedScene" uid="uid://dlb1yon6mjyyl" path="res://Assets/Foliage/FBX/Pine_4.fbx" id="3_oph1m"]
+[ext_resource type="PackedScene" uid="uid://b8ggsp72eqxn" path="res://Assets/Foliage/FBX/Pine_2.fbx" id="4_4fmu0"]
+[ext_resource type="PackedScene" uid="uid://ken63cbdr3e4" path="res://Assets/Foliage/FBX/Pine_3.fbx" id="5_pcej0"]
+[ext_resource type="PackedScene" uid="uid://d6tvyncbws40" path="res://Assets/Foliage/FBX/Rock_Medium_1.fbx" id="6_rmbwd"]
+[ext_resource type="PackedScene" uid="uid://d1ov1gorws70s" path="res://Assets/Foliage/FBX/Rock_Medium_2.fbx" id="7_h4r47"]
+[ext_resource type="PackedScene" uid="uid://djj7hivyuqh1p" path="res://Assets/Foliage/FBX/Rock_Medium_3.fbx" id="8_dpjqe"]
+[ext_resource type="PackedScene" uid="uid://dhhx3jbwe7nx8" path="res://Assets/Foliage/FBX/Pebble_Square_6.fbx" id="9_7g21i"]
+[ext_resource type="PackedScene" uid="uid://ds321cyjy7dgt" path="res://Assets/Foliage/FBX/Pebble_Square_5.fbx" id="10_eexb6"]
+[ext_resource type="PackedScene" uid="uid://qy6j3lkinvq8" path="res://Assets/Foliage/FBX/Pebble_Square_2.fbx" id="11_e2v51"]
+[ext_resource type="PackedScene" uid="uid://pkyk6we181hb" path="res://Assets/Foliage/FBX/Pebble_Square_1.fbx" id="12_xsepo"]
+[ext_resource type="PackedScene" uid="uid://r0a6qvd3f5jj" path="res://Assets/Foliage/FBX/Pebble_Round_5.fbx" id="13_cincu"]
+[ext_resource type="PackedScene" uid="uid://b34v1q5ex5njx" path="res://Assets/Foliage/FBX/Pebble_Round_4.fbx" id="14_utk2a"]
+[ext_resource type="PackedScene" uid="uid://s3jdp6lqvyl6" path="res://Assets/Foliage/FBX/Pebble_Round_1.fbx" id="15_4fmu0"]
+[ext_resource type="PackedScene" uid="uid://dp78gixyo16sm" path="res://Assets/Foliage/FBX/Pebble_Round_2.fbx" id="16_pcej0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_08o2g"]
+albedo_color = Color(0.26720026, 0.5809381, 0.6053626, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_0y7bb"]
+material = SubResource("StandardMaterial3D_08o2g")
+size = Vector2(100, 100)
+
+[node name="Wolrd" type="Node3D" unique_id=728164363]
+
+[node name="Floor(Water)" type="MeshInstance3D" parent="." unique_id=1813502700]
+transform = Transform3D(60.635, 0, 0, 0, 60.635, 0, 0, 0, 60.635, 0, -0.074, 0)
+mesh = SubResource("PlaneMesh_0y7bb")
+
+[node name="World1" parent="." unique_id=1634484683 instance=ExtResource("2_hq4ef")]
+transform = Transform3D(24, 0, 0, 0, 24, 0, 0, 0, 24, 0, 6.755, 0)
+
+[node name="Foliage Grass" type="Node3D" parent="." unique_id=1297249500]
+
+[node name="Grass Group" type="Node3D" parent="Foliage Grass" unique_id=1190593586]
+
+[node name="Grass" type="Node3D" parent="Foliage Grass/Grass Group" unique_id=848834766]
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group/Grass" unique_id=929065369 instance=ExtResource("2_0me8h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.303215, 7.1500554, 65.501945)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group/Grass" unique_id=1797227892 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.80781454, 0, -0.58943677, 0, 1, 0, 0.58943677, 0, 0.80781454, 26.868998, 7.1500554, 66.07658)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group/Grass" unique_id=529777466 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 26.303215, 6.7026143, 65.69135)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group/Grass" unique_id=1064214625 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 26.760086, 6.7026143, 66.30496)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group/Grass" unique_id=1519485848 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 26.760086, 6.7026143, 65.312904)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group/Grass" unique_id=1565055671 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 25.48778, 6.7026143, 65.312904)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group/Grass" unique_id=1401847542 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 25.48778, 6.7026143, 66.308334)
+
+[node name="Grass2" type="Node3D" parent="Foliage Grass/Grass Group" unique_id=1355479811]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6063366, 0, 3.5717506)
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group/Grass2" unique_id=683625984 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9882587, 0.0139326425, 0.1521533, 0.033064097, 0.95273495, -0.30199817, -0.1491694, 0.30348316, 0.94108796, 26.294111, 6.527568, 65.30366)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group/Grass2" unique_id=567728299 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.8862557, -0.16762912, -0.4318002, 0.033064097, 0.95273495, -0.30199817, 0.4620148, 0.2533705, 0.84990925, 26.978521, 6.527568, 65.91103)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group/Grass2" unique_id=137605264 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.223053, 6.1972284, 65.28509)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group/Grass2" unique_id=2126088582 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.679924, 6.1972284, 65.8987)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group/Grass2" unique_id=689696027 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.679924, 6.1972284, 64.90664)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group/Grass2" unique_id=849156280 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 25.407618, 6.1972284, 64.90664)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group/Grass2" unique_id=661250295 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 25.407618, 6.1972284, 65.90207)
+
+[node name="Grass3" type="Node3D" parent="Foliage Grass/Grass Group" unique_id=673048594]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1540394, 0.3419342, 1.9926186)
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group/Grass3" unique_id=499095573 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9882587, 0.0139326425, 0.1521533, 0.033064097, 0.95273495, -0.30199817, -0.1491694, 0.30348316, 0.94108796, 26.294111, 6.527568, 65.30366)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group/Grass3" unique_id=2093145800 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.8862557, -0.16762912, -0.4318002, 0.033064097, 0.95273495, -0.30199817, 0.4620148, 0.2533705, 0.84990925, 26.978521, 6.527568, 65.91103)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group/Grass3" unique_id=2037803879 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.223053, 6.1972284, 65.28509)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group/Grass3" unique_id=2133541843 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.679924, 6.1972284, 65.8987)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group/Grass3" unique_id=186816671 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.679924, 6.1972284, 64.90664)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group/Grass3" unique_id=416389231 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 25.407618, 6.1972284, 64.90664)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group/Grass3" unique_id=1651886567 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 25.407618, 6.1972284, 65.90207)
+
+[node name="Grass4" type="Node3D" parent="Foliage Grass/Grass Group" unique_id=455152013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1540394, 0.3419342, 5.1201897)
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group/Grass4" unique_id=2062173789 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.66619074, 0.01393266, 0.74565136, 0.21749172, 0.95273495, -0.21211667, -0.71336347, 0.30348316, 0.631673, 26.28375, 5.6535134, 66.562256)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group/Grass4" unique_id=155255952 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9586412, -0.16762911, 0.23001674, 0.2174917, 0.95273495, -0.21211667, -0.18358809, 0.2533705, 0.9497888, 27.103182, 5.6535134, 67.20691)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group/Grass4" unique_id=486338297 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 26.131813, 5.456459, 66.30698)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group/Grass4" unique_id=1691312420 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 26.588684, 5.456459, 66.92058)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group/Grass4" unique_id=530861744 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 26.588684, 5.456459, 65.92853)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group/Grass4" unique_id=1230102523 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 25.316378, 5.456459, 65.92853)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group/Grass4" unique_id=420672070 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 25.316378, 5.456459, 66.92395)
+
+[node name="Grass5" type="Node3D" parent="Foliage Grass/Grass Group" unique_id=1691532628]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22297096, 0.5769272, 3.1606598)
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group/Grass5" unique_id=741664815 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.7267523, 0.046449978, 0.6853275, 0.07590683, 0.9861696, -0.14733541, -0.68269277, 0.15909737, 0.71317506, 26.289759, 5.650886, 66.548515)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group/Grass5" unique_id=241917417 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9801332, -0.13077252, 0.14912343, 0.14314732, 0.98681974, -0.07547149, -0.13728833, 0.09531872, 0.9859344, 27.059711, 5.711591, 67.2489)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group/Grass5" unique_id=650603040 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 26.145472, 5.4244313, 66.31403)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group/Grass5" unique_id=8087668 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 26.556599, 5.4969296, 66.95509)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group/Grass5" unique_id=204256890 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 26.627468, 5.3460693, 65.97714)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group/Grass5" unique_id=1096250546 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 25.360483, 5.4040265, 65.87639)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group/Grass5" unique_id=515597238 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 25.289371, 5.555399, 66.85766)
+
+[node name="Grass Group3" type="Node3D" parent="Foliage Grass/Grass Group" unique_id=966172046]
+transform = Transform3D(0.9942679, 0, 0.10691764, 0, 1, 0, -0.10691764, 0, 0.9942679, 0, -2.514782, 11.763374)
+
+[node name="Grass" type="Node3D" parent="Foliage Grass/Grass Group/Grass Group3" unique_id=390805430]
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group/Grass Group3/Grass" unique_id=757051922 instance=ExtResource("2_0me8h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.303215, 7.1500554, 65.501945)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group/Grass Group3/Grass" unique_id=1752672797 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.80781454, 0, -0.58943677, 0, 1, 0, 0.58943677, 0, 0.80781454, 26.868998, 7.1500554, 66.07658)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group/Grass Group3/Grass" unique_id=1522433089 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 26.303215, 6.7026143, 65.69135)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group/Grass Group3/Grass" unique_id=1678764904 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 26.760086, 6.7026143, 66.30496)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group/Grass Group3/Grass" unique_id=1558066896 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 26.760086, 6.7026143, 65.312904)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group/Grass Group3/Grass" unique_id=230842424 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 25.48778, 6.7026143, 65.312904)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group/Grass Group3/Grass" unique_id=283558812 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 25.48778, 6.7026143, 66.308334)
+
+[node name="Grass2" type="Node3D" parent="Foliage Grass/Grass Group/Grass Group3" unique_id=2091594017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6063366, 0, 3.5717506)
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group/Grass Group3/Grass2" unique_id=1929576363 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9882587, 0.0139326425, 0.1521533, 0.033064097, 0.95273495, -0.30199817, -0.1491694, 0.30348316, 0.94108796, 26.294111, 6.527568, 65.30366)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group/Grass Group3/Grass2" unique_id=1853522141 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.8862557, -0.16762912, -0.4318002, 0.033064097, 0.95273495, -0.30199817, 0.4620148, 0.2533705, 0.84990925, 26.978521, 6.527568, 65.91103)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group/Grass Group3/Grass2" unique_id=338853517 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.223053, 6.1972284, 65.28509)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group/Grass Group3/Grass2" unique_id=1947053502 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.679924, 6.1972284, 65.8987)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group/Grass Group3/Grass2" unique_id=28716202 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.679924, 6.1972284, 64.90664)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group/Grass Group3/Grass2" unique_id=937580409 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 25.407618, 6.1972284, 64.90664)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group/Grass Group3/Grass2" unique_id=195125089 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 25.407618, 6.1972284, 65.90207)
+
+[node name="Grass3" type="Node3D" parent="Foliage Grass/Grass Group/Grass Group3" unique_id=895421095]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1540394, 0.3419342, 1.9926186)
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group/Grass Group3/Grass3" unique_id=1093924574 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9882587, 0.0139326425, 0.1521533, 0.033064097, 0.95273495, -0.30199817, -0.1491694, 0.30348316, 0.94108796, 26.294111, 6.527568, 65.30366)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group/Grass Group3/Grass3" unique_id=1338581759 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.8862557, -0.16762912, -0.4318002, 0.033064097, 0.95273495, -0.30199817, 0.4620148, 0.2533705, 0.84990925, 26.978521, 6.527568, 65.91103)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group/Grass Group3/Grass3" unique_id=329489398 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.223053, 6.1972284, 65.28509)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group/Grass Group3/Grass3" unique_id=230531175 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.679924, 6.1972284, 65.8987)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group/Grass Group3/Grass3" unique_id=689694001 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.679924, 6.1972284, 64.90664)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group/Grass Group3/Grass3" unique_id=863766810 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 25.407618, 6.1972284, 64.90664)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group/Grass Group3/Grass3" unique_id=1902569656 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 25.407618, 6.1972284, 65.90207)
+
+[node name="Grass4" type="Node3D" parent="Foliage Grass/Grass Group/Grass Group3" unique_id=296394599]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1540394, 0.3419342, 5.1201897)
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group/Grass Group3/Grass4" unique_id=543792301 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.66619074, 0.01393266, 0.74565136, 0.21749172, 0.95273495, -0.21211667, -0.71336347, 0.30348316, 0.631673, 26.28375, 5.6535134, 66.562256)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group/Grass Group3/Grass4" unique_id=1410445624 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9586412, -0.16762911, 0.23001674, 0.2174917, 0.95273495, -0.21211667, -0.18358809, 0.2533705, 0.9497888, 27.103182, 5.6535134, 67.20691)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group/Grass Group3/Grass4" unique_id=454350199 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 26.131813, 5.456459, 66.30698)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group/Grass Group3/Grass4" unique_id=1816242658 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 26.588684, 5.456459, 66.92058)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group/Grass Group3/Grass4" unique_id=101011284 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 26.588684, 5.456459, 65.92853)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group/Grass Group3/Grass4" unique_id=2144530690 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 25.316378, 5.456459, 65.92853)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group/Grass Group3/Grass4" unique_id=756999753 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 25.316378, 5.456459, 66.92395)
+
+[node name="Grass5" type="Node3D" parent="Foliage Grass/Grass Group/Grass Group3" unique_id=31546321]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22297096, 0.5769272, 3.1606598)
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group/Grass Group3/Grass5" unique_id=455734054 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.7267523, 0.046449978, 0.6853275, 0.07590683, 0.9861696, -0.14733541, -0.68269277, 0.15909737, 0.71317506, 26.289759, 5.650886, 66.548515)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group/Grass Group3/Grass5" unique_id=67309157 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9801332, -0.13077252, 0.14912343, 0.14314732, 0.98681974, -0.07547149, -0.13728833, 0.09531872, 0.9859344, 27.059711, 5.711591, 67.2489)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group/Grass Group3/Grass5" unique_id=1077781942 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 26.145472, 5.4244313, 66.31403)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group/Grass Group3/Grass5" unique_id=1406726967 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 26.556599, 5.4969296, 66.95509)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group/Grass Group3/Grass5" unique_id=483648117 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 26.627468, 5.3460693, 65.97714)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group/Grass Group3/Grass5" unique_id=1891511020 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 25.360483, 5.4040265, 65.87639)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group/Grass Group3/Grass5" unique_id=1537735398 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 25.289371, 5.555399, 66.85766)
+
+[node name="Grass Group3" type="Node3D" parent="Foliage Grass" unique_id=744030496]
+transform = Transform3D(0.96158874, 0, -0.2744942, 0, 1, 0, 0.2744942, 0, 0.96158874, 0, -2.6479378, 0)
+
+[node name="Grass" type="Node3D" parent="Foliage Grass/Grass Group3" unique_id=364220462]
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group3/Grass" unique_id=622676678 instance=ExtResource("2_0me8h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.303215, 7.1500554, 65.501945)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group3/Grass" unique_id=1006645064 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.80781454, 0, -0.58943677, 0, 1, 0, 0.58943677, 0, 0.80781454, 26.868998, 7.1500554, 66.07658)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group3/Grass" unique_id=1032351315 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 26.303215, 6.7026143, 65.69135)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group3/Grass" unique_id=1974695823 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 26.760086, 6.7026143, 66.30496)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group3/Grass" unique_id=1814376082 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 26.760086, 6.7026143, 65.312904)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group3/Grass" unique_id=1896734142 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 25.48778, 6.7026143, 65.312904)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group3/Grass" unique_id=2113759007 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 25.48778, 6.7026143, 66.308334)
+
+[node name="Grass2" type="Node3D" parent="Foliage Grass/Grass Group3" unique_id=1955783162]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6063366, 0, 3.5717506)
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group3/Grass2" unique_id=1443549870 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9882587, 0.0139326425, 0.1521533, 0.033064097, 0.95273495, -0.30199817, -0.1491694, 0.30348316, 0.94108796, 26.294111, 6.527568, 65.30366)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group3/Grass2" unique_id=1469421464 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.8862557, -0.16762912, -0.4318002, 0.033064097, 0.95273495, -0.30199817, 0.4620148, 0.2533705, 0.84990925, 26.978521, 6.527568, 65.91103)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group3/Grass2" unique_id=336290710 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.223053, 6.1972284, 65.28509)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group3/Grass2" unique_id=730187151 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.679924, 6.1972284, 65.8987)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group3/Grass2" unique_id=1049484042 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.679924, 6.1972284, 64.90664)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group3/Grass2" unique_id=254690325 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 25.407618, 6.1972284, 64.90664)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group3/Grass2" unique_id=583805365 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 25.407618, 6.1972284, 65.90207)
+
+[node name="Grass3" type="Node3D" parent="Foliage Grass/Grass Group3" unique_id=402659847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1540394, 0.3419342, 1.9926186)
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group3/Grass3" unique_id=459822454 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9882587, 0.0139326425, 0.1521533, 0.033064097, 0.95273495, -0.30199817, -0.1491694, 0.30348316, 0.94108796, 26.294111, 6.527568, 65.30366)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group3/Grass3" unique_id=491609567 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.8862557, -0.16762912, -0.4318002, 0.033064097, 0.95273495, -0.30199817, 0.4620148, 0.2533705, 0.84990925, 26.978521, 6.527568, 65.91103)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group3/Grass3" unique_id=1391245009 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.223053, 6.1972284, 65.28509)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group3/Grass3" unique_id=989824727 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.679924, 6.1972284, 65.8987)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group3/Grass3" unique_id=2077950094 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.679924, 6.1972284, 64.90664)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group3/Grass3" unique_id=2090808394 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 25.407618, 6.1972284, 64.90664)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group3/Grass3" unique_id=1956352030 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 25.407618, 6.1972284, 65.90207)
+
+[node name="Grass4" type="Node3D" parent="Foliage Grass/Grass Group3" unique_id=1798993212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1540394, 0.3419342, 5.1201897)
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group3/Grass4" unique_id=1771264156 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.66619074, 0.01393266, 0.74565136, 0.21749172, 0.95273495, -0.21211667, -0.71336347, 0.30348316, 0.631673, 26.28375, 5.6535134, 66.562256)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group3/Grass4" unique_id=1026158527 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9586412, -0.16762911, 0.23001674, 0.2174917, 0.95273495, -0.21211667, -0.18358809, 0.2533705, 0.9497888, 27.103182, 5.6535134, 67.20691)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group3/Grass4" unique_id=1018578375 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 26.131813, 5.456459, 66.30698)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group3/Grass4" unique_id=1136982467 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 26.588684, 5.456459, 66.92058)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group3/Grass4" unique_id=1033543430 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 26.588684, 5.456459, 65.92853)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group3/Grass4" unique_id=1228364337 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 25.316378, 5.456459, 65.92853)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group3/Grass4" unique_id=1613003400 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 25.316378, 5.456459, 66.92395)
+
+[node name="Grass5" type="Node3D" parent="Foliage Grass/Grass Group3" unique_id=334857719]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22297096, 0.5769272, 3.1606598)
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group3/Grass5" unique_id=1879235296 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.7267523, 0.046449978, 0.6853275, 0.07590683, 0.9861696, -0.14733541, -0.68269277, 0.15909737, 0.71317506, 26.289759, 5.650886, 66.548515)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group3/Grass5" unique_id=1987225862 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9801332, -0.13077252, 0.14912343, 0.14314732, 0.98681974, -0.07547149, -0.13728833, 0.09531872, 0.9859344, 27.059711, 5.711591, 67.2489)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group3/Grass5" unique_id=2056143644 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 26.145472, 5.4244313, 66.31403)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group3/Grass5" unique_id=1948080800 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 26.556599, 5.4969296, 66.95509)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group3/Grass5" unique_id=1550500755 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 26.627468, 5.3460693, 65.97714)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group3/Grass5" unique_id=139296025 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 25.360483, 5.4040265, 65.87639)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group3/Grass5" unique_id=1850950072 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 25.289371, 5.555399, 66.85766)
+
+[node name="Grass Group3" type="Node3D" parent="Foliage Grass/Grass Group3" unique_id=90922771]
+transform = Transform3D(0.9942679, 0, 0.10691764, 0, 1, 0, -0.10691764, 0, 0.9942679, 0, -2.514782, 11.763374)
+
+[node name="Grass" type="Node3D" parent="Foliage Grass/Grass Group3/Grass Group3" unique_id=101149763]
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group3/Grass Group3/Grass" unique_id=1986948936 instance=ExtResource("2_0me8h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.303215, 7.1500554, 65.501945)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group3/Grass Group3/Grass" unique_id=365207793 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.80781454, 0, -0.58943677, 0, 1, 0, 0.58943677, 0, 0.80781454, 26.868998, 7.1500554, 66.07658)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group3/Grass Group3/Grass" unique_id=1980807236 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 26.303215, 6.7026143, 65.69135)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group3/Grass Group3/Grass" unique_id=1788100308 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 26.760086, 6.7026143, 66.30496)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group3/Grass Group3/Grass" unique_id=596370408 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 26.760086, 6.7026143, 65.312904)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group3/Grass Group3/Grass" unique_id=815821859 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 25.48778, 6.7026143, 65.312904)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group3/Grass Group3/Grass" unique_id=1512966647 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 25.48778, 6.7026143, 66.308334)
+
+[node name="Grass2" type="Node3D" parent="Foliage Grass/Grass Group3/Grass Group3" unique_id=263135994]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6063366, 0, 3.5717506)
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group3/Grass Group3/Grass2" unique_id=1370775568 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9882587, 0.0139326425, 0.1521533, 0.033064097, 0.95273495, -0.30199817, -0.1491694, 0.30348316, 0.94108796, 26.294111, 6.527568, 65.30366)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group3/Grass Group3/Grass2" unique_id=2055740167 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.8862557, -0.16762912, -0.4318002, 0.033064097, 0.95273495, -0.30199817, 0.4620148, 0.2533705, 0.84990925, 26.978521, 6.527568, 65.91103)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group3/Grass Group3/Grass2" unique_id=554083778 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.223053, 6.1972284, 65.28509)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group3/Grass Group3/Grass2" unique_id=1288006207 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.679924, 6.1972284, 65.8987)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group3/Grass Group3/Grass2" unique_id=933394404 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.679924, 6.1972284, 64.90664)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group3/Grass Group3/Grass2" unique_id=1892036141 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 25.407618, 6.1972284, 64.90664)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group3/Grass Group3/Grass2" unique_id=712787218 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 25.407618, 6.1972284, 65.90207)
+
+[node name="Grass3" type="Node3D" parent="Foliage Grass/Grass Group3/Grass Group3" unique_id=1472927317]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1540394, 0.3419342, 1.9926186)
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group3/Grass Group3/Grass3" unique_id=877304598 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9882587, 0.0139326425, 0.1521533, 0.033064097, 0.95273495, -0.30199817, -0.1491694, 0.30348316, 0.94108796, 26.294111, 6.527568, 65.30366)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group3/Grass Group3/Grass3" unique_id=55602007 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.8862557, -0.16762912, -0.4318002, 0.033064097, 0.95273495, -0.30199817, 0.4620148, 0.2533705, 0.84990925, 26.978521, 6.527568, 65.91103)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group3/Grass Group3/Grass3" unique_id=15316082 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.223053, 6.1972284, 65.28509)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group3/Grass Group3/Grass3" unique_id=296654364 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.679924, 6.1972284, 65.8987)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group3/Grass Group3/Grass3" unique_id=1990414145 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.679924, 6.1972284, 64.90664)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group3/Grass Group3/Grass3" unique_id=1613631030 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 25.407618, 6.1972284, 64.90664)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group3/Grass Group3/Grass3" unique_id=86668899 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 25.407618, 6.1972284, 65.90207)
+
+[node name="Grass4" type="Node3D" parent="Foliage Grass/Grass Group3/Grass Group3" unique_id=1626988552]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1540394, 0.3419342, 5.1201897)
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group3/Grass Group3/Grass4" unique_id=1606732700 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.66619074, 0.01393266, 0.74565136, 0.21749172, 0.95273495, -0.21211667, -0.71336347, 0.30348316, 0.631673, 26.28375, 5.6535134, 66.562256)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group3/Grass Group3/Grass4" unique_id=1309027711 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9586412, -0.16762911, 0.23001674, 0.2174917, 0.95273495, -0.21211667, -0.18358809, 0.2533705, 0.9497888, 27.103182, 5.6535134, 67.20691)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group3/Grass Group3/Grass4" unique_id=1622994760 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 26.131813, 5.456459, 66.30698)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group3/Grass Group3/Grass4" unique_id=820788325 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 26.588684, 5.456459, 66.92058)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group3/Grass Group3/Grass4" unique_id=466643230 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 26.588684, 5.456459, 65.92853)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group3/Grass Group3/Grass4" unique_id=73783884 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 25.316378, 5.456459, 65.92853)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group3/Grass Group3/Grass4" unique_id=776165089 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 25.316378, 5.456459, 66.92395)
+
+[node name="Grass5" type="Node3D" parent="Foliage Grass/Grass Group3/Grass Group3" unique_id=1798287726]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22297096, 0.5769272, 3.1606598)
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group3/Grass Group3/Grass5" unique_id=380096619 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.7267523, 0.046449978, 0.6853275, 0.07590683, 0.9861696, -0.14733541, -0.68269277, 0.15909737, 0.71317506, 26.289759, 5.650886, 66.548515)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group3/Grass Group3/Grass5" unique_id=1282606758 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9801332, -0.13077252, 0.14912343, 0.14314732, 0.98681974, -0.07547149, -0.13728833, 0.09531872, 0.9859344, 27.059711, 5.711591, 67.2489)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group3/Grass Group3/Grass5" unique_id=18117038 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 26.145472, 5.4244313, 66.31403)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group3/Grass Group3/Grass5" unique_id=1866449789 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 26.556599, 5.4969296, 66.95509)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group3/Grass Group3/Grass5" unique_id=904106620 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 26.627468, 5.3460693, 65.97714)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group3/Grass Group3/Grass5" unique_id=122381966 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 25.360483, 5.4040265, 65.87639)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group3/Grass Group3/Grass5" unique_id=823899283 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 25.289371, 5.555399, 66.85766)
+
+[node name="Grass Group4" type="Node3D" parent="Foliage Grass" unique_id=172026460]
+transform = Transform3D(0.96158874, 0, -0.2744942, 0, 1, 0, 0.2744942, 0, 0.96158874, -15.105497, -1.9244537, 0.0934124)
+
+[node name="Grass" type="Node3D" parent="Foliage Grass/Grass Group4" unique_id=773425059]
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group4/Grass" unique_id=966718034 instance=ExtResource("2_0me8h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.303215, 7.1500554, 65.501945)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group4/Grass" unique_id=1337380709 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.80781454, 0, -0.58943677, 0, 1, 0, 0.58943677, 0, 0.80781454, 26.868998, 7.1500554, 66.07658)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group4/Grass" unique_id=868330639 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 26.303215, 6.7026143, 65.69135)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group4/Grass" unique_id=424361771 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 26.760086, 6.7026143, 66.30496)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group4/Grass" unique_id=735304787 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 26.760086, 6.7026143, 65.312904)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group4/Grass" unique_id=1182880745 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 25.48778, 6.7026143, 65.312904)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group4/Grass" unique_id=386538835 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 25.48778, 6.7026143, 66.308334)
+
+[node name="Grass2" type="Node3D" parent="Foliage Grass/Grass Group4" unique_id=1348012955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6063366, 0, 3.5717506)
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group4/Grass2" unique_id=1584949252 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9882587, 0.0139326425, 0.1521533, 0.033064097, 0.95273495, -0.30199817, -0.1491694, 0.30348316, 0.94108796, 26.294111, 6.527568, 65.30366)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group4/Grass2" unique_id=914431090 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.8862557, -0.16762912, -0.4318002, 0.033064097, 0.95273495, -0.30199817, 0.4620148, 0.2533705, 0.84990925, 26.978521, 6.527568, 65.91103)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group4/Grass2" unique_id=431670703 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.223053, 6.1972284, 65.28509)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group4/Grass2" unique_id=535292886 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.679924, 6.1972284, 65.8987)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group4/Grass2" unique_id=696482965 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.679924, 6.1972284, 64.90664)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group4/Grass2" unique_id=941962414 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 25.407618, 6.1972284, 64.90664)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group4/Grass2" unique_id=2113603323 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 25.407618, 6.1972284, 65.90207)
+
+[node name="Grass3" type="Node3D" parent="Foliage Grass/Grass Group4" unique_id=1682019344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1540394, 0.3419342, 1.9926186)
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group4/Grass3" unique_id=2000566376 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9882587, 0.0139326425, 0.1521533, 0.033064097, 0.95273495, -0.30199817, -0.1491694, 0.30348316, 0.94108796, 26.294111, 6.527568, 65.30366)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group4/Grass3" unique_id=1775521057 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.8862557, -0.16762912, -0.4318002, 0.033064097, 0.95273495, -0.30199817, 0.4620148, 0.2533705, 0.84990925, 26.978521, 6.527568, 65.91103)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group4/Grass3" unique_id=582436351 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.223053, 6.1972284, 65.28509)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group4/Grass3" unique_id=1583853924 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.679924, 6.1972284, 65.8987)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group4/Grass3" unique_id=1847618653 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.679924, 6.1972284, 64.90664)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group4/Grass3" unique_id=1453069653 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 25.407618, 6.1972284, 64.90664)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group4/Grass3" unique_id=1640106605 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 25.407618, 6.1972284, 65.90207)
+
+[node name="Grass4" type="Node3D" parent="Foliage Grass/Grass Group4" unique_id=709928491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1540394, 0.3419342, 5.1201897)
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group4/Grass4" unique_id=1988042698 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.66619074, 0.01393266, 0.74565136, 0.21749172, 0.95273495, -0.21211667, -0.71336347, 0.30348316, 0.631673, 26.28375, 5.6535134, 66.562256)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group4/Grass4" unique_id=629732761 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9586412, -0.16762911, 0.23001674, 0.2174917, 0.95273495, -0.21211667, -0.18358809, 0.2533705, 0.9497888, 27.103182, 5.6535134, 67.20691)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group4/Grass4" unique_id=391059645 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 26.131813, 5.456459, 66.30698)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group4/Grass4" unique_id=1901105551 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 26.588684, 5.456459, 66.92058)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group4/Grass4" unique_id=1635397378 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 26.588684, 5.456459, 65.92853)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group4/Grass4" unique_id=1106503073 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 25.316378, 5.456459, 65.92853)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group4/Grass4" unique_id=2115261055 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 25.316378, 5.456459, 66.92395)
+
+[node name="Grass5" type="Node3D" parent="Foliage Grass/Grass Group4" unique_id=1192776471]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22297096, 0.5769272, 3.1606598)
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group4/Grass5" unique_id=2097702740 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.7267523, 0.046449978, 0.6853275, 0.07590683, 0.9861696, -0.14733541, -0.68269277, 0.15909737, 0.71317506, 26.289759, 5.650886, 66.548515)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group4/Grass5" unique_id=379359073 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9801332, -0.13077252, 0.14912343, 0.14314732, 0.98681974, -0.07547149, -0.13728833, 0.09531872, 0.9859344, 27.059711, 5.711591, 67.2489)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group4/Grass5" unique_id=1593358580 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 26.145472, 5.4244313, 66.31403)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group4/Grass5" unique_id=670962250 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 26.556599, 5.4969296, 66.95509)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group4/Grass5" unique_id=325431098 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 26.627468, 5.3460693, 65.97714)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group4/Grass5" unique_id=1621581876 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 25.360483, 5.4040265, 65.87639)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group4/Grass5" unique_id=1511359857 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 25.289371, 5.555399, 66.85766)
+
+[node name="Grass Group3" type="Node3D" parent="Foliage Grass/Grass Group4" unique_id=603411140]
+transform = Transform3D(0.9942679, 0, 0.10691764, 0, 1, 0, -0.10691764, 0, 0.9942679, 0, -2.514782, 11.763374)
+
+[node name="Grass" type="Node3D" parent="Foliage Grass/Grass Group4/Grass Group3" unique_id=1126693034]
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group4/Grass Group3/Grass" unique_id=1362159163 instance=ExtResource("2_0me8h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.303215, 7.1500554, 65.501945)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group4/Grass Group3/Grass" unique_id=1687015006 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.80781454, 0, -0.58943677, 0, 1, 0, 0.58943677, 0, 0.80781454, 26.868998, 7.1500554, 66.07658)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group4/Grass Group3/Grass" unique_id=157996865 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 26.303215, 6.7026143, 65.69135)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group4/Grass Group3/Grass" unique_id=428025910 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 26.760086, 6.7026143, 66.30496)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group4/Grass Group3/Grass" unique_id=1531946241 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 26.760086, 6.7026143, 65.312904)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group4/Grass Group3/Grass" unique_id=1416031564 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 25.48778, 6.7026143, 65.312904)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group4/Grass Group3/Grass" unique_id=422838278 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 25.48778, 6.7026143, 66.308334)
+
+[node name="Grass2" type="Node3D" parent="Foliage Grass/Grass Group4/Grass Group3" unique_id=1989061497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6063366, 0, 3.5717506)
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group4/Grass Group3/Grass2" unique_id=978213799 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9882587, 0.0139326425, 0.1521533, 0.033064097, 0.95273495, -0.30199817, -0.1491694, 0.30348316, 0.94108796, 26.294111, 6.527568, 65.30366)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group4/Grass Group3/Grass2" unique_id=865779428 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.8862557, -0.16762912, -0.4318002, 0.033064097, 0.95273495, -0.30199817, 0.4620148, 0.2533705, 0.84990925, 26.978521, 6.527568, 65.91103)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group4/Grass Group3/Grass2" unique_id=1091184337 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.223053, 6.1972284, 65.28509)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group4/Grass Group3/Grass2" unique_id=1598950488 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.679924, 6.1972284, 65.8987)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group4/Grass Group3/Grass2" unique_id=1758656998 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.679924, 6.1972284, 64.90664)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group4/Grass Group3/Grass2" unique_id=531060815 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 25.407618, 6.1972284, 64.90664)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group4/Grass Group3/Grass2" unique_id=1193175951 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 25.407618, 6.1972284, 65.90207)
+
+[node name="Grass3" type="Node3D" parent="Foliage Grass/Grass Group4/Grass Group3" unique_id=1195109449]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1540394, 0.3419342, 1.9926186)
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group4/Grass Group3/Grass3" unique_id=445468042 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9882587, 0.0139326425, 0.1521533, 0.033064097, 0.95273495, -0.30199817, -0.1491694, 0.30348316, 0.94108796, 26.294111, 6.527568, 65.30366)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group4/Grass Group3/Grass3" unique_id=2070908280 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.8862557, -0.16762912, -0.4318002, 0.033064097, 0.95273495, -0.30199817, 0.4620148, 0.2533705, 0.84990925, 26.978521, 6.527568, 65.91103)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group4/Grass Group3/Grass3" unique_id=1335310461 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.223053, 6.1972284, 65.28509)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group4/Grass Group3/Grass3" unique_id=1399100426 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.679924, 6.1972284, 65.8987)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group4/Grass Group3/Grass3" unique_id=1082280629 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.679924, 6.1972284, 64.90664)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group4/Grass Group3/Grass3" unique_id=748472785 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 25.407618, 6.1972284, 64.90664)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group4/Grass Group3/Grass3" unique_id=2103681504 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 25.407618, 6.1972284, 65.90207)
+
+[node name="Grass4" type="Node3D" parent="Foliage Grass/Grass Group4/Grass Group3" unique_id=1406370506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1540394, 0.3419342, 5.1201897)
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group4/Grass Group3/Grass4" unique_id=471348711 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.66619074, 0.01393266, 0.74565136, 0.21749172, 0.95273495, -0.21211667, -0.71336347, 0.30348316, 0.631673, 26.28375, 5.6535134, 66.562256)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group4/Grass Group3/Grass4" unique_id=1610459242 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9586412, -0.16762911, 0.23001674, 0.2174917, 0.95273495, -0.21211667, -0.18358809, 0.2533705, 0.9497888, 27.103182, 5.6535134, 67.20691)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group4/Grass Group3/Grass4" unique_id=827771157 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 26.131813, 5.456459, 66.30698)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group4/Grass Group3/Grass4" unique_id=2146196028 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 26.588684, 5.456459, 66.92058)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group4/Grass Group3/Grass4" unique_id=1639126696 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 26.588684, 5.456459, 65.92853)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group4/Grass Group3/Grass4" unique_id=424657318 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 25.316378, 5.456459, 65.92853)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group4/Grass Group3/Grass4" unique_id=1992224102 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 25.316378, 5.456459, 66.92395)
+
+[node name="Grass5" type="Node3D" parent="Foliage Grass/Grass Group4/Grass Group3" unique_id=659967951]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22297096, 0.5769272, 3.1606598)
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group4/Grass Group3/Grass5" unique_id=1122893341 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.7267523, 0.046449978, 0.6853275, 0.07590683, 0.9861696, -0.14733541, -0.68269277, 0.15909737, 0.71317506, 26.289759, 5.650886, 66.548515)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group4/Grass Group3/Grass5" unique_id=1911878412 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9801332, -0.13077252, 0.14912343, 0.14314732, 0.98681974, -0.07547149, -0.13728833, 0.09531872, 0.9859344, 27.059711, 5.711591, 67.2489)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group4/Grass Group3/Grass5" unique_id=2007294551 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 26.145472, 5.4244313, 66.31403)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group4/Grass Group3/Grass5" unique_id=805765471 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 26.556599, 5.4969296, 66.95509)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group4/Grass Group3/Grass5" unique_id=161895092 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 26.627468, 5.3460693, 65.97714)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group4/Grass Group3/Grass5" unique_id=909301715 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 25.360483, 5.4040265, 65.87639)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group4/Grass Group3/Grass5" unique_id=1337700254 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 25.289371, 5.555399, 66.85766)
+
+[node name="Grass Group5" type="Node3D" parent="Foliage Grass" unique_id=1967976268]
+transform = Transform3D(0.96158874, 0, -0.2744942, 0, 1, 0, 0.2744942, 0, 0.96158874, 16.161953, -1.2943916, -1.3331327)
+
+[node name="Grass" type="Node3D" parent="Foliage Grass/Grass Group5" unique_id=1511468421]
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group5/Grass" unique_id=724241234 instance=ExtResource("2_0me8h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.303215, 7.1500554, 65.501945)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group5/Grass" unique_id=954923271 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.80781454, 0, -0.58943677, 0, 1, 0, 0.58943677, 0, 0.80781454, 26.868998, 7.1500554, 66.07658)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group5/Grass" unique_id=1734716997 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 26.303215, 6.7026143, 65.69135)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group5/Grass" unique_id=1253438679 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 26.760086, 6.7026143, 66.30496)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group5/Grass" unique_id=102377287 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 26.760086, 6.7026143, 65.312904)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group5/Grass" unique_id=288621538 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 25.48778, 6.7026143, 65.312904)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group5/Grass" unique_id=1436349005 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 25.48778, 6.7026143, 66.308334)
+
+[node name="Grass2" type="Node3D" parent="Foliage Grass/Grass Group5" unique_id=1818435232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6063366, 0, 3.5717506)
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group5/Grass2" unique_id=1986097141 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9882587, 0.0139326425, 0.1521533, 0.033064097, 0.95273495, -0.30199817, -0.1491694, 0.30348316, 0.94108796, 26.294111, 6.527568, 65.30366)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group5/Grass2" unique_id=1583171545 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.8862557, -0.16762912, -0.4318002, 0.033064097, 0.95273495, -0.30199817, 0.4620148, 0.2533705, 0.84990925, 26.978521, 6.527568, 65.91103)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group5/Grass2" unique_id=1045990706 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.223053, 6.1972284, 65.28509)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group5/Grass2" unique_id=1615065976 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.679924, 6.1972284, 65.8987)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group5/Grass2" unique_id=1233535365 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.679924, 6.1972284, 64.90664)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group5/Grass2" unique_id=18170107 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 25.407618, 6.1972284, 64.90664)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group5/Grass2" unique_id=960335238 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 25.407618, 6.1972284, 65.90207)
+
+[node name="Grass3" type="Node3D" parent="Foliage Grass/Grass Group5" unique_id=459064097]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1540394, 0.3419342, 1.9926186)
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group5/Grass3" unique_id=727774993 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9882587, 0.0139326425, 0.1521533, 0.033064097, 0.95273495, -0.30199817, -0.1491694, 0.30348316, 0.94108796, 26.294111, 6.527568, 65.30366)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group5/Grass3" unique_id=667782228 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.8862557, -0.16762912, -0.4318002, 0.033064097, 0.95273495, -0.30199817, 0.4620148, 0.2533705, 0.84990925, 26.978521, 6.527568, 65.91103)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group5/Grass3" unique_id=1877199295 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.223053, 6.1972284, 65.28509)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group5/Grass3" unique_id=284467865 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.679924, 6.1972284, 65.8987)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group5/Grass3" unique_id=781829789 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.679924, 6.1972284, 64.90664)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group5/Grass3" unique_id=1778090253 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 25.407618, 6.1972284, 64.90664)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group5/Grass3" unique_id=1574254115 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 25.407618, 6.1972284, 65.90207)
+
+[node name="Grass4" type="Node3D" parent="Foliage Grass/Grass Group5" unique_id=325306204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1540394, 0.3419342, 5.1201897)
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group5/Grass4" unique_id=582843453 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.66619074, 0.01393266, 0.74565136, 0.21749172, 0.95273495, -0.21211667, -0.71336347, 0.30348316, 0.631673, 26.28375, 5.6535134, 66.562256)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group5/Grass4" unique_id=1746201935 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9586412, -0.16762911, 0.23001674, 0.2174917, 0.95273495, -0.21211667, -0.18358809, 0.2533705, 0.9497888, 27.103182, 5.6535134, 67.20691)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group5/Grass4" unique_id=1192726449 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 26.131813, 5.456459, 66.30698)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group5/Grass4" unique_id=1866200659 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 26.588684, 5.456459, 66.92058)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group5/Grass4" unique_id=1442069948 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 26.588684, 5.456459, 65.92853)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group5/Grass4" unique_id=498858526 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 25.316378, 5.456459, 65.92853)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group5/Grass4" unique_id=673065093 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 25.316378, 5.456459, 66.92395)
+
+[node name="Grass5" type="Node3D" parent="Foliage Grass/Grass Group5" unique_id=363019730]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22297096, 0.5769272, 3.1606598)
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group5/Grass5" unique_id=1882827090 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.7267523, 0.046449978, 0.6853275, 0.07590683, 0.9861696, -0.14733541, -0.68269277, 0.15909737, 0.71317506, 26.289759, 5.650886, 66.548515)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group5/Grass5" unique_id=1269827806 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9801332, -0.13077252, 0.14912343, 0.14314732, 0.98681974, -0.07547149, -0.13728833, 0.09531872, 0.9859344, 27.059711, 5.711591, 67.2489)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group5/Grass5" unique_id=496799917 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 26.145472, 5.4244313, 66.31403)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group5/Grass5" unique_id=332919089 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 26.556599, 5.4969296, 66.95509)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group5/Grass5" unique_id=1588422196 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 26.627468, 5.3460693, 65.97714)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group5/Grass5" unique_id=1675284779 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 25.360483, 5.4040265, 65.87639)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group5/Grass5" unique_id=1215490806 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 25.289371, 5.555399, 66.85766)
+
+[node name="Grass Group3" type="Node3D" parent="Foliage Grass/Grass Group5" unique_id=1173944068]
+transform = Transform3D(0.9942679, 0, 0.10691764, 0, 1, 0, -0.10691764, 0, 0.9942679, 0, -2.514782, 11.763374)
+
+[node name="Grass" type="Node3D" parent="Foliage Grass/Grass Group5/Grass Group3" unique_id=2132313606]
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group5/Grass Group3/Grass" unique_id=765785515 instance=ExtResource("2_0me8h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.303215, 7.1500554, 65.501945)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group5/Grass Group3/Grass" unique_id=101088853 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.80781454, 0, -0.58943677, 0, 1, 0, 0.58943677, 0, 0.80781454, 26.868998, 7.1500554, 66.07658)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group5/Grass Group3/Grass" unique_id=482576271 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 26.303215, 6.7026143, 65.69135)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group5/Grass Group3/Grass" unique_id=263045851 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 26.760086, 6.7026143, 66.30496)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group5/Grass Group3/Grass" unique_id=235571325 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 26.760086, 6.7026143, 65.312904)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group5/Grass Group3/Grass" unique_id=390711833 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 25.48778, 6.7026143, 65.312904)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group5/Grass Group3/Grass" unique_id=1820718542 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 25.48778, 6.7026143, 66.308334)
+
+[node name="Grass2" type="Node3D" parent="Foliage Grass/Grass Group5/Grass Group3" unique_id=430224884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6063366, 0, 3.5717506)
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group5/Grass Group3/Grass2" unique_id=1199164684 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9882587, 0.0139326425, 0.1521533, 0.033064097, 0.95273495, -0.30199817, -0.1491694, 0.30348316, 0.94108796, 26.294111, 6.527568, 65.30366)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group5/Grass Group3/Grass2" unique_id=854935675 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.8862557, -0.16762912, -0.4318002, 0.033064097, 0.95273495, -0.30199817, 0.4620148, 0.2533705, 0.84990925, 26.978521, 6.527568, 65.91103)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group5/Grass Group3/Grass2" unique_id=719277108 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.223053, 6.1972284, 65.28509)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group5/Grass Group3/Grass2" unique_id=1639359260 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.679924, 6.1972284, 65.8987)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group5/Grass Group3/Grass2" unique_id=1692275983 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.679924, 6.1972284, 64.90664)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group5/Grass Group3/Grass2" unique_id=597885845 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 25.407618, 6.1972284, 64.90664)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group5/Grass Group3/Grass2" unique_id=296440098 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 25.407618, 6.1972284, 65.90207)
+
+[node name="Grass3" type="Node3D" parent="Foliage Grass/Grass Group5/Grass Group3" unique_id=1194891173]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1540394, 0.3419342, 1.9926186)
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group5/Grass Group3/Grass3" unique_id=162229558 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9882587, 0.0139326425, 0.1521533, 0.033064097, 0.95273495, -0.30199817, -0.1491694, 0.30348316, 0.94108796, 26.294111, 6.527568, 65.30366)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group5/Grass Group3/Grass3" unique_id=1890983612 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.8862557, -0.16762912, -0.4318002, 0.033064097, 0.95273495, -0.30199817, 0.4620148, 0.2533705, 0.84990925, 26.978521, 6.527568, 65.91103)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group5/Grass Group3/Grass3" unique_id=1435523789 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.223053, 6.1972284, 65.28509)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group5/Grass Group3/Grass3" unique_id=778039055 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.679924, 6.1972284, 65.8987)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group5/Grass Group3/Grass3" unique_id=254932234 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.679924, 6.1972284, 64.90664)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group5/Grass Group3/Grass3" unique_id=1742574385 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 25.407618, 6.1972284, 64.90664)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group5/Grass Group3/Grass3" unique_id=89954534 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 25.407618, 6.1972284, 65.90207)
+
+[node name="Grass4" type="Node3D" parent="Foliage Grass/Grass Group5/Grass Group3" unique_id=211104780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1540394, 0.3419342, 5.1201897)
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group5/Grass Group3/Grass4" unique_id=1307504809 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.66619074, 0.01393266, 0.74565136, 0.21749172, 0.95273495, -0.21211667, -0.71336347, 0.30348316, 0.631673, 26.28375, 5.6535134, 66.562256)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group5/Grass Group3/Grass4" unique_id=157337810 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9586412, -0.16762911, 0.23001674, 0.2174917, 0.95273495, -0.21211667, -0.18358809, 0.2533705, 0.9497888, 27.103182, 5.6535134, 67.20691)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group5/Grass Group3/Grass4" unique_id=199971196 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 26.131813, 5.456459, 66.30698)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group5/Grass Group3/Grass4" unique_id=1113972077 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 26.588684, 5.456459, 66.92058)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group5/Grass Group3/Grass4" unique_id=294882646 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 26.588684, 5.456459, 65.92853)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group5/Grass Group3/Grass4" unique_id=494861800 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 25.316378, 5.456459, 65.92853)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group5/Grass Group3/Grass4" unique_id=170109121 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 25.316378, 5.456459, 66.92395)
+
+[node name="Grass5" type="Node3D" parent="Foliage Grass/Grass Group5/Grass Group3" unique_id=1272954376]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22297096, 0.5769272, 3.1606598)
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group5/Grass Group3/Grass5" unique_id=1807971182 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.7267523, 0.046449978, 0.6853275, 0.07590683, 0.9861696, -0.14733541, -0.68269277, 0.15909737, 0.71317506, 26.289759, 5.650886, 66.548515)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group5/Grass Group3/Grass5" unique_id=32658193 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9801332, -0.13077252, 0.14912343, 0.14314732, 0.98681974, -0.07547149, -0.13728833, 0.09531872, 0.9859344, 27.059711, 5.711591, 67.2489)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group5/Grass Group3/Grass5" unique_id=96060785 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 26.145472, 5.4244313, 66.31403)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group5/Grass Group3/Grass5" unique_id=2125846031 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 26.556599, 5.4969296, 66.95509)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group5/Grass Group3/Grass5" unique_id=1387331538 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 26.627468, 5.3460693, 65.97714)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group5/Grass Group3/Grass5" unique_id=99050767 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 25.360483, 5.4040265, 65.87639)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group5/Grass Group3/Grass5" unique_id=2080896886 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 25.289371, 5.555399, 66.85766)
+
+[node name="Grass Group2" type="Node3D" parent="Foliage Grass" unique_id=515157552]
+transform = Transform3D(1, 0, 0, 0, 0.9983562, -0.05731325, 0, 0.05731325, 0.9983562, -14.02909, 1.1609173, 8.859493)
+
+[node name="Grass" type="Node3D" parent="Foliage Grass/Grass Group2" unique_id=1481946774]
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group2/Grass" unique_id=383032574 instance=ExtResource("2_0me8h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.303215, 7.1500554, 65.501945)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group2/Grass" unique_id=1972900127 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.80781454, 0, -0.58943677, 0, 1, 0, 0.58943677, 0, 0.80781454, 26.868998, 7.1500554, 66.07658)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group2/Grass" unique_id=557011933 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 26.303215, 6.7026143, 65.69135)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group2/Grass" unique_id=1384390902 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 26.760086, 6.7026143, 66.30496)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group2/Grass" unique_id=1677294744 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 26.760086, 6.7026143, 65.312904)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group2/Grass" unique_id=200980773 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 25.48778, 6.7026143, 65.312904)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group2/Grass" unique_id=883294395 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9913924, 0.08168671, 0.10231571, -0.03869182, 0.9293798, -0.36709136, -0.12507665, 0.35997277, 0.92454064, 25.48778, 6.7026143, 66.308334)
+
+[node name="Grass2" type="Node3D" parent="Foliage Grass/Grass Group2" unique_id=1981270728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6063366, 0, 3.5717506)
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group2/Grass2" unique_id=205086876 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9882587, 0.0139326425, 0.1521533, 0.033064097, 0.95273495, -0.30199817, -0.1491694, 0.30348316, 0.94108796, 26.294111, 6.527568, 65.30366)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group2/Grass2" unique_id=37023908 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.8862557, -0.16762912, -0.4318002, 0.033064097, 0.95273495, -0.30199817, 0.4620148, 0.2533705, 0.84990925, 26.978521, 6.527568, 65.91103)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group2/Grass2" unique_id=1182536841 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.223053, 6.1972284, 65.28509)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group2/Grass2" unique_id=242884332 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.679924, 6.1972284, 65.8987)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group2/Grass2" unique_id=1801464405 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.679924, 6.1972284, 64.90664)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group2/Grass2" unique_id=1204411060 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 25.407618, 6.1972284, 64.90664)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group2/Grass2" unique_id=147539610 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 25.407618, 6.1972284, 65.90207)
+
+[node name="Grass3" type="Node3D" parent="Foliage Grass/Grass Group2" unique_id=1974657139]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1540394, 0.3419342, 1.9926186)
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group2/Grass3" unique_id=1826045168 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9882587, 0.0139326425, 0.1521533, 0.033064097, 0.95273495, -0.30199817, -0.1491694, 0.30348316, 0.94108796, 26.294111, 6.527568, 65.30366)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group2/Grass3" unique_id=1298577454 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.8862557, -0.16762912, -0.4318002, 0.033064097, 0.95273495, -0.30199817, 0.4620148, 0.2533705, 0.84990925, 26.978521, 6.527568, 65.91103)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group2/Grass3" unique_id=418444989 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.223053, 6.1972284, 65.28509)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group2/Grass3" unique_id=637485302 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.679924, 6.1972284, 65.8987)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group2/Grass3" unique_id=209103521 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 26.679924, 6.1972284, 64.90664)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group2/Grass3" unique_id=1179079394 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 25.407618, 6.1972284, 64.90664)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group2/Grass3" unique_id=59414938 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9671906, 0.1226896, 0.22246245, 0.047250375, 0.7735075, -0.63202333, -0.24961908, 0.6217985, 0.7423321, 25.407618, 6.1972284, 65.90207)
+
+[node name="Grass4" type="Node3D" parent="Foliage Grass/Grass Group2" unique_id=1445441179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1540394, 0.3419342, 5.1201897)
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group2/Grass4" unique_id=195404695 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.66619074, 0.01393266, 0.74565136, 0.21749172, 0.95273495, -0.21211667, -0.71336347, 0.30348316, 0.631673, 26.28375, 5.6535134, 66.562256)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group2/Grass4" unique_id=846999953 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9586412, -0.16762911, 0.23001674, 0.2174917, 0.95273495, -0.21211667, -0.18358809, 0.2533705, 0.9497888, 27.103182, 5.6535134, 67.20691)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group2/Grass4" unique_id=425357595 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 26.131813, 5.456459, 66.30698)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group2/Grass4" unique_id=58797503 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 26.588684, 5.456459, 66.92058)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group2/Grass4" unique_id=934243390 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 26.588684, 5.456459, 65.92853)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group2/Grass4" unique_id=1788188342 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 25.316378, 5.456459, 65.92853)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group2/Grass4" unique_id=1483948917 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.60523427, 0.122689575, 0.786536, 0.43822587, 0.7735075, -0.45786917, -0.66456723, 0.6217986, 0.41438752, 25.316378, 5.456459, 66.92395)
+
+[node name="Grass5" type="Node3D" parent="Foliage Grass/Grass Group2" unique_id=905458008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22297096, 0.5769272, 3.1606598)
+
+[node name="Grass_Common_Short" parent="Foliage Grass/Grass Group2/Grass5" unique_id=735445514 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.7267523, 0.046449978, 0.6853275, 0.07590683, 0.9861696, -0.14733541, -0.68269277, 0.15909737, 0.71317506, 26.289759, 5.650886, 66.548515)
+
+[node name="Grass_Common_Short3" parent="Foliage Grass/Grass Group2/Grass5" unique_id=67109484 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.9801332, -0.13077252, 0.14912343, 0.14314732, 0.98681974, -0.07547149, -0.13728833, 0.09531872, 0.9859344, 27.059711, 5.711591, 67.2489)
+
+[node name="Grass_Common_Short2" parent="Foliage Grass/Grass Group2/Grass5" unique_id=655232009 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 26.145472, 5.4244313, 66.31403)
+
+[node name="Grass_Common_Short4" parent="Foliage Grass/Grass Group2/Grass5" unique_id=422393645 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 26.556599, 5.4969296, 66.95509)
+
+[node name="Grass_Common_Short5" parent="Foliage Grass/Grass Group2/Grass5" unique_id=1509603654 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 26.627468, 5.3460693, 65.97714)
+
+[node name="Grass_Common_Short6" parent="Foliage Grass/Grass Group2/Grass5" unique_id=753312774 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 25.360483, 5.4040265, 65.87639)
+
+[node name="Grass_Common_Short7" parent="Foliage Grass/Grass Group2/Grass5" unique_id=469433098 instance=ExtResource("2_0me8h")]
+transform = Transform3D(0.6751351, 0.121805355, 0.72756875, 0.30403906, 0.85266644, -0.42487633, -0.6721257, 0.5080583, 0.53863144, 25.289371, 5.555399, 66.85766)
+
+[node name="Foliage Tree" type="Node3D" parent="." unique_id=2129982636]
+
+[node name="Tree Groups" type="Node3D" parent="Foliage Tree" unique_id=1737944050]
+
+[node name="Pine_8" parent="Foliage Tree/Tree Groups" unique_id=852129711 instance=ExtResource("3_oph1m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.050602, 8.671011, 57.986782)
+
+[node name="Pine_2" parent="Foliage Tree/Tree Groups" unique_id=2021519942 instance=ExtResource("4_4fmu0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.57401, 6.549138, 68.64497)
+
+[node name="Pine_6" parent="Foliage Tree/Tree Groups" unique_id=1859285642 instance=ExtResource("4_4fmu0")]
+transform = Transform3D(0.45973498, 0, 0.88805616, 0.11597271, 0.99143624, -0.060037546, -0.8804511, 0.13059165, 0.4557979, 21.36481, 6.549138, 68.64497)
+
+[node name="Pine_7" parent="Foliage Tree/Tree Groups" unique_id=841929276 instance=ExtResource("4_4fmu0")]
+transform = Transform3D(1, 0, 0, 0, 0.9667041, -0.25589743, 0, 0.25589743, 0.9667041, 27.114706, 7.981861, 64.29487)
+
+[node name="Pine_3" parent="Foliage Tree/Tree Groups" unique_id=475683529 instance=ExtResource("5_pcej0")]
+transform = Transform3D(1, 0, 0, 0, 0.9331954, -0.3593694, 0, 0.3593694, 0.9331954, 31.204857, 5.601365, 73.67551)
+
+[node name="Pine_4" parent="Foliage Tree/Tree Groups" unique_id=158534825 instance=ExtResource("5_pcej0")]
+transform = Transform3D(1, 0, 0, 0, 0.9866392, -0.16292033, 0, 0.16292033, 0.9866392, 27.321743, 6.074446, 70.810776)
+
+[node name="Pine_5" parent="Foliage Tree/Tree Groups" unique_id=1213194384 instance=ExtResource("5_pcej0")]
+transform = Transform3D(0.5040941, 0.11550077, 0.85589063, -0.13180444, 0.9896969, -0.05592873, -0.853532, -0.08461683, 0.51412386, 25.391214, 5.199344, 75.66151)
+
+[node name="Tree Groups2" type="Node3D" parent="Foliage Tree" unique_id=1365789232]
+transform = Transform3D(0.9624761, 0, -0.27136663, 0, 1, 0, 0.27136663, 0, 0.9624761, -25.743114, -2.0953388, 0)
+
+[node name="Pine_8" parent="Foliage Tree/Tree Groups2" unique_id=1816683548 instance=ExtResource("3_oph1m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.050604, 10.400736, 57.98679)
+
+[node name="Pine_2" parent="Foliage Tree/Tree Groups2" unique_id=2038270417 instance=ExtResource("4_4fmu0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.57401, 6.549138, 68.64497)
+
+[node name="Pine_6" parent="Foliage Tree/Tree Groups2" unique_id=1566524836 instance=ExtResource("4_4fmu0")]
+transform = Transform3D(0.45973498, 0, 0.88805616, 0.11597271, 0.99143624, -0.060037546, -0.8804511, 0.13059166, 0.4557979, 21.364813, 8.632532, 68.64498)
+
+[node name="Pine_7" parent="Foliage Tree/Tree Groups2" unique_id=927414883 instance=ExtResource("4_4fmu0")]
+transform = Transform3D(1, 0, 0, 0, 0.9667041, -0.25589743, 0, 0.25589743, 0.9667041, 27.114706, 7.981861, 64.29487)
+
+[node name="Pine_3" parent="Foliage Tree/Tree Groups2" unique_id=1807098160 instance=ExtResource("5_pcej0")]
+transform = Transform3D(1, 0, 0, 0, 0.9331954, -0.3593694, 0, 0.3593694, 0.9331954, 31.204857, 5.601365, 73.67551)
+
+[node name="Pine_4" parent="Foliage Tree/Tree Groups2" unique_id=855830844 instance=ExtResource("5_pcej0")]
+transform = Transform3D(1, 0, 0, 0, 0.9866392, -0.16292033, 0, 0.16292033, 0.9866392, 27.321743, 6.074446, 70.810776)
+
+[node name="Pine_5" parent="Foliage Tree/Tree Groups2" unique_id=629627331 instance=ExtResource("5_pcej0")]
+transform = Transform3D(0.5171569, 0, 0.85589063, 0.09256162, 0.9941351, -0.055928737, -0.8508708, 0.108146556, 0.5141238, 25.391214, 5.199344, 75.66151)
+
+[node name="Tree Groups3" type="Node3D" parent="Foliage Tree" unique_id=1807351678]
+transform = Transform3D(0.9624761, 0, -0.27136663, 0, 1, 0, 0.27136663, 0, 0.9624761, -5.7693157, -3.2741604, 5.63154)
+
+[node name="Pine_8" parent="Foliage Tree/Tree Groups3" unique_id=1610254963 instance=ExtResource("3_oph1m")]
+transform = Transform3D(0.8835043, 1.4901161e-08, -0.46842316, -0.30145055, 0.7654097, -0.5685732, 0.35853565, 0.64354324, 0.6762428, 26.050604, 9.893151, 57.870094)
+
+[node name="Pine_2" parent="Foliage Tree/Tree Groups3" unique_id=844718206 instance=ExtResource("4_4fmu0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.57401, 6.549138, 68.64497)
+
+[node name="Pine_6" parent="Foliage Tree/Tree Groups3" unique_id=1386034197 instance=ExtResource("4_4fmu0")]
+transform = Transform3D(-0.09821841, 0, 0.99516493, 0.12996022, 0.9914362, 0.0128265135, -0.9866426, 0.13059166, -0.09737724, 20.67093, 8.181335, 68.654625)
+
+[node name="Pine_7" parent="Foliage Tree/Tree Groups3" unique_id=471610880 instance=ExtResource("4_4fmu0")]
+transform = Transform3D(1, 0, 0, 0, 0.9667041, -0.25589743, 0, 0.25589743, 0.9667041, 27.114706, 7.981861, 64.29487)
+
+[node name="Pine_3" parent="Foliage Tree/Tree Groups3" unique_id=827495281 instance=ExtResource("5_pcej0")]
+transform = Transform3D(1, 0, 0, 0, 0.9331954, -0.3593694, 0, 0.3593694, 0.9331954, 31.204857, 5.784477, 71.91119)
+
+[node name="Pine_4" parent="Foliage Tree/Tree Groups3" unique_id=1824942230 instance=ExtResource("5_pcej0")]
+transform = Transform3D(1, 0, 0, 0, 0.9866392, -0.16292033, 0, 0.16292033, 0.9866392, 27.321743, 6.074446, 70.810776)
+
+[node name="Pine_5" parent="Foliage Tree/Tree Groups3" unique_id=1766515641 instance=ExtResource("5_pcej0")]
+transform = Transform3D(0.5171569, 0, 0.85589063, 0.09256162, 0.9941351, -0.055928737, -0.8508708, 0.108146556, 0.5141238, 25.391214, 5.199344, 75.66151)
+
+[node name="Tree Groups4" type="Node3D" parent="Foliage Tree" unique_id=292646101]
+transform = Transform3D(0.9998304, 0, -0.018415317, 0, 1, 0, 0.018415317, 0, 0.9998304, -8.38803, -3.2741604, 11.765714)
+
+[node name="Pine_8" parent="Foliage Tree/Tree Groups4" unique_id=671359983 instance=ExtResource("3_oph1m")]
+transform = Transform3D(0.8835043, 0.22608793, -0.4102493, -0.30145055, 0.9447789, -0.12853086, 0.35853565, 0.23722753, 0.90287066, 22.3085, 10.362091, 55.67227)
+
+[node name="Pine_2" parent="Foliage Tree/Tree Groups4" unique_id=132982638 instance=ExtResource("4_4fmu0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.57401, 6.549138, 68.64497)
+
+[node name="Pine_6" parent="Foliage Tree/Tree Groups4" unique_id=468772444 instance=ExtResource("4_4fmu0")]
+transform = Transform3D(-0.09803072, 0.006069118, 0.99516493, 0.1909748, 0.98151106, 0.0128265135, -0.9766876, 0.19130881, -0.09737724, 21.291569, 8.03569, 63.575127)
+
+[node name="Pine_7" parent="Foliage Tree/Tree Groups4" unique_id=457829089 instance=ExtResource("4_4fmu0")]
+transform = Transform3D(1, 0, 0, 0, 0.9667041, -0.25589743, 0, 0.25589743, 0.9667041, 27.114706, 7.981861, 64.29487)
+
+[node name="Pine_3" parent="Foliage Tree/Tree Groups4" unique_id=683728730 instance=ExtResource("5_pcej0")]
+transform = Transform3D(1, 0, 0, 0, 0.9331954, -0.3593694, 0, 0.3593694, 0.9331954, 31.204857, 5.784477, 71.91119)
+
+[node name="Pine_4" parent="Foliage Tree/Tree Groups4" unique_id=1180410859 instance=ExtResource("5_pcej0")]
+transform = Transform3D(1, 0, 0, 0, 0.9866392, -0.16292033, 0, 0.16292033, 0.9866392, 27.321743, 6.074446, 70.810776)
+
+[node name="Pine_5" parent="Foliage Tree/Tree Groups4" unique_id=996098674 instance=ExtResource("5_pcej0")]
+transform = Transform3D(0.2002948, -0.0416012, 0.9788521, 0.30581445, 0.9518342, -0.022123488, -0.9307844, 0.30377835, 0.2033697, 36.2322, 7.061119, 66.76763)
+
+[node name="Foliage Rock" type="Node3D" parent="." unique_id=831804220]
+
+[node name="Rock Group" type="Node3D" parent="Foliage Rock" unique_id=400014304]
+
+[node name="Rock_Medium_1" parent="Foliage Rock/Rock Group" unique_id=2100665237 instance=ExtResource("6_rmbwd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.525808, 4.2186894, 74.98285)
+
+[node name="Rock_Medium_2" parent="Foliage Rock/Rock Group" unique_id=761391599 instance=ExtResource("7_h4r47")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.766498, 5.509245, 69.41601)
+
+[node name="Rock_Medium_3" parent="Foliage Rock/Rock Group" unique_id=1889151109 instance=ExtResource("8_dpjqe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.865602, 5.300938, 68.418884)
+
+[node name="Rock_Medium_4" parent="Foliage Rock/Rock Group" unique_id=410495147 instance=ExtResource("8_dpjqe")]
+transform = Transform3D(0.82085544, 0, 0.571136, 0, 1, 0, -0.571136, 0, 0.82085544, 27.313955, 6.8444414, 62.929485)
+
+[node name="Paddle Group" type="Node3D" parent="Foliage Rock" unique_id=1518907416]
+
+[node name="Pebble_Round_1" parent="Foliage Rock/Paddle Group" unique_id=538885005 instance=ExtResource("15_4fmu0")]
+transform = Transform3D(0.44337675, 0, -0.89633536, -0.28598756, 0.94773346, -0.14146517, 0.849487, 0.31906313, 0.42020297, -0.6319213, 5.224624, 75.25838)
+
+[node name="Pebble_Square_9" parent="Foliage Rock/Paddle Group" unique_id=1106723220 instance=ExtResource("9_7g21i")]
+transform = Transform3D(0.10009311, 0.007943069, -0.99494636, -0.17957374, 0.9836916, -0.010212161, 0.9786392, 0.17968836, 0.09988714, -3.6543667, 6.04219, 72.72378)
+
+[node name="Pebble_Square_10" parent="Foliage Rock/Paddle Group" unique_id=812843401 instance=ExtResource("9_7g21i")]
+transform = Transform3D(0.95340353, -0.048206974, -0.2978215, 0.026591629, 0.9967371, -0.07621025, 0.30052355, 0.06473957, 0.95157456, -1.4450829, 6.028741, 72.72378)
+
+[node name="Pebble_Square_11" parent="Foliage Rock/Paddle Group" unique_id=1765626459 instance=ExtResource("9_7g21i")]
+transform = Transform3D(0.46028006, -0.07988332, -0.88417244, 0.026591633, 0.99673724, -0.07621027, 0.8873754, 0.011566427, 0.4609024, -2.7314696, 5.7251124, 73.830574)
+
+[node name="Pebble_Square_12" parent="Foliage Rock/Paddle Group" unique_id=1668645925 instance=ExtResource("10_eexb6")]
+transform = Transform3D(1, 0, 0, 0, 0.96450734, -0.26405603, 0, 0.26405603, 0.96450734, -2.3968823, 6.0092106, 72.32701)
+
+[node name="Pebble_Square_3" parent="Foliage Rock/Paddle Group" unique_id=429185346 instance=ExtResource("11_e2v51")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8155136, 5.72986, 74.04151)
+
+[node name="Pebble_Square_4" parent="Foliage Rock/Paddle Group" unique_id=1621078734 instance=ExtResource("12_xsepo")]
+transform = Transform3D(0.8615106, 0, -0.50773966, 0, 1, 0, 0.50773966, 0, 0.8615106, -2.7581074, 5.4055996, 75.03146)
+
+[node name="Pebble_Round_6" parent="Foliage Rock/Paddle Group" unique_id=1012752071 instance=ExtResource("13_cincu")]
+transform = Transform3D(1, 0, 0, 0, 0.95337874, -0.30177632, 0, 0.30177632, 0.95337874, -0.5815742, 5.473011, 74.14381)
+
+[node name="Pebble_Round_7" parent="Foliage Rock/Paddle Group" unique_id=1387107714 instance=ExtResource("14_utk2a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7345545, 6.09409, 71.860596)
+
+[node name="Pebble_Square_6" parent="Foliage Rock/Paddle Group" unique_id=1788190943 instance=ExtResource("9_7g21i")]
+transform = Transform3D(0.10009311, 0.007943069, -0.99494636, -0.17957374, 0.9836916, -0.010212161, 0.9786392, 0.17968836, 0.09988714, 1.0740998, 5.386035, 72.72378)
+
+[node name="Pebble_Square_7" parent="Foliage Rock/Paddle Group" unique_id=2080708619 instance=ExtResource("9_7g21i")]
+transform = Transform3D(0.95340353, -0.048206974, -0.2978215, 0.026591629, 0.9967371, -0.07621025, 0.30052355, 0.06473957, 0.95157456, 3.2833836, 5.2587276, 72.72378)
+
+[node name="Pebble_Square_8" parent="Foliage Rock/Paddle Group" unique_id=111835315 instance=ExtResource("9_7g21i")]
+transform = Transform3D(0.46028006, -0.07988332, -0.88417244, 0.026591633, 0.99673724, -0.07621027, 0.8873754, 0.011566427, 0.4609024, 1.9969969, 5.0287485, 73.830574)
+
+[node name="Pebble_Square_5" parent="Foliage Rock/Paddle Group" unique_id=792573557 instance=ExtResource("10_eexb6")]
+transform = Transform3D(1, 0, 0, 0, 0.96450734, -0.26405603, 0, 0.26405603, 0.96450734, 2.3315842, 5.4354134, 72.32701)
+
+[node name="Pebble_Square_2" parent="Foliage Rock/Paddle Group" unique_id=1290282399 instance=ExtResource("11_e2v51")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.912953, 4.967416, 74.04151)
+
+[node name="Pebble_Square_1" parent="Foliage Rock/Paddle Group" unique_id=427988229 instance=ExtResource("12_xsepo")]
+transform = Transform3D(0.8615106, 0, -0.50773966, 0, 1, 0, 0.50773966, 0, 0.8615106, 1.9703591, 4.869555, 75.03146)
+
+[node name="Pebble_Round_5" parent="Foliage Rock/Paddle Group" unique_id=1516068773 instance=ExtResource("13_cincu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.400347, 5.0532618, 74.14381)
+
+[node name="Pebble_Round_4" parent="Foliage Rock/Paddle Group" unique_id=750510424 instance=ExtResource("14_utk2a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19268464, 5.4158926, 73.61299)
+
+[node name="Pebble_Round_2" parent="Foliage Rock/Paddle Group" unique_id=2100203597 instance=ExtResource("16_pcej0")]
+transform = Transform3D(1, 0, 0, 0, 0.9620799, -0.2727679, 0, 0.2727679, 0.9620799, -1.4704177, 5.2436624, 75.652016)
+
+[node name="Paddle Group2" type="Node3D" parent="Foliage Rock" unique_id=315194760]
+transform = Transform3D(0.98162717, -0.190809, 0, 0.1908087, 0.9816256, 0.0017453283, -0.00033302433, -0.0017132617, 0.99999845, -8.691, -0.11, 0)
+
+[node name="Pebble_Round_1" parent="Foliage Rock/Paddle Group2" unique_id=1013309466 instance=ExtResource("15_4fmu0")]
+transform = Transform3D(0.44337675, 0, -0.89633536, -0.28598756, 0.94773346, -0.14146517, 0.849487, 0.31906313, 0.42020297, -0.6319213, 5.224624, 75.25838)
+
+[node name="Pebble_Square_9" parent="Foliage Rock/Paddle Group2" unique_id=171833827 instance=ExtResource("9_7g21i")]
+transform = Transform3D(0.10009311, 0.007943069, -0.99494636, -0.17957374, 0.9836916, -0.010212161, 0.9786392, 0.17968836, 0.09988714, -3.6543667, 6.04219, 72.72378)
+
+[node name="Pebble_Square_10" parent="Foliage Rock/Paddle Group2" unique_id=510465776 instance=ExtResource("9_7g21i")]
+transform = Transform3D(0.95340353, -0.048206974, -0.2978215, 0.026591629, 0.9967371, -0.07621025, 0.30052355, 0.06473957, 0.95157456, -1.4408085, 5.940364, 72.71804)
+
+[node name="Pebble_Square_11" parent="Foliage Rock/Paddle Group2" unique_id=1780357113 instance=ExtResource("9_7g21i")]
+transform = Transform3D(0.46028006, -0.07988332, -0.88417244, 0.026591633, 0.99673724, -0.07621027, 0.8873754, 0.011566427, 0.4609024, -2.7314696, 5.7251124, 73.830574)
+
+[node name="Pebble_Square_12" parent="Foliage Rock/Paddle Group2" unique_id=1642066643 instance=ExtResource("10_eexb6")]
+transform = Transform3D(1, 0, 0, 0, 0.96450734, -0.26405603, 0, 0.26405603, 0.96450734, -2.3968823, 6.0092106, 72.32701)
+
+[node name="Pebble_Square_3" parent="Foliage Rock/Paddle Group2" unique_id=591545045 instance=ExtResource("11_e2v51")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8155136, 5.661411, 74.04151)
+
+[node name="Pebble_Square_4" parent="Foliage Rock/Paddle Group2" unique_id=1837120853 instance=ExtResource("12_xsepo")]
+transform = Transform3D(0.8615106, 0, -0.50773966, 0, 1, 0, 0.50773966, 0, 0.8615106, -2.7581074, 5.4055996, 75.03146)
+
+[node name="Pebble_Round_6" parent="Foliage Rock/Paddle Group2" unique_id=396702203 instance=ExtResource("13_cincu")]
+transform = Transform3D(1, 0, 0, 0, 0.95337874, -0.30177632, 0, 0.30177632, 0.95337874, -0.5815742, 5.473011, 74.14381)
+
+[node name="Pebble_Round_7" parent="Foliage Rock/Paddle Group2" unique_id=1650360956 instance=ExtResource("14_utk2a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7345545, 6.09409, 71.860596)
+
+[node name="Pebble_Square_6" parent="Foliage Rock/Paddle Group2" unique_id=1530796894 instance=ExtResource("9_7g21i")]
+transform = Transform3D(0.10009311, 0.007943069, -0.99494636, -0.17957374, 0.9836916, -0.010212161, 0.9786392, 0.17968836, 0.09988714, 1.0740998, 5.386035, 72.72378)
+
+[node name="Pebble_Square_7" parent="Foliage Rock/Paddle Group2" unique_id=871764484 instance=ExtResource("9_7g21i")]
+transform = Transform3D(0.95340353, -0.048206974, -0.2978215, 0.026591629, 0.9967371, -0.07621025, 0.30052355, 0.06473957, 0.95157456, 3.2833836, 5.2587276, 72.72378)
+
+[node name="Pebble_Square_8" parent="Foliage Rock/Paddle Group2" unique_id=1512101674 instance=ExtResource("9_7g21i")]
+transform = Transform3D(0.46028006, -0.07988332, -0.88417244, 0.026591633, 0.99673724, -0.07621027, 0.8873754, 0.011566427, 0.4609024, 1.9969969, 5.0287485, 73.830574)
+
+[node name="Pebble_Square_5" parent="Foliage Rock/Paddle Group2" unique_id=892790100 instance=ExtResource("10_eexb6")]
+transform = Transform3D(1, 0, 0, 0, 0.96450734, -0.26405603, 0, 0.26405603, 0.96450734, 2.3315842, 5.4354134, 72.32701)
+
+[node name="Pebble_Square_2" parent="Foliage Rock/Paddle Group2" unique_id=695978762 instance=ExtResource("11_e2v51")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.912953, 4.967416, 74.04151)
+
+[node name="Pebble_Square_1" parent="Foliage Rock/Paddle Group2" unique_id=1069132800 instance=ExtResource("12_xsepo")]
+transform = Transform3D(0.8615106, 0, -0.50773966, 0, 1, 0, 0.50773966, 0, 0.8615106, 1.9703591, 4.869555, 75.03146)
+
+[node name="Pebble_Round_5" parent="Foliage Rock/Paddle Group2" unique_id=778965810 instance=ExtResource("13_cincu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.400347, 5.0532618, 74.14381)
+
+[node name="Pebble_Round_4" parent="Foliage Rock/Paddle Group2" unique_id=1312663592 instance=ExtResource("14_utk2a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19268464, 5.4158926, 73.61299)
+
+[node name="Pebble_Round_2" parent="Foliage Rock/Paddle Group2" unique_id=412996890 instance=ExtResource("16_pcej0")]
+transform = Transform3D(1, 0, 0, 0, 0.9620799, -0.2727679, 0, 0.2727679, 0.9620799, -1.4704177, 5.2436624, 75.652016)
+
+[node name="Paddle Group3" type="Node3D" parent="Foliage Rock" unique_id=671411764]
+transform = Transform3D(0.9799246, -0.1993679, 0, 0.1993676, 0.97992307, 0.0017453282, -0.00034796246, -0.0017102901, 0.9999984, -8.53, -0.995, 4.034)
+
+[node name="Pebble_Round_1" parent="Foliage Rock/Paddle Group3" unique_id=1385733983 instance=ExtResource("15_4fmu0")]
+transform = Transform3D(0.44337675, 0, -0.89633536, -0.28598756, 0.94773346, -0.14146517, 0.849487, 0.31906313, 0.42020297, -0.6319213, 5.224624, 75.25838)
+
+[node name="Pebble_Square_9" parent="Foliage Rock/Paddle Group3" unique_id=762180740 instance=ExtResource("9_7g21i")]
+transform = Transform3D(0.10009311, 0.007943069, -0.99494636, -0.17957374, 0.9836916, -0.010212161, 0.9786392, 0.17968836, 0.09988714, -3.6543667, 6.04219, 72.72378)
+
+[node name="Pebble_Square_10" parent="Foliage Rock/Paddle Group3" unique_id=687244250 instance=ExtResource("9_7g21i")]
+transform = Transform3D(0.9410908, 0.16015697, -0.29782152, -0.19067362, 0.97869074, -0.07621025, 0.2792695, 0.1285075, 0.95157456, -1.4688597, 5.883445, 72.7047)
+
+[node name="Pebble_Square_11" parent="Foliage Rock/Paddle Group3" unique_id=693465718 instance=ExtResource("9_7g21i")]
+transform = Transform3D(0.46028006, -0.07988332, -0.88417244, 0.026591633, 0.99673724, -0.07621027, 0.8873754, 0.011566427, 0.4609024, -2.7314696, 5.7251124, 73.830574)
+
+[node name="Pebble_Square_12" parent="Foliage Rock/Paddle Group3" unique_id=229624786 instance=ExtResource("10_eexb6")]
+transform = Transform3D(1, 0, 0, 0, 0.96450734, -0.26405603, 0, 0.26405603, 0.96450734, -2.3968823, 6.0092106, 72.32701)
+
+[node name="Pebble_Square_3" parent="Foliage Rock/Paddle Group3" unique_id=818256237 instance=ExtResource("11_e2v51")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8155136, 5.72986, 74.04151)
+
+[node name="Pebble_Square_4" parent="Foliage Rock/Paddle Group3" unique_id=1562208257 instance=ExtResource("12_xsepo")]
+transform = Transform3D(0.8615106, 0, -0.50773966, 0, 1, 0, 0.50773966, 0, 0.8615106, -2.7581074, 5.4055996, 75.03146)
+
+[node name="Pebble_Round_6" parent="Foliage Rock/Paddle Group3" unique_id=794980742 instance=ExtResource("13_cincu")]
+transform = Transform3D(1, 0, 0, 0, 0.95337874, -0.30177632, 0, 0.30177632, 0.95337874, -0.5815742, 5.473011, 74.14381)
+
+[node name="Pebble_Round_7" parent="Foliage Rock/Paddle Group3" unique_id=1793397230 instance=ExtResource("14_utk2a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7345545, 6.09409, 71.860596)
+
+[node name="Pebble_Square_6" parent="Foliage Rock/Paddle Group3" unique_id=1341784302 instance=ExtResource("9_7g21i")]
+transform = Transform3D(0.10009311, 0.007943069, -0.99494636, -0.17957374, 0.9836916, -0.010212161, 0.9786392, 0.17968836, 0.09988714, 1.0740998, 5.386035, 72.72378)
+
+[node name="Pebble_Square_7" parent="Foliage Rock/Paddle Group3" unique_id=1441200132 instance=ExtResource("9_7g21i")]
+transform = Transform3D(0.9300189, 0.21533018, -0.2978215, -0.24800935, 0.96575534, -0.07621024, 0.27121228, 0.1447395, 0.95157456, 3.2680175, 5.1898108, 72.71345)
+
+[node name="Pebble_Square_8" parent="Foliage Rock/Paddle Group3" unique_id=2062933031 instance=ExtResource("9_7g21i")]
+transform = Transform3D(0.46028006, -0.07988332, -0.88417244, 0.026591633, 0.99673724, -0.07621027, 0.8873754, 0.011566427, 0.4609024, 1.9969969, 5.0287485, 73.830574)
+
+[node name="Pebble_Square_5" parent="Foliage Rock/Paddle Group3" unique_id=1175591733 instance=ExtResource("10_eexb6")]
+transform = Transform3D(1, 0, 0, 0, 0.96450734, -0.26405603, 0, 0.26405603, 0.96450734, 2.3315842, 5.4354134, 72.32701)
+
+[node name="Pebble_Square_2" parent="Foliage Rock/Paddle Group3" unique_id=1209529098 instance=ExtResource("11_e2v51")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.912953, 4.967416, 74.04151)
+
+[node name="Pebble_Square_1" parent="Foliage Rock/Paddle Group3" unique_id=1425919599 instance=ExtResource("12_xsepo")]
+transform = Transform3D(0.8615106, 0, -0.50773966, 0, 1, 0, 0.50773966, 0, 0.8615106, 1.9703591, 4.869555, 75.03146)
+
+[node name="Pebble_Round_5" parent="Foliage Rock/Paddle Group3" unique_id=2134564200 instance=ExtResource("13_cincu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.400347, 4.666825, 74.14381)
+
+[node name="Pebble_Round_4" parent="Foliage Rock/Paddle Group3" unique_id=1803213354 instance=ExtResource("14_utk2a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19268464, 5.4158926, 73.61299)
+
+[node name="Pebble_Round_2" parent="Foliage Rock/Paddle Group3" unique_id=1324838263 instance=ExtResource("16_pcej0")]
+transform = Transform3D(1, 0, 0, 0, 0.9620799, -0.2727679, 0, 0.2727679, 0.9620799, -1.4704177, 5.2436624, 75.652016)

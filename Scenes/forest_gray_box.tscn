@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://gh6w3gkuhnf7"]
 
-[ext_resource type="PackedScene" uid="uid://d6tvyncbws40" path="res://Assets/Trees/FBX/Rock_Medium_1.fbx" id="1_kpq8h"]
-[ext_resource type="PackedScene" uid="uid://bhs83xhvrum77" path="res://Assets/Trees/FBX/Plant_7_Big.fbx" id="2_4qjfj"]
-[ext_resource type="PackedScene" uid="uid://ujgpe00wh414" path="res://Assets/Trees/FBX/Plant_7.fbx" id="3_1k1iw"]
-[ext_resource type="PackedScene" uid="uid://ken63cbdr3e4" path="res://Assets/Trees/FBX/Pine_3.fbx" id="4_657y5"]
-[ext_resource type="PackedScene" uid="uid://cywiqjymipg73" path="res://Assets/Trees/FBX/Bush_Common_Flowers.fbx" id="5_2s6xg"]
-[ext_resource type="PackedScene" uid="uid://dwpl82dpckbv3" path="res://Assets/Trees/FBX/Flower_4_Group.fbx" id="6_vhyhe"]
-[ext_resource type="PackedScene" uid="uid://dq82vle2rjudq" path="res://Assets/Trees/FBX/Grass_Common_Tall.fbx" id="7_2mm8g"]
-[ext_resource type="PackedScene" uid="uid://myj5fv64n2s6" path="res://Assets/Trees/FBX/Grass_Common_Short.fbx" id="8_kk8ph"]
+[ext_resource type="PackedScene" uid="uid://d6tvyncbws40" path="res://Assets/Foliage/FBX/Rock_Medium_1.fbx" id="1_kpq8h"]
+[ext_resource type="PackedScene" uid="uid://bhs83xhvrum77" path="res://Assets/Foliage/FBX/Plant_7_Big.fbx" id="2_4qjfj"]
+[ext_resource type="PackedScene" uid="uid://ujgpe00wh414" path="res://Assets/Foliage/FBX/Plant_7.fbx" id="3_1k1iw"]
+[ext_resource type="PackedScene" uid="uid://ken63cbdr3e4" path="res://Assets/Foliage/FBX/Pine_3.fbx" id="4_657y5"]
+[ext_resource type="PackedScene" uid="uid://cywiqjymipg73" path="res://Assets/Foliage/FBX/Bush_Common_Flowers.fbx" id="5_2s6xg"]
+[ext_resource type="PackedScene" uid="uid://dwpl82dpckbv3" path="res://Assets/Foliage/FBX/Flower_4_Group.fbx" id="6_vhyhe"]
+[ext_resource type="PackedScene" uid="uid://dq82vle2rjudq" path="res://Assets/Foliage/FBX/Grass_Common_Tall.fbx" id="7_2mm8g"]
+[ext_resource type="PackedScene" uid="uid://myj5fv64n2s6" path="res://Assets/Foliage/FBX/Grass_Common_Short.fbx" id="8_kk8ph"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_0y7bb"]
 

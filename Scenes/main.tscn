@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dy78qtwysl24q" path="res://Assets/Sky_Day_BlueSky_Equirect.png" id="1_8gbba"]
 [ext_resource type="Script" uid="uid://dpv0y7gvtmjla" path="res://Scripts/main.gd" id="1_kry3j"]
-[ext_resource type="PackedScene" uid="uid://gh6w3gkuhnf7" path="res://Scenes/forest_gray_box.tscn" id="2_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://du5ybuoiwak4w" path="res://Scenes/wolrd.tscn" id="2_jjvhh"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_37xuy"]
 panorama = ExtResource("1_8gbba")
@@ -18,22 +18,20 @@ glow_enabled = true
 [node name="Level" type="Node3D" unique_id=887948926]
 script = ExtResource("1_kry3j")
 
+[node name="Wolrd" parent="." unique_id=728164363 instance=ExtResource("2_jjvhh")]
+
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=141184019]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
-light_color = Color(1, 0.96736616, 0.7778915, 1)
-light_energy = 3.1
 shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1889934298]
 environment = SubResource("Environment_6bp64")
-
-[node name="Forest-GrayBox" parent="." unique_id=214404312 instance=ExtResource("2_jjvhh")]
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=346551265]
 _spawnable_scenes = PackedStringArray("uid://txiqvo8ar4u")
 spawn_path = NodePath("..")
 
 [node name="SpawnPoint" type="Node3D" parent="." unique_id=1833414244]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.8338084, 0, -10.7576885)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.322185, 0.25108647, 108.99711)
 
 [connection signal="spawned" from="MultiplayerSpawner" to="." method="_on_multiplayer_spawner_spawned"]

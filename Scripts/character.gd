@@ -5,13 +5,27 @@ extends CharacterBody3D
 @onready var cam: Camera3D = $CameraOrigin/SpringArm3D/Camera3D
 @onready var online_menu: Node3D = $"."
 
+const PLAYER_COLORS: Array[Color] = [
+	Color("#E74C3C"), # Red
+	Color("#3498DB"), # Blue
+	Color("#2ECC71"), # Green
+	Color("#F1C40F"), # Yellow
+	Color("#9B59B6"), # Purple
+	Color("#E67E22"), # Orange
+	Color("#1ABC9C"), # Turquoise
+	Color("#EC87BF"), # Pink
+]
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
+const SPRINT = 2
 
 func _enter_tree() -> void:
 	set_multiplayer_authority(name.to_int())
 	
 func _ready() -> void:
+	apply_player_color()
+	if not is_multiplayer_authority():
+		return
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	cam.current = is_multiplayer_authority()
 	
@@ -43,9 +57,19 @@ func _physics_process(delta: float) -> void:
 	if direction:
 		velocity.x = direction.x * SPEED
 		velocity.z = direction.z * SPEED
+		if Input.is_action_pressed("sprint"):
+			velocity.z *= SPRINT 
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 		
 
 	move_and_slide()
+
+func apply_player_color() -> void:
+	var color_index = (get_multiplayer_authority() - 1) % PLAYER_COLORS.size()
+	var player_color = PLAYER_COLORS[color_index]
+
+	var material = StandardMaterial3D.new()
+	material.albedo_color = player_color
+	$Body.material = material
