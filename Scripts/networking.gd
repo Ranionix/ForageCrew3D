@@ -13,7 +13,7 @@ func _ready() -> void:
 	Steam.lobby_created.connect(on_lobby_created)
 	Steam.lobby_joined.connect(on_lobby_joined)
 	Steam.join_requested.connect(on_join_requested)
-	multiplayer.server_disconnected.connect(on_server_disconnected)
+	multiplayer.server_disconnected.connect(on_server_disconnected) 
 
 func _process(_delta: float) -> void:
 	Steam.run_callbacks()

@@ -21,7 +21,6 @@ func spawn_player(peer_id: int) -> void:
 		
 	var new_player := CHARACTER.instantiate() as CharacterBody3D
 	new_player.name = str(peer_id)
-	new_player.color_index = randi_range(0, 7)
 	add_child(new_player)
 	initialize_player(new_player)
 

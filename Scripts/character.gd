@@ -4,7 +4,6 @@ extends CharacterBody3D
 @export var sens = 0.5
 @onready var cam: Camera3D = $CameraOrigin/SpringArm3D/Camera3D
 @onready var online_menu: Node3D = $"."
-var color_index: int = 0
 
 const PLAYER_COLORS: Array[Color] = [
 	Color("#E74C3C"), # Red
@@ -69,6 +68,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func apply_player_color() -> void:
+	var color_index = (get_multiplayer_authority() - 1) % PLAYER_COLORS.size()
 	var player_color = PLAYER_COLORS[color_index]
 	
 	var material = StandardMaterial3D.new()
