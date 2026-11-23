@@ -17,7 +17,7 @@ const PLAYER_COLORS: Array[Color] = [
 ]
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
-const SPRINT = 2
+const SPRINT = 3
 
 func _enter_tree() -> void:
 	set_multiplayer_authority(name.to_int())
@@ -67,9 +67,8 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func apply_player_color() -> void:
-	var color_index = (get_multiplayer_authority() - 1) % PLAYER_COLORS.size()
-	var player_color = PLAYER_COLORS[color_index]
-
+	var player_color = PLAYER_COLORS.pick_random()
+	
 	var material = StandardMaterial3D.new()
 	material.albedo_color = player_color
 	$Body.material = material

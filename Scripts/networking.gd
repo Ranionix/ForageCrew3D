@@ -13,6 +13,7 @@ func _ready() -> void:
 	Steam.lobby_created.connect(on_lobby_created)
 	Steam.lobby_joined.connect(on_lobby_joined)
 	Steam.join_requested.connect(on_join_requested)
+	multiplayer.server_disconnected.connect(on_server_disconnected)
 
 func _process(_delta: float) -> void:
 	Steam.run_callbacks()
@@ -46,3 +47,6 @@ func on_lobby_joined(lobby_id: int, _Lobby_permissions: int, _locked: bool, resp
 func on_join_requested(lobby_id: int, _steam_id: int) -> void:
 	# Emitting "lobby_joined"
 	Steam.joinLobby(lobby_id)
+
+func on_server_disconnected() -> void:
+	print("Server disconnected!")

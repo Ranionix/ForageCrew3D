@@ -36,4 +36,8 @@ func _on_multiplayer_spawner_spawned(node: Node) -> void:
 		initialize_player(node)
 		
 func _on_peer_disconnected(peer_id: int) -> void:
-	print("Peer disconnected: ", peer_id)
+	var player = get_node_or_null(str(peer_id))
+
+	if player:
+		players.erase(player)
+		player.queue_free()

@@ -1,24 +1,80 @@
 [gd_scene format=3 uid="uid://ogt5lb72nsn2"]
 
 [ext_resource type="Script" uid="uid://cp2wr6b6blbfv" path="res://Scripts/online_menu.gd" id="1_yem8b"]
+[ext_resource type="PackedScene" uid="uid://du5ybuoiwak4w" path="res://Scenes/wolrd.tscn" id="2_827lj"]
+[ext_resource type="Texture2D" uid="uid://dy78qtwysl24q" path="res://Assets/Sky_Day_BlueSky_Equirect.png" id="2_iny1d"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_iny1d"]
+panorama = ExtResource("2_iny1d")
+
+[sub_resource type="Sky" id="Sky_sowjt"]
+sky_material = SubResource("PanoramaSkyMaterial_iny1d")
+
+[sub_resource type="Environment" id="Environment_b6mym"]
+background_mode = 2
+sky = SubResource("Sky_sowjt")
+glow_enabled = true
 
 [node name="Online Menu" type="Node3D" unique_id=153521608]
 script = ExtResource("1_yem8b")
 
+[node name="Wolrd" parent="." unique_id=728164363 instance=ExtResource("2_827lj")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=710381268]
+environment = SubResource("Environment_b6mym")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=372593358]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=60124130]
 
-[node name="Host" type="Button" parent="CanvasLayer" unique_id=1336932272]
-offset_right = 442.0
-offset_bottom = 154.0
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=949279524]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Host" type="Button" parent="CanvasLayer/Control" unique_id=1336932272]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.1484375
+anchor_top = -0.125
+anchor_right = 2.3
+anchor_bottom = -0.04300003
+offset_left = 485.9375
+offset_top = 405.0
+offset_right = 594.0
+offset_bottom = 464.72
+theme_override_font_sizes/font_size = 40
 text = "HOST"
 metadata/_edit_use_anchors_ = true
 
-[node name="Join" type="Button" parent="CanvasLayer" unique_id=2056072995]
-offset_top = 179.0
-offset_right = 442.0
-offset_bottom = 333.0
-text = "JOIN"
+[node name="Play" type="Button" parent="CanvasLayer/Control" unique_id=2056072995]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = -5.8
+anchor_bottom = -2.199997
+offset_left = 480.0
+offset_top = 500.0
+offset_right = 922.0
+offset_bottom = 653.9999
+theme_override_font_sizes/font_size = 40
+text = "PLAY"
 metadata/_edit_use_anchors_ = true
 
-[connection signal="pressed" from="CanvasLayer/Host" to="." method="_on_host_pressed"]
-[connection signal="pressed" from="CanvasLayer/Join" to="." method="_on_join_pressed"]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1660035017]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1866202026]
+handle_input_locally = false
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport" unique_id=1955004297]
+transform = Transform3D(0.772286, 0, -0.635275, 0, 1, 0, 0.635275, 0, 0.772286, -15.992932, 2.2348826, 104.22806)
+fov = 50.98584
+
+[connection signal="pressed" from="CanvasLayer/Control/Host" to="." method="_on_host_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/Play" to="." method="_on_play_pressed"]
