@@ -72,9 +72,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95807207, 0)
 shape = SubResource("CapsuleShape3D_qm8gh")
 
 [node name="CameraOrigin" type="Node3D" parent="." unique_id=1622240089]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.028920412, 1.8883224, -1.2641513e-09)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.028920412, 2.0652523, -1.2641513e-09)
 
 [node name="SpringArm3D" type="SpringArm3D" parent="CameraOrigin" unique_id=1121992168]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8098247, 0, -3.539856e-08)
 spring_length = 2.0
 margin = 0.5
 

@@ -52,16 +52,17 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Play" type="Button" parent="CanvasLayer/Control" unique_id=2056072995]
 layout_mode = 1
-anchors_preset = -1
-anchor_right = -5.8
-anchor_bottom = -2.199997
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 offset_left = 480.0
 offset_top = 500.0
-offset_right = 922.0
-offset_bottom = 653.9999
+offset_right = 649.0
+offset_bottom = 523.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_font_sizes/font_size = 40
 text = "PLAY"
-metadata/_edit_use_anchors_ = true
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1660035017]
 offset_right = 40.0
