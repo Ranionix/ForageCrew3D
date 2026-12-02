@@ -61,5 +61,5 @@ Most assets are CC0 (free to use). Each asset folder has its own license file.
 
 Made by Mehranna Maboudi (RaniNix), a first-year game engineering student. I work on this game alone.
 
-- Portfolio: [add your link]
+- Portfolio: [(https://mehrannamaboudi.netlify.app/)]
 - LinkedIn: [mehrannamaboudi](https://www.linkedin.com/in/mehrannamaboudi)
