@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://qvmdeatbctfm"]
+
+[ext_resource type="PackedScene" uid="uid://co3bt656664ee" path="res://Assets/New_world.glb" id="1_6rm8p"]
+
+[node name="New_world" unique_id=1691376518 instance=ExtResource("1_6rm8p")]
