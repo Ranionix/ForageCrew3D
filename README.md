@@ -47,7 +47,9 @@ The first version is small on purpose:
 1. Install the latest stable version of [Godot](https://godotengine.org/download).
 2. Download or clone this repo.
 3. Open Godot, click **Import**, and choose the `project.godot` file.
-4. Press **F5** to play.
+4. Make sure Steam is open.
+5. Press **F5** to play.
+6. Press **HOST** to begin the game.
 
 <!-- TODO: write the exact Godot version and the main scene -->
 
