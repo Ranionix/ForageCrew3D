@@ -32,6 +32,6 @@ _spawnable_scenes = PackedStringArray("uid://txiqvo8ar4u")
 spawn_path = NodePath("..")
 
 [node name="SpawnPoint" type="Node3D" parent="." unique_id=1833414244]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -182.7884, 31.306953, 126.17514)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -144.37567, 87.80756, 35.892063)
 
 [connection signal="spawned" from="MultiplayerSpawner" to="." method="_on_multiplayer_spawner_spawned"]
