@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://8nh6k3jlhk1o"]
 
 [ext_resource type="PackedScene" uid="uid://cod7gdwotsfwt" path="res://Assets/Map/World--sub2.glb" id="1_ci6au"]
+[ext_resource type="PackedScene" uid="uid://de6u771yjih1c" path="res://Scenes/pickable.tscn" id="2_26yhd"]
 
 [sub_resource type="Shader" id="Shader_ci6au"]
 code = "// NOTE: Shader automatically converted from Godot Engine 4.7.2.stable's StandardMaterial3D.
@@ -169,3 +170,6 @@ transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 0, 94.66438, 0)
 [node name="water" type="MeshInstance3D" parent="." unique_id=707481942]
 transform = Transform3D(29.999958, 0, 0, 0, 29.999958, 0, 0, 0, 29.999958, 0, 45.303493, 40.595993)
 mesh = SubResource("BoxMesh_0y7bb")
+
+[node name="Pickable" parent="." unique_id=1157912124 instance=ExtResource("2_26yhd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -115.92805, 99.131546, 0)

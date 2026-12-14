@@ -6,6 +6,8 @@ extends CharacterBody3D
 @onready var online_menu: Node3D = $"."
 @onready var rayCast: RayCast3D = $CameraOrigin/SpringArm3D/Camera3D/RayCast3D
 
+var current_interactable = null
+
 const PLAYER_COLORS: Array[Color] = [
 	Color("#E74C3C"), # Red
 	Color("#3498DB"), # Blue
@@ -39,9 +41,14 @@ func _input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	if not is_multiplayer_authority():
 		return
-		
+	check_hover()
 	if rayCast.is_colliding():
 		var target = rayCast.get_collider()
+		if target and target.has_method("interact"):
+			print("pickable")
+			if Input.is_action_just_pressed("interact"):
+				target.interact()
+
 	
 	# Add the gravity.
 	if not is_on_floor():
@@ -71,6 +78,25 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
+func check_hover():
+	if rayCast.is_colliding():
+		var hover_collider = rayCast.get_collider()
+		if hover_collider and is_instance_valid(hover_collider) and hover_collider.has_method("interact") and hover_collider.has_method("show_prompt"):
+			if current_interactable != hover_collider:
+				if current_interactable:
+					current_interactable.hide_prompt()
+				current_interactable = hover_collider
+				current_interactable.show_prompt()
+		else:
+			hide_current_prompt()
+	else: 
+		hide_current_prompt()
+		
+func hide_current_prompt():
+	if current_interactable:
+		current_interactable.hide_prompt()
+		current_interactable = null
+				
 func apply_player_color() -> void:
 	var color_index = (get_multiplayer_authority() - 1) % PLAYER_COLORS.size()
 	var player_color = PLAYER_COLORS[color_index]

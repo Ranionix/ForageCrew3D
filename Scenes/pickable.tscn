@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://de6u771yjih1c"]
+
+[ext_resource type="Script" uid="uid://ccvoujmhk6bvh" path="res://Scripts/pickable.gd" id="1_tjycp"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_0y7bb"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_08o2g"]
+
+[node name="Pickable" type="Node3D" unique_id=1157912124]
+script = ExtResource("1_tjycp")
+
+[node name="RigidBody3D" type="StaticBody3D" parent="." unique_id=770944629]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46628356, 0)
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=1893902779]
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D" unique_id=886407052]
+mesh = SubResource("SphereMesh_08o2g")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=11440806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0761266, 0)
+billboard = 1
+text = "Press 'E' To Interact"

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://txiqvo8ar4u"]
 
 [ext_resource type="Script" uid="uid://cemis5e80vsb3" path="res://Scripts/character.gd" id="1_lkv7d"]
+[ext_resource type="Texture2D" uid="uid://jp86e335td30" path="res://Assets/Middle-Dot--Streamline-Plump-Remix.png" id="2_ushfy"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ema5t"]
 albedo_color = Color(0.6313726, 0.43529412, 1, 1)
@@ -83,9 +84,23 @@ margin = 0.5
 transform = Transform3D(1, -3.064981e-09, -1.0758683e-10, 3.064981e-09, 0.9975387, 0.07011859, -1.0758683e-10, -0.07011859, 0.9975387, 8.754432e-08, 0, 2)
 
 [node name="RayCast3D" type="RayCast3D" parent="CameraOrigin/SpringArm3D/Camera3D" unique_id=544608372]
-transform = Transform3D(1.1999998, 3.6779775e-09, -1.2910562e-10, -3.6779768e-09, 1.1970463, -0.084142305, -1.2910917e-10, 0.084142305, 1.1970463, 0, 0.034059525, -0.4845376)
-target_position = Vector3(0, 0, -6)
+transform = Transform3D(1.1999998, 3.6779788e-09, -1.2910917e-10, -3.6779766e-09, 1.1970463, -0.08414233, -1.2911272e-10, 0.08414233, 1.1970463, 0, -0.0016424656, 0.02337408)
+target_position = Vector3(0, 0, -4)
 collision_mask = 3
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=728565419]
 replication_config = SubResource("SceneReplicationConfig_lkv7d")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1070564753]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_ushfy")
