@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://8nh6k3jlhk1o"]
 
-[ext_resource type="PackedScene" uid="uid://co3bt656664ee" path="res://Assets/New_world.glb" id="1_ci6au"]
+[ext_resource type="PackedScene" uid="uid://cod7gdwotsfwt" path="res://Assets/Map/World--sub2.glb" id="1_ci6au"]
 
 [sub_resource type="Shader" id="Shader_ci6au"]
 code = "// NOTE: Shader automatically converted from Godot Engine 4.7.2.stable's StandardMaterial3D.
@@ -52,8 +52,8 @@ vec3 gerstner(vec2 pos, vec2 direction, float amplitude, float frequency){
 }
 
 vec3 wave(vec2 pos){
-	vec3 displacement = gerstner(pos, vec2(0,1), 0.0, 1.0);
-	displacement += gerstner(pos, vec2(1,0), 0.3, 1.0);
+	vec3 displacement = gerstner(pos, vec2(1,1), 0.0, 1.0);
+	displacement += gerstner(pos, vec2(0,1), 0.05, 5.0);
 
 	return displacement;
 }
@@ -73,7 +73,7 @@ void vertex() {
 
 	// UV1 Triplanar: Enabled (with World Triplanar)
 	uv1_power_normal = pow(abs(normal), vec3(uv1_blend_sharpness));
-	uv1_triplanar_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz * uv1_scale + uv1_offset + TIME * 0.04;
+	uv1_triplanar_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz * uv1_scale + uv1_offset + TIME * 0.01;
 	uv1_power_normal /= dot(uv1_power_normal, vec3(1.0));
 	uv1_triplanar_pos *= vec3(1.0, -1.0, 1.0);
 }
@@ -159,13 +159,13 @@ shader_parameter/steepness = 0.2
 
 [sub_resource type="BoxMesh" id="BoxMesh_0y7bb"]
 material = SubResource("ShaderMaterial_26yhd")
-size = Vector3(50, 2.225, 50)
+size = Vector3(100, 2.225, 100)
 
 [node name="Map" type="Node3D" unique_id=931694904]
 
-[node name="water" type="MeshInstance3D" parent="." unique_id=707481942]
-transform = Transform3D(29.999958, 0, 0, 0, 29.999958, 0, 0, 0, 29.999958, 0, -15.934963, 159.8505)
-mesh = SubResource("BoxMesh_0y7bb")
+[node name="World--sub2" parent="." unique_id=180220124 instance=ExtResource("1_ci6au")]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 0, 94.66438, 0)
 
-[node name="New_world" parent="." unique_id=594720621 instance=ExtResource("1_ci6au")]
-transform = Transform3D(30, 0, 0, 0, 30, 0, 0, 0, 30, 0, 34.642494, 0)
+[node name="water" type="MeshInstance3D" parent="." unique_id=707481942]
+transform = Transform3D(29.999958, 0, 0, 0, 29.999958, 0, 0, 0, 29.999958, 0, 45.303493, 40.595993)
+mesh = SubResource("BoxMesh_0y7bb")
