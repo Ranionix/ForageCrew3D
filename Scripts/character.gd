@@ -4,6 +4,7 @@ extends CharacterBody3D
 @export var sens = 0.5
 @onready var cam: Camera3D = $CameraOrigin/SpringArm3D/Camera3D
 @onready var online_menu: Node3D = $"."
+@onready var rayCast: RayCast3D = $CameraOrigin/SpringArm3D/Camera3D/RayCast3D
 
 const PLAYER_COLORS: Array[Color] = [
 	Color("#E74C3C"), # Red
@@ -38,6 +39,9 @@ func _input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	if not is_multiplayer_authority():
 		return
+		
+	if rayCast.is_colliding():
+		var target = rayCast.get_collider()
 	
 	# Add the gravity.
 	if not is_on_floor():

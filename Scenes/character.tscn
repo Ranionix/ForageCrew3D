@@ -82,5 +82,10 @@ margin = 0.5
 [node name="Camera3D" type="Camera3D" parent="CameraOrigin/SpringArm3D" unique_id=103545962]
 transform = Transform3D(1, -3.064981e-09, -1.0758683e-10, 3.064981e-09, 0.9975387, 0.07011859, -1.0758683e-10, -0.07011859, 0.9975387, 8.754432e-08, 0, 2)
 
+[node name="RayCast3D" type="RayCast3D" parent="CameraOrigin/SpringArm3D/Camera3D" unique_id=544608372]
+transform = Transform3D(1.1999998, 3.6779775e-09, -1.2910562e-10, -3.6779768e-09, 1.1970463, -0.084142305, -1.2910917e-10, 0.084142305, 1.1970463, 0, 0.034059525, -0.4845376)
+target_position = Vector3(0, 0, -6)
+collision_mask = 3
+
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=728565419]
 replication_config = SubResource("SceneReplicationConfig_lkv7d")
