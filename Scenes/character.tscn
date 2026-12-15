@@ -58,6 +58,44 @@ corner_radius_bottom_left = 5
 shadow_color = Color(0, 0, 0, 0.13333334)
 shadow_size = 7
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_08o2g"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5499805, 0.43397808, 0.12520266, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6dybu"]
+bg_color = Color(0.15506628, 0.76373047, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.54901963, 0.43529412, 0.1254902, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pcfid"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.54901963, 0.43529412, 0.1254902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u0axm"]
+bg_color = Color(1, 0.007843138, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.54901963, 0.43529412, 0.1254902, 1)
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+
 [node name="CharacterBody3D" type="CharacterBody3D" unique_id=52503957]
 transform = Transform3D(-5.2453668e-08, 0, -1.2, 0, 1.2, 0, 1.2, 0, -5.2453668e-08, 0, 0, 0)
 script = ExtResource("1_lkv7d")
@@ -258,3 +296,42 @@ size_flags_horizontal = 0
 size_flags_vertical = 8
 text = "4"
 horizontal_alignment = 1
+
+[node name="HUD" type="Control" parent="CharacterUI" unique_id=1888383538]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CharacterUI/HUD" unique_id=404080021]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -344.0
+offset_top = -111.0
+offset_right = -44.0
+grow_horizontal = 0
+grow_vertical = 0
+offset_transform_enabled = true
+theme_override_constants/separation = 6
+
+[node name="HealthBar" type="ProgressBar" parent="CharacterUI/HUD/VBoxContainer" unique_id=675597106]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_08o2g")
+theme_override_styles/fill = SubResource("StyleBoxFlat_6dybu")
+value = 68.62
+show_percentage = false
+
+[node name="Hunger" type="ProgressBar" parent="CharacterUI/HUD/VBoxContainer" unique_id=1779703783]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_pcfid")
+theme_override_styles/fill = SubResource("StyleBoxFlat_u0axm")
+value = 30.0
+show_percentage = false
