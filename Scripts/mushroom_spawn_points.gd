@@ -14,4 +14,3 @@ func _ready():
 			var mushroom = mushroom_scene.instantiate()
 			add_child(mushroom)
 			mushroom.global_position = marker.global_position
-			print("Spawned mushroom at: ", marker.global_position)

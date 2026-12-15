@@ -5,7 +5,7 @@ extends Node3D
 func _ready():
 
 	if flower_scene == null:
-		push_error("No mushroom scene assigned!")
+		push_error("No flower scene assigned!")
 		return
 
 	var markers = get_children()

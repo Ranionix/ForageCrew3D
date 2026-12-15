@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://cemis5e80vsb3" path="res://Scripts/character.gd" id="1_lkv7d"]
 [ext_resource type="Texture2D" uid="uid://jp86e335td30" path="res://Assets/Middle-Dot--Streamline-Plump-Remix.png" id="2_ushfy"]
 [ext_resource type="Script" uid="uid://dcoietb7y2vqy" path="res://Scripts/invertory_ui.gd" id="3_owm7s"]
-[ext_resource type="PackedScene" uid="uid://cfawoaxm8fb7t" path="res://Scenes/pause_menu.tscn" id="4_nytcm"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ema5t"]
 albedo_color = Color(0.6313726, 0.43529412, 1, 1)
@@ -259,5 +258,3 @@ size_flags_horizontal = 0
 size_flags_vertical = 8
 text = "4"
 horizontal_alignment = 1
-
-[node name="PauseMenu" parent="." unique_id=1941130843 instance=ExtResource("4_nytcm")]
