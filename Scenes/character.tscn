@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cemis5e80vsb3" path="res://Scripts/character.gd" id="1_lkv7d"]
 [ext_resource type="Texture2D" uid="uid://jp86e335td30" path="res://Assets/Middle-Dot--Streamline-Plump-Remix.png" id="2_ushfy"]
+[ext_resource type="Script" uid="uid://dcoietb7y2vqy" path="res://Scripts/invertory_ui.gd" id="3_owm7s"]
+[ext_resource type="PackedScene" uid="uid://cfawoaxm8fb7t" path="res://Scenes/pause_menu.tscn" id="4_nytcm"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ema5t"]
 albedo_color = Color(0.6313726, 0.43529412, 1, 1)
@@ -39,6 +41,23 @@ properties/0/replication_mode = 1
 properties/1/path = NodePath(".:rotation")
 properties/1/spawn = true
 properties/1/replication_mode = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ema5t"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0y7bb"]
+bg_color = Color(18.892157, 18.892157, 18.892157, 0.08627451)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(18.892157, 18.892157, 18.892157, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0, 0, 0, 0.13333334)
+shadow_size = 7
 
 [node name="CharacterBody3D" type="CharacterBody3D" unique_id=52503957]
 transform = Transform3D(-5.2453668e-08, 0, -1.2, 0, 1.2, 0, 1.2, 0, -5.2453668e-08, 0, 0, 0)
@@ -136,3 +155,109 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_font_sizes/font_size = 28
 text = "Press G To Drop"
+
+[node name="CharacterUI" type="Node" parent="." unique_id=782110972]
+
+[node name="Inventory" type="Node" parent="CharacterUI" unique_id=1823383837]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="CharacterUI/Inventory" unique_id=1943006694]
+
+[node name="InvertoryUI" type="Control" parent="CharacterUI/Inventory/CanvasLayer" unique_id=1942544425]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_owm7s")
+
+[node name="Panel" type="Panel" parent="CharacterUI/Inventory/CanvasLayer/InvertoryUI" unique_id=1206177471]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -100.0
+offset_right = 430.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ema5t")
+
+[node name="MarginContainer" type="MarginContainer" parent="CharacterUI/Inventory/CanvasLayer/InvertoryUI/Panel" unique_id=1294816620]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 11.0
+offset_right = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="GridContainer" type="GridContainer" parent="CharacterUI/Inventory/CanvasLayer/InvertoryUI/Panel/MarginContainer" unique_id=1013737094]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+columns = 4
+
+[node name="Panel" type="Panel" parent="CharacterUI/Inventory/CanvasLayer/InvertoryUI/Panel/MarginContainer/GridContainer" unique_id=612407507]
+custom_minimum_size = Vector2(80, 70)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0y7bb")
+
+[node name="Panel2" type="Panel" parent="CharacterUI/Inventory/CanvasLayer/InvertoryUI/Panel/MarginContainer/GridContainer" unique_id=233443601]
+custom_minimum_size = Vector2(80, 70)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0y7bb")
+
+[node name="Panel3" type="Panel" parent="CharacterUI/Inventory/CanvasLayer/InvertoryUI/Panel/MarginContainer/GridContainer" unique_id=195910115]
+custom_minimum_size = Vector2(80, 70)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0y7bb")
+
+[node name="Panel4" type="Panel" parent="CharacterUI/Inventory/CanvasLayer/InvertoryUI/Panel/MarginContainer/GridContainer" unique_id=698499557]
+custom_minimum_size = Vector2(80, 70)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0y7bb")
+
+[node name="Labels" type="GridContainer" parent="CharacterUI/Inventory/CanvasLayer/InvertoryUI/Panel/MarginContainer" unique_id=1138765914]
+layout_mode = 2
+size_flags_vertical = 8
+columns = 4
+
+[node name="Label" type="Label" parent="CharacterUI/Inventory/CanvasLayer/InvertoryUI/Panel/MarginContainer/Labels" unique_id=1509420548]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="CharacterUI/Inventory/CanvasLayer/InvertoryUI/Panel/MarginContainer/Labels" unique_id=802059621]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+text = "2"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="CharacterUI/Inventory/CanvasLayer/InvertoryUI/Panel/MarginContainer/Labels" unique_id=1363946128]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+text = "3"
+horizontal_alignment = 1
+
+[node name="Label4" type="Label" parent="CharacterUI/Inventory/CanvasLayer/InvertoryUI/Panel/MarginContainer/Labels" unique_id=1138917015]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+text = "4"
+horizontal_alignment = 1
+
+[node name="PauseMenu" parent="." unique_id=1941130843 instance=ExtResource("4_nytcm")]

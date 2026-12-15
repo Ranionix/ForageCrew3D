@@ -37,6 +37,9 @@ func _ready() -> void:
 	drop_prompt.visible = false
 	
 func _input(event: InputEvent) -> void:
+	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		return
+		
 	if event is InputEventMouseMotion:
 		rotate_y(deg_to_rad(-event.relative.x * sens))
 		pivot.rotate_x(deg_to_rad(-event.relative.y * sens))
@@ -63,9 +66,6 @@ func _physics_process(delta: float) -> void:
 		
 	if Input.is_action_just_pressed("drop"):
 		drop_item()
-		
-	if Input.is_action_just_pressed("quit"):
-		get_tree().quit()
 		
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.

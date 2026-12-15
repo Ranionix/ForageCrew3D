@@ -1,6 +1,7 @@
 
 extends Node3D
 
+@export var inventory_icon: Texture2D
 @onready var prompt_label: Label3D = $Label3D
 
 var is_being_picked_up = false

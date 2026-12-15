@@ -136,14 +136,14 @@ void fragment() {
 }
 "
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_6dybu"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_4c2oa"]
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ema5t"]
-noise = SubResource("FastNoiseLite_6dybu")
+noise = SubResource("FastNoiseLite_4c2oa")
 seamless = true
 as_normal_map = true
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_26yhd"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_olcgw"]
 render_priority = 0
 shader = SubResource("Shader_ci6au")
 shader_parameter/albedo = Color(0.094544806, 0.46878445, 0.67683077, 0.5058824)
@@ -166,7 +166,7 @@ shader_parameter/uv2_offset = Vector3(0, 0, 0)
 shader_parameter/steepness = 0.2
 
 [sub_resource type="BoxMesh" id="BoxMesh_0y7bb"]
-material = SubResource("ShaderMaterial_26yhd")
+material = SubResource("ShaderMaterial_olcgw")
 size = Vector3(100, 2.225, 100)
 
 [node name="Map" type="Node3D" unique_id=931694904]
@@ -175,7 +175,7 @@ size = Vector3(100, 2.225, 100)
 transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 0, 95.66454, 0)
 
 [node name="water" type="MeshInstance3D" parent="." unique_id=707481942]
-transform = Transform3D(29.999958, 0, 0, 0, 29.999958, 0, 0, 0, 29.999958, 0, 45.303493, 40.595993)
+transform = Transform3D(29.999958, 0, 0, 0, 29.999958, 0, 0, 0, 29.999958, 0, 50.207775, 40.595993)
 mesh = SubResource("BoxMesh_0y7bb")
 
 [node name="MushroomSpawnPoints" type="Node3D" parent="." unique_id=736345491]
