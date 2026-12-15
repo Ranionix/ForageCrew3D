@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://txiqvo8ar4u"]
+
+[ext_resource type="Script" uid="uid://cemis5e80vsb3" path="res://Scripts/character.gd" id="1_lkv7d"]
+[ext_resource type="Texture2D" uid="uid://jp86e335td30" path="res://Assets/Middle-Dot--Streamline-Plump-Remix.png" id="2_ushfy"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ema5t"]
+albedo_color = Color(0.6313726, 0.43529412, 1, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_x7krd"]
+material = SubResource("StandardMaterial3D_ema5t")
+
+[sub_resource type="SphereMesh" id="SphereMesh_x7krd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6dybu"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pcfid"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u0axm"]
+albedo_color = Color(0.3328807, 0.33288068, 0.33288068, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_08o2g"]
+material = SubResource("StandardMaterial3D_u0axm")
+size = Vector3(2.3220825, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_08o2g"]
+albedo_color = Color(0.5764706, 0.4117647, 0.88235295, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_0y7bb"]
+material = SubResource("StandardMaterial3D_08o2g")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qm8gh"]
+radius = 0.55029297
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_lkv7d"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=52503957]
+transform = Transform3D(-5.2453668e-08, 0, -1.2, 0, 1.2, 0, 1.2, 0, -5.2453668e-08, 0, 0, 0)
+script = ExtResource("1_lkv7d")
+
+[node name="Body" type="CSGMesh3D" parent="." unique_id=769392331]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_x7krd")
+
+[node name="Eye L" type="CSGMesh3D" parent="Body" unique_id=290041812]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0.35190374, 0.48361957, 0.15171999)
+mesh = SubResource("SphereMesh_x7krd")
+material = SubResource("StandardMaterial3D_6dybu")
+
+[node name="Eyeball L" type="CSGMesh3D" parent="Body" unique_id=999387613]
+transform = Transform3D(0.165, 0, 0, 0, 0.165, 0, 0, 0, 0.165, 0.5348498, 0.48361957, 0.19321513)
+operation = 2
+mesh = SubResource("SphereMesh_x7krd")
+material = SubResource("StandardMaterial3D_pcfid")
+
+[node name="Eye R" type="CSGMesh3D" parent="Body" unique_id=1587981688]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0.35190374, 0.48361957, -0.243281)
+mesh = SubResource("SphereMesh_x7krd")
+material = SubResource("StandardMaterial3D_6dybu")
+
+[node name="Eyeball R" type="CSGMesh3D" parent="Body" unique_id=419826281]
+transform = Transform3D(0.165, 0, 0, 0, 0.165, 0, 0, 0, 0.165, 0.5348498, 0.48361957, -0.26993844)
+operation = 2
+mesh = SubResource("SphereMesh_x7krd")
+material = SubResource("StandardMaterial3D_pcfid")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Body" unique_id=1880920362]
+transform = Transform3D(0.32, 0, 0, 0, 0.32, 0, 0, 0, 0.32, 0.0036636032, 0.9679177, 0)
+mesh = SubResource("BoxMesh_08o2g")
+
+[node name="R hand" type="MeshInstance3D" parent="Body" unique_id=1951815379]
+transform = Transform3D(0.33999997, 0, 0, 0, 0.33999997, 0, 0, 0, 0.33999997, 0.2633161, 0.19133049, 0.6877927)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="HoldPoint" type="Node3D" parent="Body/R hand" unique_id=214662877]
+transform = Transform3D(1.0000005, 0, 0, 0, 1.0000005, 0, 0, 0, 1.0000005, 0.4509797, 0, 0)
+
+[node name="L Hand" type="MeshInstance3D" parent="Body" unique_id=1658144429]
+transform = Transform3D(0.33999997, 0, 0, 0, 0.33999997, 0, 0, 0, 0.33999997, 0.2633161, 0.19133049, -0.7140255)
+mesh = SubResource("SphereMesh_0y7bb")
+
+[node name="Collider" type="CollisionShape3D" parent="." unique_id=1371925855]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95807207, 0)
+shape = SubResource("CapsuleShape3D_qm8gh")
+
+[node name="CameraOrigin" type="Node3D" parent="." unique_id=1622240089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.028920412, 2.0652523, -1.2641513e-09)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraOrigin" unique_id=1121992168]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8098247, 0, -3.539856e-08)
+spring_length = 2.0
+margin = 0.5
+
+[node name="Camera3D" type="Camera3D" parent="CameraOrigin/SpringArm3D" unique_id=103545962]
+transform = Transform3D(1, -3.064981e-09, -1.0758683e-10, 3.064981e-09, 0.9975387, 0.07011859, -1.0758683e-10, -0.07011859, 0.9975387, 8.754432e-08, 0, 2)
+
+[node name="RayCast3D" type="RayCast3D" parent="CameraOrigin/SpringArm3D/Camera3D" unique_id=544608372]
+transform = Transform3D(1.1999998, 3.6779788e-09, -1.2910917e-10, -3.6779766e-09, 1.1970463, -0.08414233, -1.2911272e-10, 0.08414233, 1.1970463, 0, -0.0016424656, 0.02337408)
+target_position = Vector3(0, 0, -5)
+collision_mask = 3
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=728565419]
+replication_config = SubResource("SceneReplicationConfig_lkv7d")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1070564753]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_ushfy")
+
+[node name="drop-prompt" type="Label" parent="." unique_id=598642972]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -65.5
+offset_top = -52.0
+offset_right = 65.5
+offset_bottom = -29.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 28
+text = "Press G To Drop"

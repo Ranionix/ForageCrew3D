@@ -5,6 +5,8 @@ extends CharacterBody3D
 @onready var cam: Camera3D = $CameraOrigin/SpringArm3D/Camera3D
 @onready var online_menu: Node3D = $"."
 @onready var rayCast: RayCast3D = $CameraOrigin/SpringArm3D/Camera3D/RayCast3D
+@onready var r_hand: MeshInstance3D = $"Body/R hand"
+@onready var drop_prompt: Label = $"drop-prompt"
 
 var current_interactable = null
 
@@ -31,6 +33,8 @@ func _ready() -> void:
 		return
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	cam.current = is_multiplayer_authority()
+	add_to_group("player")
+	drop_prompt.visible = false
 	
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
@@ -43,12 +47,11 @@ func _physics_process(delta: float) -> void:
 		return
 	check_hover()
 	if rayCast.is_colliding():
-		var target = rayCast.get_collider()
-		if target and target.has_method("interact"):
-			print("pickable")
+		var target = get_interactable(rayCast.get_collider())
+		if target:
 			if Input.is_action_just_pressed("interact"):
 				target.interact()
-
+		
 	
 	# Add the gravity.
 	if not is_on_floor():
@@ -57,6 +60,9 @@ func _physics_process(delta: float) -> void:
 	# Handle jump.
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
+		
+	if Input.is_action_just_pressed("drop"):
+		drop_item()
 		
 	if Input.is_action_just_pressed("quit"):
 		get_tree().quit()
@@ -80,18 +86,18 @@ func _physics_process(delta: float) -> void:
 
 func check_hover():
 	if rayCast.is_colliding():
-		var hover_collider = rayCast.get_collider()
-		if hover_collider and is_instance_valid(hover_collider) and hover_collider.has_method("interact") and hover_collider.has_method("show_prompt"):
+		var hover_collider = get_interactable(rayCast.get_collider())
+
+		if hover_collider and hover_collider.has_method("show_prompt"):
 			if current_interactable != hover_collider:
-				if current_interactable:
-					current_interactable.hide_prompt()
+				hide_current_prompt()
 				current_interactable = hover_collider
 				current_interactable.show_prompt()
 		else:
 			hide_current_prompt()
-	else: 
+	else:
 		hide_current_prompt()
-		
+
 func hide_current_prompt():
 	if current_interactable:
 		current_interactable.hide_prompt()
@@ -104,3 +110,55 @@ func apply_player_color() -> void:
 	var material = StandardMaterial3D.new()
 	material.albedo_color = player_color
 	$Body.material = material
+
+func get_interactable(collider):
+	if collider == null:
+		return null
+
+	if collider.has_method("interact"):
+		return collider
+
+	var parent = collider.get_parent()
+	if parent and parent.has_method("interact"):
+		return parent
+
+	return null
+	
+
+func drop_item():
+	var hold_point = find_child("HoldPoint", true, false)
+
+	if hold_point == null or hold_point.get_child_count() == 0:
+		return
+
+	var item = hold_point.get_child(0)
+
+	item.reparent(get_tree().current_scene, true)
+
+	var drop_position = global_position - global_basis.z * 1.2
+
+	var space = get_world_3d().direct_space_state
+	var query = PhysicsRayQueryParameters3D.create(
+		drop_position + Vector3.UP * 2.0,
+		drop_position + Vector3.DOWN * 10.0
+	)
+
+	query.collision_mask = 1
+
+	var result = space.intersect_ray(query)
+
+	if result:
+		item.global_position = result.position + Vector3.UP * 0.05
+	else:
+		item.global_position = drop_position + Vector3.UP * 0.05
+
+	var body = item.get_node("RigidBody3D")
+	var collision = item.get_node("RigidBody3D/CollisionShape3D")
+
+	body.set_deferred("collision_layer", 3)
+	body.set_deferred("collision_mask", 1)
+	collision.set_deferred("disabled", false)
+
+	item.is_being_picked_up = false
+
+	drop_prompt.visible = false
