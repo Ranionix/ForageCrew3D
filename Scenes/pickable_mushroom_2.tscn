@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dlb507jyc17p3"]
+
+[ext_resource type="Script" uid="uid://bq5r7wta0x6qk" path="res://Scripts/pickable_mushroom_2.gd" id="1_mkj16"]
+[ext_resource type="PackedScene" uid="uid://5inyaa4bkrmy" path="res://Assets/Foliage/Mushroom/Mushroom_Laetiporus.gltf" id="2_il1ca"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_0y7bb"]
+radius = 0.5575189
+
+[node name="PickableMushroom2" type="Node3D" unique_id=1392131448]
+script = ExtResource("1_mkj16")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=364178020]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1234711192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07614076, 0)
+shape = SubResource("SphereShape3D_0y7bb")
+
+[node name="Mushroom_Laetiporus2" parent="StaticBody3D" unique_id=1362407055 instance=ExtResource("2_il1ca")]
+
+[node name="Label3D" type="Label3D" parent="." unique_id=2053208326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0220324, 0)
+billboard = 1
+text = "Press 'E' To Interact"

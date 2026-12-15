@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://b446sm3hsy8vy"]
+
+[ext_resource type="Script" uid="uid://bg8jwufdt4jyd" path="res://Scripts/flower_1.gd" id="1_k6cwo"]
+[ext_resource type="PackedScene" uid="uid://0tykeqteuocd" path="res://Assets/Foliage/Flowers/Flower_4_Single.gltf" id="1_v0kq8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yje7d"]
+size = Vector3(0.29345703, 1.1392212, 0.38989258)
+
+[node name="Flower1" type="Node3D" unique_id=2113725293]
+script = ExtResource("1_k6cwo")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=694202783]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=228446706]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0014648438, 0.5561097, -0.014038086)
+shape = SubResource("BoxShape3D_yje7d")
+
+[node name="Flower_4_Single2" parent="StaticBody3D" unique_id=1990149245 instance=ExtResource("1_v0kq8")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1445358413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4081161, 0)
+billboard = 1
+text = "Press 'E' To Interact"

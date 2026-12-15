@@ -4,6 +4,11 @@
 [ext_resource type="PackedScene" uid="uid://de6u771yjih1c" path="res://Scenes/pickable.tscn" id="2_26yhd"]
 [ext_resource type="Script" uid="uid://b5rgfnutb0652" path="res://Scripts/mushroom_spawn_points.gd" id="3_myvm1"]
 [ext_resource type="PackedScene" uid="uid://dcwl1omxqnjik" path="res://Assets/Foliage/Bush/Bush_Common_Flowers.gltf" id="4_q0mm3"]
+[ext_resource type="Script" uid="uid://bimx75cyareip" path="res://Scripts/mushroom_2_spawn_points.gd" id="5_np2xp"]
+[ext_resource type="PackedScene" uid="uid://dlb507jyc17p3" path="res://Scenes/pickable_mushroom_2.tscn" id="6_w7jjh"]
+[ext_resource type="Script" uid="uid://bxx2p3ek648ed" path="res://Scripts/flower_spawn_points.gd" id="7_6q3n4"]
+[ext_resource type="PackedScene" uid="uid://b446sm3hsy8vy" path="res://Scenes/flower_1.tscn" id="7_w7jjh"]
+[ext_resource type="PackedScene" uid="uid://c0iuvvbq2vx6g" path="res://Assets/Foliage/Flowers/Flower_4_Group.gltf" id="9_4c2oa"]
 
 [sub_resource type="Shader" id="Shader_ci6au"]
 code = "// NOTE: Shader automatically converted from Godot Engine 4.7.2.stable's StandardMaterial3D.
@@ -457,3 +462,151 @@ transform = Transform3D(-0.6111765, -0.24365759, -0.7530569, -0.21816711, 0.9664
 
 [node name="Bush_Common_Flowers32" parent="Hiding the errors" unique_id=373662119 instance=ExtResource("4_q0mm3")]
 transform = Transform3D(0.019449174, -0.24365757, -0.9696665, -0.07903807, 0.96644014, -0.24443215, 0.9966819, 0.08139459, -0.00046175718, -65.82365, 108.597084, 30.195486)
+
+[node name="Bush_Common_Flowers33" parent="Hiding the errors" unique_id=962350159 instance=ExtResource("4_q0mm3")]
+transform = Transform3D(0.18307209, -0.35459098, -0.9169243, -0.0365844, 0.9295839, -0.36679107, 0.9824186, 0.10069435, 0.15720838, -64.93836, 108.971954, 28.693018)
+
+[node name="Bush_Common_Flowers34" parent="Hiding the errors" unique_id=987644908 instance=ExtResource("4_q0mm3")]
+transform = Transform3D(0.46803302, -0.35459098, -0.8094508, 0.083232015, 0.9295839, -0.35909125, 0.87978274, 0.10069434, 0.46458924, -64.75044, 108.9344, 29.701431)
+
+[node name="Mushroom2SpawnPoints" type="Node3D" parent="." unique_id=1294431167]
+script = ExtResource("5_np2xp")
+mushroom2_scene = ExtResource("6_w7jjh")
+
+[node name="Marker3D" type="Marker3D" parent="Mushroom2SpawnPoints" unique_id=1771487379]
+transform = Transform3D(-0.37114185, -0.27963287, -0.8854712, 1.4901161e-08, 0.9535795, -0.3011415, 0.9285761, -0.11176628, -0.35391325, -22.231592, 126.98475, -11.773539)
+
+[node name="Marker3D2" type="Marker3D" parent="Mushroom2SpawnPoints" unique_id=42636985]
+transform = Transform3D(-0.60916805, -0.090816975, -0.787824, 0, 0.9934213, -0.11451736, 0.7930412, -0.06976032, -0.6051605, 5.580415, 121.88835, -27.36592)
+
+[node name="Marker3D3" type="Marker3D" parent="Mushroom2SpawnPoints" unique_id=1989928470]
+transform = Transform3D(0.50339174, -0.57786095, -0.6423966, 0, 0.74346447, -0.66877544, 0.86405826, 0.33665606, 0.37425387, 2.4951022, 121.37548, -35.93141)
+
+[node name="Marker3D4" type="Marker3D" parent="Mushroom2SpawnPoints" unique_id=1560718382]
+transform = Transform3D(0.96735656, -0.24915875, -0.04627336, 0.22521183, 0.92895067, -0.2938203, 0.116193555, 0.27380767, 0.95474, -46.3458, 123.69158, -7.5391946)
+
+[node name="Marker3D5" type="Marker3D" parent="Mushroom2SpawnPoints" unique_id=672341179]
+transform = Transform3D(-0.8912561, -0.013684029, -0.4532939, -7.450581e-09, 0.9995446, -0.030174196, 0.4535004, -0.02689296, -0.89085025, -34.515884, 126.01613, 14.853767)
+
+[node name="Marker3D6" type="Marker3D" parent="Mushroom2SpawnPoints" unique_id=1100728305]
+transform = Transform3D(0.9833354, 0.056866467, 0.17267856, 0, 0.9498206, -0.31279486, -0.18180119, 0.30758223, 0.93399215, -13.944438, 124.60448, 43.401676)
+
+[node name="Marker3D7" type="Marker3D" parent="Mushroom2SpawnPoints" unique_id=795913871]
+transform = Transform3D(0.74579406, -0.25845063, -0.61399865, 2.9802322e-08, 0.9216756, -0.3879612, 0.66617644, 0.28933918, 0.68738025, 10.260956, 125.15004, 36.564117)
+
+[node name="Marker3D8" type="Marker3D" parent="Mushroom2SpawnPoints" unique_id=6657543]
+transform = Transform3D(0.6855483, 0.3071529, 0.66006094, 0, 0.9066434, -0.42189762, -0.728027, 0.28923124, 0.62154794, -8.842496, 128.98166, 22.7918)
+
+[node name="Marker3D9" type="Marker3D" parent="Mushroom2SpawnPoints" unique_id=1332272144]
+transform = Transform3D(-0.96022457, -0.13933283, -0.24198118, 0, 0.86660635, -0.4989922, 0.27922845, -0.47914463, -0.83213687, 14.007964, 126.97676, 8.964559)
+
+[node name="Marker3D10" type="Marker3D" parent="Mushroom2SpawnPoints" unique_id=149795880]
+transform = Transform3D(-0.67199874, 0.48872292, 0.55638784, 0, 0.75131476, -0.65994376, -0.7405521, -0.4434814, -0.5048826, 9.365981, 126.56247, -7.9588094)
+
+[node name="Marker3D11" type="Marker3D" parent="Mushroom2SpawnPoints" unique_id=122276075]
+transform = Transform3D(0.8766542, 0.3861002, 0.28706032, 0, 0.5966493, -0.8025018, -0.48112053, 0.7035167, 0.52305526, 43.406708, 123.37348, 30.710508)
+
+[node name="Marker3D12" type="Marker3D" parent="Mushroom2SpawnPoints" unique_id=373668608]
+transform = Transform3D(-0.225171, 0.15539494, 0.9618472, -7.450581e-09, 0.9871992, -0.15949078, -0.9743191, -0.035912707, -0.2222887, 48.823082, 121.67741, 7.856485)
+
+[node name="FlowerSpawnPoints" type="Node3D" parent="." unique_id=1042201093]
+script = ExtResource("7_6q3n4")
+flower_scene = ExtResource("7_w7jjh")
+
+[node name="Marker3D" type="Marker3D" parent="FlowerSpawnPoints" unique_id=1743532315]
+transform = Transform3D(-0.42478254, 0.3984164, 0.81291085, 0.105341084, 0.9136043, -0.3927219, -0.8991457, -0.08118851, -0.43005282, 3.1934159, 117.75674, -61.09618)
+
+[node name="Marker3D2" type="Marker3D" parent="FlowerSpawnPoints" unique_id=98906599]
+transform = Transform3D(-0.42478257, 0.22722411, 0.87631553, 0.10534109, 0.9738192, -0.2014436, -0.8991457, 0.0067422874, -0.43759748, 5.429431, 117.395996, -56.50607)
+
+[node name="Marker3D3" type="Marker3D" parent="FlowerSpawnPoints" unique_id=617642447]
+transform = Transform3D(-0.42478257, 0.22722411, 0.87631553, 0.10534109, 0.9738192, -0.2014436, -0.8991457, 0.0067422874, -0.43759748, 1.5439821, 118.40609, -54.55213)
+
+[node name="Marker3D4" type="Marker3D" parent="FlowerSpawnPoints" unique_id=929207650]
+transform = Transform3D(-0.45712397, 0.15201542, 0.87631553, -0.06107471, 0.9775942, -0.20144358, -0.88730353, -0.14560542, -0.43759748, -2.014498, 118.937996, -60.701424)
+
+[node name="Marker3D5" type="Marker3D" parent="FlowerSpawnPoints" unique_id=271353330]
+transform = Transform3D(-0.45712397, 0.15201542, 0.87631553, -0.06107471, 0.9775942, -0.20144358, -0.88730353, -0.14560542, -0.43759748, -3.5639892, 119.29419, -59.92767)
+
+[node name="Marker3D6" type="Marker3D" parent="FlowerSpawnPoints" unique_id=1542845632]
+transform = Transform3D(0.8729717, -0.259952, -0.41272917, 0, 0.84615374, -0.5329388, 0.48777086, 0.46524048, 0.7386684, -1.4071445, 118.48895, -55.12862)
+
+[node name="Marker3D7" type="Marker3D" parent="FlowerSpawnPoints" unique_id=2085817633]
+transform = Transform3D(0.08892797, -0.5839084, -0.8069343, 0, 0.81014395, -0.58623093, 0.9960381, 0.052132327, 0.07204446, -68.0453, 107.70923, 31.914757)
+
+[node name="Marker3D8" type="Marker3D" parent="FlowerSpawnPoints" unique_id=915272022]
+transform = Transform3D(-0.4145549, -0.58390844, -0.6979938, -0.3527696, 0.810144, -0.4682097, 0.83886707, 0.05213234, -0.5418343, -67.113884, 108.36951, 32.086227)
+
+[node name="Marker3D9" type="Marker3D" parent="FlowerSpawnPoints" unique_id=483715659]
+transform = Transform3D(0.9300963, -0.2893742, 0.22623742, 0.35300156, 0.87444943, -0.33275816, -0.101541564, 0.38935933, 0.9154718, -28.7787, 94.71501, 120.006775)
+
+[node name="Marker3D10" type="Marker3D" parent="FlowerSpawnPoints" unique_id=608433331]
+transform = Transform3D(0.7423402, -0.2893742, -0.6043124, -0.051787157, 0.87444943, -0.4823445, 0.66801876, 0.38935935, 0.6341532, -28.473015, 95.011665, 119.56772)
+
+[node name="Marker3D11" type="Marker3D" parent="FlowerSpawnPoints" unique_id=429389014]
+transform = Transform3D(0.9875022, -0.12772156, 0.0923393, 0.12834294, 0.9917296, -0.00079844147, -0.09147364, 0.0126396045, 0.9957273, 77.02825, 107.122536, 111.22539)
+
+[node name="Marker3D12" type="Marker3D" parent="FlowerSpawnPoints" unique_id=1829066336]
+transform = Transform3D(0.9875022, -0.12772156, 0.0923393, 0.12834294, 0.9917296, -0.00079844147, -0.09147364, 0.0126396045, 0.9957273, 76.2461, 107.080185, 111.177155)
+
+[node name="Marker3D13" type="Marker3D" parent="FlowerSpawnPoints" unique_id=1831156695]
+transform = Transform3D(-0.94022244, 0.28020263, 0.19356678, 0.24552673, 0.951594, -0.18489379, -0.23600468, -0.12631552, -0.9635073, 85.178375, 108.58586, -52.368454)
+
+[node name="Marker3D14" type="Marker3D" parent="FlowerSpawnPoints" unique_id=70072644]
+transform = Transform3D(-0.94022244, 0.28020263, 0.19356678, 0.24552673, 0.951594, -0.18489379, -0.23600468, -0.12631552, -0.9635073, 86.23952, 108.40809, -51.35375)
+
+[node name="FlowerPack" type="Node3D" parent="." unique_id=703063320]
+
+[node name="Flower_4_Group2" parent="FlowerPack" unique_id=49572129 instance=ExtResource("9_4c2oa")]
+transform = Transform3D(-0.36218292, -0.010494761, -0.34454814, -1.8626451e-09, 0.49976826, -0.015222687, 0.3447079, -0.011026792, -0.36201504, -3.1466856, 119.35939, -60.439095)
+
+[node name="Flower_4_Group3" parent="FlowerPack" unique_id=1999243861 instance=ExtResource("9_4c2oa")]
+transform = Transform3D(-0.15531057, 0.015753685, -0.4750058, 0.09085621, 0.4914931, -0.013406372, 0.46650165, -0.090478756, -0.15553077, -2.3513224, 119.34054, -60.49344)
+
+[node name="Flower_4_Group4" parent="FlowerPack" unique_id=20379738 instance=ExtResource("9_4c2oa")]
+transform = Transform3D(0.22283915, 0.131892, 0.42772326, -0.060550135, 0.4822907, -0.11717236, -0.4434821, 0.00042378157, 0.23091866, 1.7960031, 118.33529, -54.93429)
+
+[node name="Flower_4_Group5" parent="FlowerPack" unique_id=1498180167 instance=ExtResource("9_4c2oa")]
+transform = Transform3D(0.4764679, 0.04454606, 0.14489289, 0.005497776, 0.4725306, -0.16335435, -0.15148622, 0.15725939, 0.4498015, 1.6000762, 118.45397, -54.158035)
+
+[node name="Flower_4_Group6" parent="FlowerPack" unique_id=1406253812 instance=ExtResource("9_4c2oa")]
+transform = Transform3D(0.28435242, 0.010581725, 0.41113466, 1.8626451e-09, 0.49983448, -0.012864675, -0.41127077, 0.0073161945, 0.28425828, 5.913151, 117.48404, -56.57768)
+
+[node name="Flower_4_Group7" parent="FlowerPack" unique_id=360786702 instance=ExtResource("9_4c2oa")]
+transform = Transform3D(0.4492095, 0.010581726, 0.21931438, -0.006297397, 0.49983445, -0.011217956, -0.21947916, 0.007316195, 0.44919407, 5.03175, 117.49782, -56.244396)
+
+[node name="Flower_4_Group8" parent="FlowerPack" unique_id=1306458831 instance=ExtResource("9_4c2oa")]
+transform = Transform3D(0.17154285, 0.034230217, -0.4684029, -0.15054765, 0.4763636, -0.020322965, 0.44486895, 0.14800651, 0.17374012, -0.9991598, 118.537285, -54.984863)
+
+[node name="Flower_4_Group9" parent="FlowerPack" unique_id=188972355 instance=ExtResource("9_4c2oa")]
+transform = Transform3D(0.2668162, -0.13763729, -0.3998313, 0.04290877, 0.47914454, -0.13630602, 0.42067552, 0.038424756, 0.26749876, -67.56572, 107.811424, 31.89553)
+
+[node name="Flower_4_Group10" parent="FlowerPack" unique_id=545253429 instance=ExtResource("9_4c2oa")]
+transform = Transform3D(0.2830833, -0.10901238, 0.39746705, 0.22568598, 0.4444748, -0.038832642, -0.34486178, 0.20139131, 0.300852, -28.669735, 95.05989, 119.201195)
+
+[node name="Flower_4_Group11" parent="FlowerPack" unique_id=773149081 instance=ExtResource("9_4c2oa")]
+transform = Transform3D(0.41850746, -0.10901238, 0.25093368, 0.19127622, 0.44447482, -0.12591884, -0.1956141, 0.20139131, 0.41373503, -29.044727, 94.73571, 119.71368)
+
+[node name="Flower_4_Group12" parent="FlowerPack" unique_id=113545072 instance=ExtResource("9_4c2oa")]
+transform = Transform3D(0.24336381, 0.028063415, 0.43587428, 0, 0.49896687, -0.032125607, -0.4367768, 0.015636403, 0.24286094, 81.86351, 107.147285, 106.28146)
+
+[node name="Flower_4_Group13" parent="FlowerPack" unique_id=833256520 instance=ExtResource("9_4c2oa")]
+transform = Transform3D(-0.10074796, 0.028063413, 0.48893982, 0.020999659, 0.49896687, -0.024311896, -0.48929417, 0.015636403, -0.10171847, 81.550606, 107.147285, 106.84305)
+
+[node name="Flower_4_Group14" parent="FlowerPack" unique_id=120328481 instance=ExtResource("9_4c2oa")]
+transform = Transform3D(-0.104562715, 0.0020847325, 0.48893982, -0.1039443, 0.4884716, -0.024311896, -0.47776788, -0.10672929, -0.10171848, 77.096085, 107.090034, 110.695946)
+
+[node name="Flower_4_Group15" parent="FlowerPack" unique_id=1768444709 instance=ExtResource("9_4c2oa")]
+transform = Transform3D(-0.4062996, -0.033509552, 0.28947818, -0.010802742, 0.4980739, 0.0424939, -0.29121095, 0.028276235, -0.40545842, 76.55894, 107.02111, 110.78103)
+
+[node name="Flower_4_Group16" parent="FlowerPack" unique_id=246595227 instance=ExtResource("9_4c2oa")]
+transform = Transform3D(-0.2787879, 0.07531403, 0.40817276, 0, 0.49169996, -0.090726055, -0.4150629, -0.050586652, -0.27415997, 85.612495, 108.56844, -51.62972)
+
+[node name="Flower_4_Group17" parent="FlowerPack" unique_id=147931239 instance=ExtResource("9_4c2oa")]
+transform = Transform3D(0.002874717, 0.07531403, 0.49428678, -0.051605307, 0.49169996, -0.07461975, -0.49732134, -0.050586652, 0.010600179, 84.85985, 108.65655, -51.893917)
+
+[node name="Flower_4_Group18" parent="FlowerPack" unique_id=366395400 instance=ExtResource("9_4c2oa")]
+transform = Transform3D(0.22448991, 0.12254252, 0.4296365, -0.13218074, 0.4775159, -0.067132905, -0.42676976, -0.083438106, 0.24679045, 86.554504, 108.39893, -51.874836)
+
+[node name="Flower_4_Group19" parent="FlowerPack" unique_id=1203557239 instance=ExtResource("9_4c2oa")]
+transform = Transform3D(-0.37597698, 0.029161545, -0.3283151, 0.028656738, 0.4990455, 0.011509137, 0.32835954, -0.010162484, -0.37693053, 85.39904, 108.529495, -51.08525)

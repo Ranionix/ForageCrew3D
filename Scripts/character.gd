@@ -143,7 +143,7 @@ func drop_item():
 		drop_position + Vector3.DOWN * 10.0
 	)
 
-	query.collision_mask = 1
+	query.collision_mask = 2
 
 	var result = space.intersect_ray(query)
 
@@ -152,12 +152,41 @@ func drop_item():
 	else:
 		item.global_position = drop_position + Vector3.UP * 0.05
 
-	var body = item.get_node("RigidBody3D")
-	var collision = item.get_node("RigidBody3D/CollisionShape3D")
+	var body = item.get_node("StaticBody3D")
+	var collision = item.get_node("StaticBody3D/CollisionShape3D")
 
-	body.set_deferred("collision_layer", 3)
-	body.set_deferred("collision_mask", 1)
+	body.set_deferred("collision_layer", 2)
+	body.set_deferred("collision_mask", 2)
 	collision.set_deferred("disabled", false)
+	# Small random landing rotation
+	var mushroom_model = item.find_child("Mushroom_Common2", true, false)
+
+	if mushroom_model:
+		mushroom_model.rotation_degrees = Vector3.ZERO
+
+		var random_rotation = randf_range(-25.0, 25.0)
+
+		var tween = item.create_tween()
+		tween.tween_property(
+			mushroom_model,
+			"rotation_degrees",
+			Vector3(0, random_rotation, randf_range(-8.0, 8.0)),
+			0.2
+		)
+
+		tween.tween_property(
+			mushroom_model,
+			"position:y",
+			mushroom_model.position.y + 0.12,
+			0.12
+		).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+		tween.tween_property(
+			mushroom_model,
+			"position:y",
+			mushroom_model.position.y,
+			0.12
+		).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 
 	item.is_being_picked_up = false
 

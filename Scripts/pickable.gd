@@ -25,8 +25,8 @@ func interact():
 		push_error("HoldPoint not found!")
 		return
 
-	var body = $RigidBody3D
-	var collision = $RigidBody3D/CollisionShape3D
+	var body = $StaticBody3D
+	var collision = $StaticBody3D/CollisionShape3D
 
 	prompt_label.visible = false
 
