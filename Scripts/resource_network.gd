@@ -149,3 +149,50 @@ func sync_inventory_action(player_path: NodePath, slot_index: int) -> void:
 		return
 
 	player.apply_inventory_action(slot_index)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func request_survival_tick(player_path: NodePath) -> void:
+	if not multiplayer.is_server():
+		return
+	var sender_id := multiplayer.get_remote_sender_id()
+	if sender_id == 0:
+		sender_id = 1
+	var player := get_node_or_null(player_path)
+	if player == null or player.get_multiplayer_authority() != sender_id:
+		return
+	player.apply_survival_tick()
+	rpc("sync_survival_values", player_path, player.health, player.hunger)
+
+
+@rpc("authority", "call_local", "reliable")
+func sync_survival_values(player_path: NodePath, new_health: float, new_hunger: float) -> void:
+	var player := get_node_or_null(player_path)
+	if player == null:
+		return
+	player.apply_survival_values(new_health, new_hunger)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func request_use_item(player_path: NodePath, item_id: String) -> void:
+	if not multiplayer.is_server():
+		return
+	var sender_id := multiplayer.get_remote_sender_id()
+	if sender_id == 0:
+		sender_id = 1
+	var player := get_node_or_null(player_path)
+	if player == null or player.get_multiplayer_authority() != sender_id:
+		return
+	if player.get_held_item_id() != item_id:
+		return
+	if item_id not in ["mushroom_common", "flower", "mushroom_laetiporus"]:
+		return
+	rpc("sync_use_item", player_path, item_id)
+
+
+@rpc("authority", "call_local", "reliable")
+func sync_use_item(player_path: NodePath, item_id: String) -> void:
+	var player := get_node_or_null(player_path)
+	if player == null:
+		return
+	player.apply_consumable(item_id)
