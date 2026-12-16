@@ -11,6 +11,7 @@ const USERNAME_NOUNS: Array[String] = ["Mushroom", "Fox", "Otter", "Fern", "Badg
 @export var night_drain_multiplier: float = 0.5
 
 var players: Array[CharacterBody3D] = []
+var pending_player_profiles: Dictionary = {}
 var world_time_seconds: float = 0.0
 var day_number: int = 1
 var is_night: bool = false
@@ -136,6 +137,10 @@ func sync_player_profile(player_path: NodePath, username: String) -> void:
 	var player := get_node_or_null(player_path)
 	if player:
 		player.apply_player_profile(username)
+	else:
+		# The profile RPC can arrive just before the MultiplayerSpawner finishes
+		# creating the remote player. Keep it until the spawned signal arrives.
+		pending_player_profiles[str(player_path)] = username
 
 
 func _show_level_loading_screen() -> void:
@@ -187,6 +192,10 @@ func _fade_loading_screen(layer: CanvasLayer) -> void:
 func _on_multiplayer_spawner_spawned(node: Node) -> void:
 	if node is CharacterBody3D:
 		initialize_player(node)
+		var profile_key := str(node.get_path())
+		if pending_player_profiles.has(profile_key):
+			node.apply_player_profile(str(pending_player_profiles[profile_key]))
+			pending_player_profiles.erase(profile_key)
 
 
 func _on_peer_disconnected(peer_id: int) -> void:
