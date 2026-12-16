@@ -42,6 +42,7 @@ theme_override_colors/font_color = Color(1, 0.9607843, 1, 1)
 theme_override_colors/icon_pressed_color = Color(0.15607107, 0.25259402, 0.5730489, 1)
 theme_override_colors/icon_hover_color = Color(0.22745098, 0.34901962, 0.7372549, 1)
 theme_override_font_sizes/font_size = 23
+action_mode = 0
 text = "RESUME"
 
 [node name="backToMenu" type="Button" parent="VBoxContainer" unique_id=265368836]
@@ -50,6 +51,7 @@ theme_override_colors/font_color = Color(1, 0.9607843, 1, 1)
 theme_override_colors/icon_pressed_color = Color(0.15607107, 0.25259402, 0.5730489, 1)
 theme_override_colors/icon_hover_color = Color(0.22745098, 0.34901962, 0.7372549, 1)
 theme_override_font_sizes/font_size = 23
+action_mode = 0
 text = "BACK TO MENU"
 
 [node name="Quit" type="Button" parent="VBoxContainer" unique_id=1894954768]

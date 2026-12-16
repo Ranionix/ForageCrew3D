@@ -42,7 +42,7 @@ func _input(event: InputEvent) -> void:
 		return
 
 	if event is InputEventKey and event.pressed and not event.echo:
-		var pressed_key := event.physical_keycode if event.physical_keycode != 0 else event.keycode
+		var pressed_key: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
 		match pressed_key:
 			KEY_1:
 				request_inventory_action(0)
@@ -141,7 +141,6 @@ func apply_inventory_action(slot_index: int) -> void:
 			return
 
 		held_item.reparent(storage_slot, false)
-		held_item.transform = Transform3D.IDENTITY
 		held_item.hide()
 		var body := held_item.get_node_or_null("StaticBody3D") as StaticBody3D
 		var collision := held_item.get_node_or_null("StaticBody3D/CollisionShape3D") as CollisionShape3D
@@ -165,7 +164,6 @@ func apply_inventory_action(slot_index: int) -> void:
 		var stored_item := storage_slot.get_child(0) as Node3D
 		inventory_ui.remove_item(slot_index)
 		stored_item.reparent(hold_point, false)
-		stored_item.transform = Transform3D.IDENTITY
 		stored_item.show()
 		var stored_prompt := stored_item.get_node_or_null("Label3D") as Label3D
 		if stored_prompt:
