@@ -19,18 +19,19 @@ var spectator_label: Label
 @onready var health_bar: ProgressBar = $"CharacterUI/HUD/VBoxContainer/HealthBar"
 @onready var hunger_bar: ProgressBar = $"CharacterUI/HUD/VBoxContainer/Hunger"
 
-const SURVIVAL_TICK_SECONDS: float = 1.0
+const SURVIVAL_TICK_SECONDS: float = 5.0
 const HUNGER_LOSS_PER_TICK: float = 1.0
-const HEALTH_LOSS_PER_TICK: float = 1.0
-const STARVATION_HEALTH_LOSS_PER_TICK: float = 2.0
-const HEALTH_TICKS_PER_LOSS: int = 5
-const STARVATION_THRESHOLD: float = 40.0
+const NIGHT_DRAIN_MULTIPLIER: float = 0.5
+const HEALTH_DAMAGE_PER_HUNGER_LOSS: float = 3.0
+const HUNGER_PER_HEALTH_DAMAGE: float = 10.0
+const STARVATION_THRESHOLD: float = 30.0
 
 var health: float = 100.0
 var hunger: float = 100.0
 var survival_tick_timer: float = 0.0
-var health_tick_counter: int = 0
+var hunger_loss_accumulator: float = 0.0
 var hunger_threshold_marker: ColorRect
+var day_counter_label: Label
 
 const PLAYER_COLORS: Array[Color] = [
 	Color("#E74C3C"), # Red
@@ -64,6 +65,7 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	cam.current = true
 	_create_hunger_threshold_marker()
+	_create_day_counter()
 	update_held_item_prompt()
 
 func _input(event: InputEvent) -> void:
@@ -171,18 +173,20 @@ func apply_survival_values(new_health: float, new_hunger: float) -> void:
 	hunger_bar.value = hunger
 
 
-func apply_survival_tick() -> void:
+func apply_survival_tick(is_night: bool) -> void:
 	if is_dead:
 		return
-	hunger = maxf(0.0, hunger - HUNGER_LOSS_PER_TICK)
-	health_tick_counter += 1
 
-	if health_tick_counter >= HEALTH_TICKS_PER_LOSS:
-		health_tick_counter = 0
-		var health_loss := HEALTH_LOSS_PER_TICK
-		if hunger < STARVATION_THRESHOLD:
-			health_loss = STARVATION_HEALTH_LOSS_PER_TICK
-		health = maxf(0.0, health - health_loss)
+	var drain_multiplier := NIGHT_DRAIN_MULTIPLIER if is_night else 1.0
+	var hunger_loss := HUNGER_LOSS_PER_TICK * drain_multiplier
+	hunger = maxf(0.0, hunger - hunger_loss)
+
+	# HP loses 3% for every 10% of hunger-drain time, including when hunger
+	# has reached zero. Eating restores hunger but does not erase accumulated strain.
+	hunger_loss_accumulator += hunger_loss
+	while hunger_loss_accumulator >= HUNGER_PER_HEALTH_DAMAGE:
+		hunger_loss_accumulator -= HUNGER_PER_HEALTH_DAMAGE
+		health = maxf(0.0, health - HEALTH_DAMAGE_PER_HUNGER_LOSS)
 
 	apply_survival_values(health, hunger)
 
@@ -202,10 +206,10 @@ func apply_death_state() -> void:
 		return
 
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	var inventory := find_child("Inventory", true, false)
-	if inventory:
-		inventory.hide()
-	var hud_bars := find_child("VBoxContainer", true, false)
+	var inventory_ui := find_child("InvertoryUI", true, false) as CanvasItem
+	if inventory_ui:
+		inventory_ui.hide()
+	var hud_bars := find_child("VBoxContainer", true, false) as CanvasItem
 	if hud_bars:
 		hud_bars.hide()
 
@@ -275,7 +279,10 @@ func _cycle_spectate_target(direction: int) -> void:
 
 
 func _process(delta: float) -> void:
-	if not is_multiplayer_authority() or not is_dead:
+	if not is_multiplayer_authority():
+		return
+	_update_day_counter()
+	if not is_dead:
 		return
 	spectate_refresh_timer += delta
 	if spectate_refresh_timer >= 0.5:
@@ -313,6 +320,37 @@ func _create_hunger_threshold_marker() -> void:
 	hunger_threshold_marker.offset_top = 0.0
 	hunger_threshold_marker.offset_bottom = 0.0
 	hunger_bar.add_child(hunger_threshold_marker)
+
+
+func _create_day_counter() -> void:
+	var hud := find_child("HUD", true, false) as Control
+	if hud == null:
+		return
+
+	day_counter_label = Label.new()
+	day_counter_label.name = "DayCounter"
+	day_counter_label.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	day_counter_label.anchor_left = 1.0
+	day_counter_label.anchor_right = 1.0
+	day_counter_label.offset_left = -190.0
+	day_counter_label.offset_top = 18.0
+	day_counter_label.offset_right = -24.0
+	day_counter_label.offset_bottom = 58.0
+	day_counter_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	day_counter_label.add_theme_font_size_override("font_size", 26)
+	day_counter_label.add_theme_color_override("font_color", Color.WHITE)
+	day_counter_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	day_counter_label.add_theme_constant_override("outline_size", 5)
+	hud.add_child(day_counter_label)
+	_update_day_counter()
+
+
+func _update_day_counter() -> void:
+	if day_counter_label == null:
+		return
+	var world := get_tree().current_scene
+	if world and world.has_method("get_day_number"):
+		day_counter_label.text = "Day %d" % world.get_day_number()
 
 
 func update_held_item_prompt() -> void:
@@ -442,7 +480,7 @@ func _physics_process(delta: float) -> void:
 	if direction:
 		velocity.x = direction.x * SPEED
 		velocity.z = direction.z * SPEED
-		if Input.is_action_pressed("sprint"):
+		if Input.is_action_pressed("sprint") and hunger >= STARVATION_THRESHOLD:
 			velocity.z *= SPRINT
 			velocity.x *= SPRINT
 	else:
