@@ -9,6 +9,12 @@ extends CharacterBody3D
 @onready var drop_prompt: Label = $"drop-prompt"
 
 var current_interactable = null
+var is_picking_up: bool = false
+var is_dead: bool = false
+var spectate_targets: Array[Node3D] = []
+var spectate_index: int = 0
+var spectate_refresh_timer: float = 0.0
+var spectator_label: Label
 
 @onready var health_bar: ProgressBar = $"CharacterUI/HUD/VBoxContainer/HealthBar"
 @onready var hunger_bar: ProgressBar = $"CharacterUI/HUD/VBoxContainer/Hunger"
@@ -46,21 +52,31 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	apply_player_color()
 	_ensure_inventory_storage()
+	add_to_group("player")
 	drop_prompt.hide()
 	apply_survival_values(100.0, 100.0)
 	if not is_multiplayer_authority():
+		cam.current = false
 		var hud := find_child("HUD", true, false) as Control
 		if hud:
 			hud.hide()
 		return
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	cam.current = true
-	add_to_group("player")
 	_create_hunger_threshold_marker()
 	update_held_item_prompt()
 
 func _input(event: InputEvent) -> void:
 	if not is_multiplayer_authority():
+		return
+
+	if is_dead:
+		if event is InputEventKey and event.pressed and not event.echo:
+			match event.keycode:
+				KEY_LEFT:
+					_cycle_spectate_target(-1)
+				KEY_RIGHT:
+					_cycle_spectate_target(1)
 		return
 
 	if event is InputEventKey and event.pressed and not event.echo:
@@ -156,6 +172,8 @@ func apply_survival_values(new_health: float, new_hunger: float) -> void:
 
 
 func apply_survival_tick() -> void:
+	if is_dead:
+		return
 	hunger = maxf(0.0, hunger - HUNGER_LOSS_PER_TICK)
 	health_tick_counter += 1
 
@@ -167,6 +185,103 @@ func apply_survival_tick() -> void:
 		health = maxf(0.0, health - health_loss)
 
 	apply_survival_values(health, hunger)
+
+
+func apply_death_state() -> void:
+	if is_dead:
+		return
+	is_dead = true
+	velocity = Vector3.ZERO
+	drop_prompt.hide()
+
+	var collider := get_node_or_null("Collider") as CollisionShape3D
+	if collider:
+		collider.set_deferred("disabled", true)
+
+	if not is_multiplayer_authority():
+		return
+
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	var inventory := find_child("Inventory", true, false)
+	if inventory:
+		inventory.hide()
+	var hud_bars := find_child("VBoxContainer", true, false)
+	if hud_bars:
+		hud_bars.hide()
+
+	_create_spectator_label()
+	_refresh_spectate_targets()
+
+
+func _create_spectator_label() -> void:
+	var hud := find_child("HUD", true, false) as Control
+	if hud == null:
+		return
+	spectator_label = Label.new()
+	spectator_label.name = "SpectatorInstructions"
+	spectator_label.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	spectator_label.offset_left = -300.0
+	spectator_label.offset_top = -105.0
+	spectator_label.offset_right = 300.0
+	spectator_label.offset_bottom = -55.0
+	spectator_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	spectator_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	spectator_label.add_theme_font_size_override("font_size", 24)
+	spectator_label.add_theme_color_override("font_color", Color.WHITE)
+	spectator_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	spectator_label.add_theme_constant_override("outline_size", 5)
+	hud.add_child(spectator_label)
+
+
+func _refresh_spectate_targets() -> void:
+	spectate_targets.clear()
+	for candidate in get_tree().get_nodes_in_group("player"):
+		if candidate == self or not is_instance_valid(candidate):
+			continue
+		if candidate.is_dead:
+			continue
+		spectate_targets.append(candidate as Node3D)
+
+	if spectate_targets.is_empty():
+		cam.current = true
+		if spectator_label:
+			spectator_label.text = "You are dead\nWaiting for another survivor..."
+		return
+
+	spectate_index = clampi(spectate_index, 0, spectate_targets.size() - 1)
+	_set_spectate_target()
+
+
+func _set_spectate_target() -> void:
+	if spectate_targets.is_empty():
+		return
+	var target := spectate_targets[spectate_index]
+	if not is_instance_valid(target) or target.is_dead:
+		_refresh_spectate_targets()
+		return
+	var target_camera := target.get_node_or_null("CameraOrigin/SpringArm3D/Camera3D") as Camera3D
+	if target_camera:
+		target_camera.make_current()
+		if spectator_label:
+			spectator_label.text = "Spectating Player %s\n← / → Switch player" % target.name
+
+
+func _cycle_spectate_target(direction: int) -> void:
+	_refresh_spectate_targets()
+	if spectate_targets.is_empty():
+		return
+	spectate_index = posmod(spectate_index + direction, spectate_targets.size())
+	_set_spectate_target()
+
+
+func _process(delta: float) -> void:
+	if not is_multiplayer_authority() or not is_dead:
+		return
+	spectate_refresh_timer += delta
+	if spectate_refresh_timer >= 0.5:
+		spectate_refresh_timer = 0.0
+		if spectate_targets.is_empty() or spectate_index >= spectate_targets.size() or not is_instance_valid(spectate_targets[spectate_index]) or spectate_targets[spectate_index].is_dead:
+			_refresh_spectate_targets()
 
 
 func apply_consumable_result(item_id: String, new_health: float, new_hunger: float) -> void:
@@ -288,7 +403,7 @@ func apply_inventory_action(slot_index: int) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if not is_multiplayer_authority():
+	if not is_multiplayer_authority() or is_dead:
 		return
 	check_hover()
 	update_held_item_prompt()
