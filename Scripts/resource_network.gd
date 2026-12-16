@@ -98,7 +98,7 @@ func sync_drop(player_path: NodePath, drop_position: Vector3) -> void:
 
 
 @rpc("any_peer", "call_remote", "reliable")
-func request_store_item(player_path: NodePath, slot_index: int) -> void:
+func request_inventory_action(player_path: NodePath, slot_index: int) -> void:
 	if not multiplayer.is_server():
 		return
 
@@ -115,26 +115,37 @@ func request_store_item(player_path: NodePath, slot_index: int) -> void:
 		return
 
 	var inventory_ui = player.find_child("InvertoryUI", true, false)
-	if inventory_ui == null or inventory_ui.is_slot_full(slot_index):
-		return
-
 	var hold_point := player.find_child("HoldPoint", true, false)
-	if hold_point == null or hold_point.get_child_count() == 0:
+	if inventory_ui == null or hold_point == null:
 		return
 
-	var item_id: String = player.get_held_item_id()
-	if item_id.is_empty():
+	var slot_is_full: bool = inventory_ui.is_slot_full(slot_index)
+	var hands_are_full: bool = hold_point.get_child_count() > 0
+
+	# Only allow one-way movement: hand -> empty slot, or occupied slot -> empty hand.
+	if slot_is_full == hands_are_full:
 		return
 
-	# The server confirms the slot and item, then every peer updates that player's inventory.
-	rpc("sync_store_item", player_path, slot_index, item_id)
+	if not slot_is_full and player.get_held_item_id().is_empty():
+		return
+
+	if slot_is_full:
+		var storage := player.get_node_or_null("InventoryStorage")
+		if storage == null:
+			return
+		var storage_slot := storage.get_node_or_null("Slot%d" % (slot_index + 1))
+		if storage_slot == null or storage_slot.get_child_count() == 0:
+			return
+
+	# Server validates the request; every peer moves its matching local item instance.
+	rpc("sync_inventory_action", player_path, slot_index)
 
 
 @rpc("authority", "call_local", "reliable")
-func sync_store_item(player_path: NodePath, slot_index: int, item_id: String) -> void:
+func sync_inventory_action(player_path: NodePath, slot_index: int) -> void:
 	var player := get_node_or_null(player_path)
 	if player == null:
 		push_warning("Inventory synchronization failed: player was not found.")
 		return
 
-	player.store_held_item(slot_index, item_id)
+	player.apply_inventory_action(slot_index)
