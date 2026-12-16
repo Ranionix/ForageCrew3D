@@ -17,7 +17,6 @@ const PREVIEW_NODE_NAMES := {
 
 var slot_items: Array[String] = ["", "", "", ""]
 var preview_viewports: Array[SubViewport] = []
-var slot_previews: Array[TextureRect] = []
 var message_label: Label
 var message_tween: Tween
 
@@ -38,12 +37,16 @@ func _create_slot_previews() -> void:
 		var preview_viewport := ITEM_PREVIEW_SCENE.instantiate() as SubViewport
 		preview_viewport.name = "SlotPreview%d" % (i + 1)
 		preview_viewport.size = Vector2i(128, 128)
+		# Keep the preview scene completely separate from the playable 3D world.
+		preview_viewport.own_world_3d = true
+		preview_viewport.transparent_bg = true
 		preview_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+		add_child(preview_viewport)
+
 		var preview_camera := preview_viewport.get_node("Camera3D") as Camera3D
 		preview_camera.current = true
-		add_child(preview_viewport)
-		preview_viewports.append(preview_viewport)
 
+		# Draw the preview inside the existing slot without changing its panel style.
 		var preview_rect := TextureRect.new()
 		preview_rect.name = "ItemPreview"
 		preview_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -55,8 +58,9 @@ func _create_slot_previews() -> void:
 		preview_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		preview_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		preview_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		preview_rect.modulate = Color.WHITE
 		slot_panel.add_child(preview_rect)
-		slot_previews.append(preview_rect)
+		preview_viewports.append(preview_viewport)
 
 
 func _create_message_label() -> void:
@@ -92,16 +96,27 @@ func store_item(slot_index: int, item_id: String) -> bool:
 
 	slot_items[slot_index] = item_id
 	if slot_index < preview_viewports.size():
-		_update_slot_preview(slot_index, item_id)
+		_set_slot_preview(slot_index, item_id)
 	return true
 
 
-func _update_slot_preview(slot_index: int, item_id: String) -> void:
+func remove_item(slot_index: int) -> void:
+	if slot_index < 0 or slot_index >= slot_items.size():
+		return
+	slot_items[slot_index] = ""
+	if slot_index < preview_viewports.size():
+		_set_slot_preview(slot_index, "")
+
+
+func _set_slot_preview(slot_index: int, item_id: String) -> void:
 	var preview_viewport := preview_viewports[slot_index]
 	for preview_name in PREVIEW_NODE_NAMES.values():
 		var preview_model := preview_viewport.get_node_or_null(str(preview_name))
 		if preview_model:
 			preview_model.visible = false
+
+	if item_id.is_empty():
+		return
 
 	var selected_preview_name: String = PREVIEW_NODE_NAMES[item_id]
 	var selected_preview := preview_viewport.get_node_or_null(selected_preview_name)
@@ -110,10 +125,14 @@ func _update_slot_preview(slot_index: int, item_id: String) -> void:
 
 
 func show_full_message(slot_number: int) -> void:
+	show_message("Slot %d is full!" % slot_number)
+
+
+func show_message(message: String) -> void:
 	if message_label == null:
 		return
 
-	message_label.text = "Slot %d is full!" % slot_number
+	message_label.text = message
 	message_label.show()
 
 	if message_tween and message_tween.is_running():
