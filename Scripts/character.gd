@@ -10,6 +10,18 @@ extends CharacterBody3D
 
 var current_interactable = null
 
+@onready var health_bar: ProgressBar = $"CharacterUI/HUD/VBoxContainer/HealthBar"
+@onready var hunger_bar: ProgressBar = $"CharacterUI/HUD/VBoxContainer/Hunger"
+
+const SURVIVAL_TICK_SECONDS: float = 5.0
+const HUNGER_LOSS_PER_TICK: float = 1.0
+const HEALTH_LOSS_PER_TICK: float = 1.0
+const STARVATION_HEALTH_LOSS_PER_TICK: float = 2.0
+
+var health: float = 100.0
+var hunger: float = 100.0
+var survival_tick_timer: float = 0.0
+
 const PLAYER_COLORS: Array[Color] = [
 	Color("#E74C3C"), # Red
 	Color("#3498DB"), # Blue
@@ -103,6 +115,67 @@ func request_inventory_action(slot_index: int) -> void:
 		resource_network.rpc_id(1, "request_inventory_action", get_path(), slot_index)
 
 
+func request_survival_tick() -> void:
+	var resource_network = get_tree().current_scene.get_node_or_null("ResourceNetwork")
+	if resource_network == null:
+		return
+	if multiplayer.is_server():
+		resource_network.request_survival_tick(get_path())
+	else:
+		resource_network.rpc_id(1, "request_survival_tick", get_path())
+
+
+func request_use_item() -> void:
+	var item_id := get_held_item_id()
+	if item_id.is_empty():
+		return
+	var resource_network = get_tree().current_scene.get_node_or_null("ResourceNetwork")
+	if resource_network == null:
+		return
+	if multiplayer.is_server():
+		resource_network.request_use_item(get_path(), item_id)
+	else:
+		resource_network.rpc_id(1, "request_use_item", get_path(), item_id)
+
+
+func apply_survival_values(new_health: float, new_hunger: float) -> void:
+	health = clampf(new_health, 0.0, 100.0)
+	hunger = clampf(new_hunger, 0.0, 100.0)
+	health_bar.value = health
+	hunger_bar.value = hunger
+
+
+func apply_survival_tick() -> void:
+	hunger = maxf(0.0, hunger - HUNGER_LOSS_PER_TICK)
+	var health_loss := HEALTH_LOSS_PER_TICK
+	if hunger < 40.0:
+		health_loss = STARVATION_HEALTH_LOSS_PER_TICK
+	health = maxf(0.0, health - health_loss)
+	apply_survival_values(health, hunger)
+
+
+func apply_consumable(item_id: String) -> void:
+	var hold_point := find_child("HoldPoint", true, false)
+	if hold_point == null or hold_point.get_child_count() == 0:
+		return
+	if get_held_item_id() != item_id:
+		return
+
+	match item_id:
+		"mushroom_common":
+			hunger += 10.0
+		"flower":
+			health += 10.0
+		"mushroom_laetiporus":
+			hunger += 20.0
+		_:
+			return
+
+	apply_survival_values(health, hunger)
+	hold_point.get_child(0).queue_free()
+	drop_prompt.visible = false
+
+
 func get_held_item_id() -> String:
 	var hold_point := find_child("HoldPoint", true, false)
 	if hold_point == null or hold_point.get_child_count() == 0:
@@ -175,6 +248,14 @@ func _physics_process(delta: float) -> void:
 	if not is_multiplayer_authority():
 		return
 	check_hover()
+
+	survival_tick_timer += delta
+	if survival_tick_timer >= SURVIVAL_TICK_SECONDS:
+		survival_tick_timer -= SURVIVAL_TICK_SECONDS
+		request_survival_tick()
+
+	if Input.is_action_just_pressed("use"):
+		request_use_item()
 	if rayCast.is_colliding():
 		var target = get_interactable(rayCast.get_collider())
 		if target and Input.is_action_just_pressed("interact"):
