@@ -3,6 +3,9 @@ extends Node3D
 const CHARACTER = preload("uid://txiqvo8ar4u")
 
 @export var full_day_length_seconds: float = 600.0
+const GAME_DURATION_DAYS: int = 3
+const USERNAME_ADJECTIVES: Array[String] = ["Misty", "Mossy", "Sleepy", "Lucky", "Rusty", "Sunny", "Tiny", "Wild", "Quiet", "Brave"]
+const USERNAME_NOUNS: Array[String] = ["Mushroom", "Fox", "Otter", "Fern", "Badger", "Pine", "Squirrel", "Beetle", "Raven", "Frog"]
 @export_range(0.0, 1.0) var night_start_fraction: float = 0.5
 @export var night_light_energy: float = 0.12
 @export var night_drain_multiplier: float = 0.5
@@ -21,6 +24,7 @@ var initial_background_energy: float = 1.0
 
 
 func _ready() -> void:
+	_show_level_loading_screen()
 	day_light = get_node_or_null("DirectionalLight3D") as DirectionalLight3D
 	world_environment = get_node_or_null("WorldEnvironment") as WorldEnvironment
 	if day_light:
@@ -30,14 +34,15 @@ func _ready() -> void:
 		initial_ambient_energy = world_environment.environment.ambient_light_energy
 		initial_background_energy = world_environment.environment.background_energy_multiplier
 
-	Networking.host_created.connect(on_host_created)
 	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
+	if multiplayer.is_server():
+		_start_server_player_spawning()
 	_update_day_night_visuals()
 
 
 func _process(delta: float) -> void:
-	if multiplayer.is_server():
-		world_time_seconds += delta
+	if multiplayer.is_server() and not is_game_time_complete():
+		world_time_seconds = minf(world_time_seconds + delta, full_day_length_seconds * GAME_DURATION_DAYS - 0.001)
 		time_sync_timer += delta
 		if time_sync_timer >= 1.0:
 			time_sync_timer = 0.0
@@ -53,7 +58,11 @@ func sync_world_clock(server_time: float) -> void:
 
 
 func get_day_number() -> int:
-	return int(floor(world_time_seconds / full_day_length_seconds)) + 1
+	return mini(int(floor(world_time_seconds / full_day_length_seconds)) + 1, GAME_DURATION_DAYS)
+
+
+func is_game_time_complete() -> bool:
+	return world_time_seconds >= full_day_length_seconds * GAME_DURATION_DAYS - 0.001
 
 
 func is_night_time() -> bool:
@@ -85,8 +94,14 @@ func _update_day_night_visuals() -> void:
 
 
 func on_host_created() -> void:
-	spawn_player(multiplayer.get_unique_id())
-	multiplayer.peer_connected.connect(spawn_player)
+	_start_server_player_spawning()
+
+
+func _start_server_player_spawning() -> void:
+	if not has_node(str(multiplayer.get_unique_id())):
+		spawn_player(multiplayer.get_unique_id())
+	if not multiplayer.peer_connected.is_connected(spawn_player):
+		multiplayer.peer_connected.connect(spawn_player)
 
 
 func spawn_player(peer_id: int) -> void:
@@ -94,13 +109,77 @@ func spawn_player(peer_id: int) -> void:
 		return
 	var new_player := CHARACTER.instantiate() as CharacterBody3D
 	new_player.name = str(peer_id)
+	new_player.player_username = _generate_player_username()
 	add_child(new_player)
 	initialize_player(new_player)
+	rpc("sync_player_profile", new_player.get_path(), new_player.player_username)
 
 
 func initialize_player(player: CharacterBody3D) -> void:
 	player.position = $SpawnPoint.position
-	players.append(player)
+	if not players.has(player):
+		players.append(player)
+
+
+func _generate_player_username() -> String:
+	return "%s%s%03d" % [
+		USERNAME_ADJECTIVES.pick_random(),
+		USERNAME_NOUNS.pick_random(),
+		randi_range(100, 999)
+	]
+
+
+@rpc("authority", "call_local", "reliable")
+func sync_player_profile(player_path: NodePath, username: String) -> void:
+	var player := get_node_or_null(player_path)
+	if player:
+		player.apply_player_profile(username)
+
+
+func _show_level_loading_screen() -> void:
+	var layer := CanvasLayer.new()
+	layer.name = "LevelLoadingScreen"
+	layer.layer = 100
+	add_child(layer)
+
+	var background := ColorRect.new()
+	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	background.color = Color(0.015, 0.035, 0.055, 1.0)
+	layer.add_child(background)
+
+	var title := Label.new()
+	title.text = "LOADING ISLAND"
+	title.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	title.offset_left = -240.0
+	title.offset_top = -45.0
+	title.offset_right = 240.0
+	title.offset_bottom = 15.0
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 36)
+	title.add_theme_color_override("font_color", Color.WHITE)
+	background.add_child(title)
+
+	var subtitle := Label.new()
+	subtitle.text = "Preparing the world..."
+	subtitle.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	subtitle.offset_left = -240.0
+	subtitle.offset_top = 18.0
+	subtitle.offset_right = 240.0
+	subtitle.offset_bottom = 55.0
+	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	subtitle.add_theme_font_size_override("font_size", 20)
+	subtitle.add_theme_color_override("font_color", Color(0.8, 0.9, 0.95))
+	background.add_child(subtitle)
+
+	_fade_loading_screen(layer)
+
+
+func _fade_loading_screen(layer: CanvasLayer) -> void:
+	await get_tree().create_timer(1.0).timeout
+	var tween := create_tween()
+	tween.tween_property(layer, "modulate:a", 0.0, 0.6)
+	await tween.finished
+	layer.queue_free()
 
 
 func _on_multiplayer_spawner_spawned(node: Node) -> void:
