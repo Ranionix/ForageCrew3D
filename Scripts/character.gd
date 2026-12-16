@@ -238,7 +238,7 @@ func _refresh_spectate_targets() -> void:
 	for candidate in get_tree().get_nodes_in_group("player"):
 		if candidate == self or not is_instance_valid(candidate):
 			continue
-		if candidate.is_dead:
+		if candidate.get("is_dead") == true:
 			continue
 		spectate_targets.append(candidate as Node3D)
 
@@ -256,7 +256,7 @@ func _set_spectate_target() -> void:
 	if spectate_targets.is_empty():
 		return
 	var target := spectate_targets[spectate_index]
-	if not is_instance_valid(target) or target.is_dead:
+	if not is_instance_valid(target) or target.get("is_dead") == true:
 		_refresh_spectate_targets()
 		return
 	var target_camera := target.get_node_or_null("CameraOrigin/SpringArm3D/Camera3D") as Camera3D
@@ -280,7 +280,7 @@ func _process(delta: float) -> void:
 	spectate_refresh_timer += delta
 	if spectate_refresh_timer >= 0.5:
 		spectate_refresh_timer = 0.0
-		if spectate_targets.is_empty() or spectate_index >= spectate_targets.size() or not is_instance_valid(spectate_targets[spectate_index]) or spectate_targets[spectate_index].is_dead:
+		if spectate_targets.is_empty() or spectate_index >= spectate_targets.size() or not is_instance_valid(spectate_targets[spectate_index]) or spectate_targets[spectate_index].get("is_dead") == true:
 			_refresh_spectate_targets()
 
 
