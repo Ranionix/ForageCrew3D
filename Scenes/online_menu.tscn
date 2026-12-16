@@ -62,7 +62,7 @@ offset_bottom = 523.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 40
-text = "PLAY"
+text = "QUIT"
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1660035017]
 offset_right = 40.0

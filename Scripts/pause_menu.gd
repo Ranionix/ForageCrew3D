@@ -21,7 +21,7 @@ func _set_paused(should_pause: bool) -> void:
 	else:
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
-func _on_back_to_menu_pressed() -> void:
+func _on_menu_pressed() -> void:
 	_set_paused(false)
 	get_tree().change_scene_to_file("res://Scenes/online_menu.tscn")
 
