@@ -7,6 +7,7 @@ extends CharacterBody3D
 @onready var rayCast: RayCast3D = $CameraOrigin/SpringArm3D/Camera3D/RayCast3D
 @onready var r_hand: MeshInstance3D = $"Body/R hand"
 @onready var drop_prompt: Label = $"drop-prompt"
+@onready var username_label: Label3D = $UsernameLabel
 
 var current_interactable = null
 var is_picking_up: bool = false
@@ -19,19 +20,25 @@ var spectator_label: Label
 @onready var health_bar: ProgressBar = $"CharacterUI/HUD/VBoxContainer/HealthBar"
 @onready var hunger_bar: ProgressBar = $"CharacterUI/HUD/VBoxContainer/Hunger"
 
-const SURVIVAL_TICK_SECONDS: float = 5.0
+const SURVIVAL_TICK_SECONDS: float = 1.0
 const HUNGER_LOSS_PER_TICK: float = 1.0
+const HUNGER_DRAIN_INTERVAL: float = 5.0
 const NIGHT_DRAIN_MULTIPLIER: float = 0.5
-const HEALTH_DAMAGE_PER_HUNGER_LOSS: float = 3.0
-const HUNGER_PER_HEALTH_DAMAGE: float = 10.0
+const STARVATION_HP_LOSS_PER_SECOND: float = 1.0
 const STARVATION_THRESHOLD: float = 30.0
 
 var health: float = 100.0
 var hunger: float = 100.0
 var survival_tick_timer: float = 0.0
-var hunger_loss_accumulator: float = 0.0
+var hunger_drain_accumulator: float = 0.0
 var hunger_threshold_marker: ColorRect
 var day_counter_label: Label
+var player_username: String = "Survivor"
+var collected_items: Dictionary = {
+	"mushroom_common": 0,
+	"mushroom_laetiporus": 0,
+	"flower": 0
+}
 
 const PLAYER_COLORS: Array[Color] = [
 	Color("#E74C3C"), # Red
@@ -52,6 +59,7 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	apply_player_color()
+	username_label.text = player_username
 	_ensure_inventory_storage()
 	add_to_group("player")
 	drop_prompt.hide()
@@ -177,18 +185,28 @@ func apply_survival_tick(is_night: bool) -> void:
 	if is_dead:
 		return
 
-	var drain_multiplier := NIGHT_DRAIN_MULTIPLIER if is_night else 1.0
-	var hunger_loss := HUNGER_LOSS_PER_TICK * drain_multiplier
-	hunger = maxf(0.0, hunger - hunger_loss)
+	var drain_multiplier: float = NIGHT_DRAIN_MULTIPLIER if is_night else 1.0
 
-	# HP loses 3% for every 10% of hunger-drain time, including when hunger
-	# has reached zero. Eating restores hunger but does not erase accumulated strain.
-	hunger_loss_accumulator += hunger_loss
-	while hunger_loss_accumulator >= HUNGER_PER_HEALTH_DAMAGE:
-		hunger_loss_accumulator -= HUNGER_PER_HEALTH_DAMAGE
-		health = maxf(0.0, health - HEALTH_DAMAGE_PER_HUNGER_LOSS)
+	# Hunger loses 1% per 5 seconds during the day (half as fast at night).
+	hunger_drain_accumulator += drain_multiplier
+	if hunger_drain_accumulator >= HUNGER_DRAIN_INTERVAL:
+		hunger_drain_accumulator -= HUNGER_DRAIN_INTERVAL
+		hunger = maxf(0.0, hunger - HUNGER_LOSS_PER_TICK)
+
+	# Below 30% hunger, HP loses 1% each second (half as fast at night).
+	if hunger < STARVATION_THRESHOLD:
+		health = maxf(0.0, health - STARVATION_HP_LOSS_PER_SECOND * drain_multiplier)
 
 	apply_survival_values(health, hunger)
+
+
+func apply_player_profile(new_username: String) -> void:
+	player_username = new_username
+	username_label.text = player_username
+
+
+func apply_collection_data(new_counts: Dictionary) -> void:
+	collected_items = new_counts.duplicate(true)
 
 
 func apply_death_state() -> void:
