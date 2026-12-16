@@ -29,6 +29,7 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	apply_player_color()
+	_ensure_inventory_storage()
 	if not is_multiplayer_authority():
 		return
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -41,15 +42,16 @@ func _input(event: InputEvent) -> void:
 		return
 
 	if event is InputEventKey and event.pressed and not event.echo:
-		match event.keycode:
+		var pressed_key := event.physical_keycode if event.physical_keycode != 0 else event.keycode
+		match pressed_key:
 			KEY_1:
-				request_inventory_store(0)
+				request_inventory_action(0)
 			KEY_2:
-				request_inventory_store(1)
+				request_inventory_action(1)
 			KEY_3:
-				request_inventory_store(2)
+				request_inventory_action(2)
 			KEY_4:
-				request_inventory_store(3)
+				request_inventory_action(3)
 
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		return
@@ -59,17 +61,35 @@ func _input(event: InputEvent) -> void:
 		pivot.rotate_x(deg_to_rad(-event.relative.y * sens))
 		pivot.rotation.x = clamp(pivot.rotation.x, deg_to_rad(-90), deg_to_rad(45))
 
-func request_inventory_store(slot_index: int) -> void:
+
+func _ensure_inventory_storage() -> void:
+	var storage := get_node_or_null("InventoryStorage") as Node3D
+	if storage == null:
+		storage = Node3D.new()
+		storage.name = "InventoryStorage"
+		add_child(storage)
+
+	for i in range(4):
+		var slot_name := "Slot%d" % (i + 1)
+		if storage.get_node_or_null(slot_name) == null:
+			var slot := Node3D.new()
+			slot.name = slot_name
+			storage.add_child(slot)
+
+
+func request_inventory_action(slot_index: int) -> void:
 	var inventory_ui = find_child("InvertoryUI", true, false)
-	if inventory_ui == null:
-		return
-
-	if inventory_ui.is_slot_full(slot_index):
-		inventory_ui.show_full_message(slot_index + 1)
-		return
-
 	var hold_point := find_child("HoldPoint", true, false)
-	if hold_point == null or hold_point.get_child_count() == 0:
+	if inventory_ui == null or hold_point == null:
+		return
+
+	var slot_is_full: bool = inventory_ui.is_slot_full(slot_index)
+	var hands_are_full: bool = hold_point.get_child_count() > 0
+
+	if slot_is_full and hands_are_full:
+		inventory_ui.show_message("Hands are full!")
+		return
+	if not slot_is_full and not hands_are_full:
 		return
 
 	var resource_network = get_tree().current_scene.get_node_or_null("ResourceNetwork")
@@ -78,9 +98,10 @@ func request_inventory_store(slot_index: int) -> void:
 		return
 
 	if multiplayer.is_server():
-		resource_network.request_store_item(get_path(), slot_index)
+		resource_network.request_inventory_action(get_path(), slot_index)
 	else:
-		resource_network.rpc_id(1, "request_store_item", get_path(), slot_index)
+		resource_network.rpc_id(1, "request_inventory_action", get_path(), slot_index)
+
 
 func get_held_item_id() -> String:
 	var hold_point := find_child("HoldPoint", true, false)
@@ -97,16 +118,60 @@ func get_held_item_id() -> String:
 
 	return ""
 
-func store_held_item(slot_index: int, item_id: String) -> void:
-	var inventory_ui = find_child("InvertoryUI", true, false)
-	if inventory_ui == null or not inventory_ui.store_item(slot_index, item_id):
+
+func apply_inventory_action(slot_index: int) -> void:
+	if slot_index < 0 or slot_index >= 4:
 		return
 
+	var inventory_ui = find_child("InvertoryUI", true, false)
 	var hold_point := find_child("HoldPoint", true, false)
-	if hold_point and hold_point.get_child_count() > 0:
-		hold_point.get_child(0).queue_free()
+	var storage := get_node_or_null("InventoryStorage") as Node3D
+	if inventory_ui == null or hold_point == null or storage == null:
+		return
 
-	drop_prompt.visible = false
+	var storage_slot := storage.get_node("Slot%d" % (slot_index + 1)) as Node3D
+	var slot_is_full: bool = inventory_ui.is_slot_full(slot_index)
+	var hands_are_full: bool = hold_point.get_child_count() > 0
+
+	# Empty slot + item in hand: store that exact item instance.
+	if not slot_is_full and hands_are_full:
+		var held_item := hold_point.get_child(0) as Node3D
+		var item_id := get_held_item_id()
+		if item_id.is_empty() or not inventory_ui.store_item(slot_index, item_id):
+			return
+
+		held_item.reparent(storage_slot, false)
+		held_item.transform = Transform3D.IDENTITY
+		held_item.hide()
+		var body := held_item.get_node_or_null("StaticBody3D") as StaticBody3D
+		var collision := held_item.get_node_or_null("StaticBody3D/CollisionShape3D") as CollisionShape3D
+		if body:
+			body.set_deferred("collision_layer", 0)
+			body.set_deferred("collision_mask", 0)
+		if collision:
+			collision.set_deferred("disabled", true)
+		var prompt := held_item.get_node_or_null("Label3D") as Label3D
+		if prompt:
+			prompt.hide()
+		drop_prompt.visible = false
+		return
+
+	# Occupied slot + empty hands: return the stored item to the hand.
+	if slot_is_full and not hands_are_full:
+		if storage_slot.get_child_count() == 0:
+			push_warning("Inventory slot data exists but its stored item is missing.")
+			return
+
+		var stored_item := storage_slot.get_child(0) as Node3D
+		inventory_ui.remove_item(slot_index)
+		stored_item.reparent(hold_point, false)
+		stored_item.transform = Transform3D.IDENTITY
+		stored_item.show()
+		var stored_prompt := stored_item.get_node_or_null("Label3D") as Label3D
+		if stored_prompt:
+			stored_prompt.hide()
+		drop_prompt.visible = is_multiplayer_authority()
+
 
 func _physics_process(delta: float) -> void:
 	if not is_multiplayer_authority():
