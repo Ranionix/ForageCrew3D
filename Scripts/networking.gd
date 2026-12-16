@@ -35,6 +35,15 @@ func _process(_delta: float) -> void:
 		Steam.run_callbacks()
 
 
+func refresh_steam_status() -> bool:
+	# Re-check when the player presses Host. Steam may have started after the
+	# game/menu initialized, or the first startup check may have happened early.
+	steam_available = Engine.has_singleton("Steam")
+	if steam_available:
+		steam_available = Steam.isSteamRunning()
+	return steam_available
+
+
 func is_steam_available() -> bool:
 	return steam_available
 
