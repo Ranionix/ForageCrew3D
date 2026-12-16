@@ -95,3 +95,46 @@ func sync_drop(player_path: NodePath, drop_position: Vector3) -> void:
 		return
 
 	player.drop_item_at(hold_point.get_child(0), drop_position)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func request_store_item(player_path: NodePath, slot_index: int) -> void:
+	if not multiplayer.is_server():
+		return
+
+	var sender_id := multiplayer.get_remote_sender_id()
+	if sender_id == 0:
+		sender_id = 1
+
+	var player := get_node_or_null(player_path)
+	if player == null or player.get_multiplayer_authority() != sender_id:
+		push_warning("Inventory request rejected: sender does not own this player.")
+		return
+
+	if slot_index < 0 or slot_index >= 4:
+		return
+
+	var inventory_ui = player.find_child("InvertoryUI", true, false)
+	if inventory_ui == null or inventory_ui.is_slot_full(slot_index):
+		return
+
+	var hold_point := player.find_child("HoldPoint", true, false)
+	if hold_point == null or hold_point.get_child_count() == 0:
+		return
+
+	var item_id: String = player.get_held_item_id()
+	if item_id.is_empty():
+		return
+
+	# The server confirms the slot and item, then every peer updates that player's inventory.
+	rpc("sync_store_item", player_path, slot_index, item_id)
+
+
+@rpc("authority", "call_local", "reliable")
+func sync_store_item(player_path: NodePath, slot_index: int, item_id: String) -> void:
+	var player := get_node_or_null(player_path)
+	if player == null:
+		push_warning("Inventory synchronization failed: player was not found.")
+		return
+
+	player.store_held_item(slot_index, item_id)
