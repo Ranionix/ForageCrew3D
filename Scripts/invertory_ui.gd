@@ -39,7 +39,15 @@ func _create_slot_previews() -> void:
 		preview_viewport.size = Vector2i(128, 128)
 		# Keep the preview scene completely separate from the playable 3D world.
 		preview_viewport.own_world_3d = true
+		preview_viewport.world_3d = World3D.new()
 		preview_viewport.transparent_bg = true
+		var preview_environment := Environment.new()
+		preview_environment.background_mode = Environment.BG_COLOR
+		preview_environment.background_color = Color(0, 0, 0, 0)
+		preview_environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+		preview_environment.ambient_light_color = Color.WHITE
+		preview_environment.ambient_light_energy = 0.8
+		preview_viewport.world_3d.environment = preview_environment
 		preview_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 		add_child(preview_viewport)
 
