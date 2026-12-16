@@ -13,14 +13,18 @@ var current_interactable = null
 @onready var health_bar: ProgressBar = $"CharacterUI/HUD/VBoxContainer/HealthBar"
 @onready var hunger_bar: ProgressBar = $"CharacterUI/HUD/VBoxContainer/Hunger"
 
-const SURVIVAL_TICK_SECONDS: float = 5.0
+const SURVIVAL_TICK_SECONDS: float = 1.0
 const HUNGER_LOSS_PER_TICK: float = 1.0
 const HEALTH_LOSS_PER_TICK: float = 1.0
 const STARVATION_HEALTH_LOSS_PER_TICK: float = 2.0
+const HEALTH_TICKS_PER_LOSS: int = 5
+const STARVATION_THRESHOLD: float = 40.0
 
 var health: float = 100.0
 var hunger: float = 100.0
 var survival_tick_timer: float = 0.0
+var health_tick_counter: int = 0
+var hunger_threshold_marker: ColorRect
 
 const PLAYER_COLORS: Array[Color] = [
 	Color("#E74C3C"), # Red
@@ -42,13 +46,18 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	apply_player_color()
 	_ensure_inventory_storage()
+	drop_prompt.hide()
 	apply_survival_values(100.0, 100.0)
 	if not is_multiplayer_authority():
+		var hud := find_child("HUD", true, false) as Control
+		if hud:
+			hud.hide()
 		return
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	cam.current = is_multiplayer_authority()
+	cam.current = true
 	add_to_group("player")
-	drop_prompt.visible = false
+	_create_hunger_threshold_marker()
+	update_held_item_prompt()
 
 func _input(event: InputEvent) -> void:
 	if not is_multiplayer_authority():
@@ -148,33 +157,67 @@ func apply_survival_values(new_health: float, new_hunger: float) -> void:
 
 func apply_survival_tick() -> void:
 	hunger = maxf(0.0, hunger - HUNGER_LOSS_PER_TICK)
-	var health_loss := HEALTH_LOSS_PER_TICK
-	if hunger < 40.0:
-		health_loss = STARVATION_HEALTH_LOSS_PER_TICK
-	health = maxf(0.0, health - health_loss)
+	health_tick_counter += 1
+
+	if health_tick_counter >= HEALTH_TICKS_PER_LOSS:
+		health_tick_counter = 0
+		var health_loss := HEALTH_LOSS_PER_TICK
+		if hunger < STARVATION_THRESHOLD:
+			health_loss = STARVATION_HEALTH_LOSS_PER_TICK
+		health = maxf(0.0, health - health_loss)
+
 	apply_survival_values(health, hunger)
 
 
-func apply_consumable(item_id: String) -> void:
+func apply_consumable_result(item_id: String, new_health: float, new_hunger: float) -> void:
 	var hold_point := find_child("HoldPoint", true, false)
 	if hold_point == null or hold_point.get_child_count() == 0:
 		return
 	if get_held_item_id() != item_id:
 		return
 
-	match item_id:
-		"mushroom_common":
-			hunger += 10.0
-		"flower":
-			health += 10.0
-		"mushroom_laetiporus":
-			hunger += 20.0
-		_:
-			return
-
-	apply_survival_values(health, hunger)
+	apply_survival_values(new_health, new_hunger)
 	hold_point.get_child(0).queue_free()
-	drop_prompt.visible = false
+	update_held_item_prompt()
+
+
+func _create_hunger_threshold_marker() -> void:
+	if hunger_bar == null:
+		return
+
+	hunger_threshold_marker = ColorRect.new()
+	hunger_threshold_marker.name = "StarvationThresholdMarker"
+	hunger_threshold_marker.color = Color(1.0, 0.9, 0.2, 0.95)
+	hunger_threshold_marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hunger_threshold_marker.z_index = 10
+	hunger_threshold_marker.anchor_left = STARVATION_THRESHOLD / 100.0
+	hunger_threshold_marker.anchor_right = STARVATION_THRESHOLD / 100.0
+	hunger_threshold_marker.anchor_top = 0.0
+	hunger_threshold_marker.anchor_bottom = 1.0
+	hunger_threshold_marker.offset_left = -2.0
+	hunger_threshold_marker.offset_right = 2.0
+	hunger_threshold_marker.offset_top = 0.0
+	hunger_threshold_marker.offset_bottom = 0.0
+	hunger_bar.add_child(hunger_threshold_marker)
+
+
+func update_held_item_prompt() -> void:
+	if not is_multiplayer_authority():
+		drop_prompt.hide()
+		return
+
+	var hold_point := find_child("HoldPoint", true, false)
+	var has_item := hold_point != null and hold_point.get_child_count() > 0
+	if not has_item:
+		drop_prompt.hide()
+		return
+
+	var item_id := get_held_item_id()
+	if item_id in ["mushroom_common", "flower", "mushroom_laetiporus"]:
+		drop_prompt.text = "Press F To Use  |  G To Drop"
+	else:
+		drop_prompt.text = "Press G To Drop"
+	drop_prompt.show()
 
 
 func get_held_item_id() -> String:
@@ -249,6 +292,7 @@ func _physics_process(delta: float) -> void:
 	if not is_multiplayer_authority():
 		return
 	check_hover()
+	update_held_item_prompt()
 
 	survival_tick_timer += delta
 	if survival_tick_timer >= SURVIVAL_TICK_SECONDS:
