@@ -39,6 +39,8 @@ func _create_slot_previews() -> void:
 		preview_viewport.name = "SlotPreview%d" % (i + 1)
 		preview_viewport.size = Vector2i(128, 128)
 		preview_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+		var preview_camera := preview_viewport.get_node("Camera3D") as Camera3D
+		preview_camera.current = true
 		add_child(preview_viewport)
 		preview_viewports.append(preview_viewport)
 
