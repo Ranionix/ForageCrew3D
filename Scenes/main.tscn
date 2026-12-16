@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dpv0y7gvtmjla" path="res://Scripts/main.gd" id="1_kry3j"]
 [ext_resource type="PackedScene" uid="uid://8nh6k3jlhk1o" path="res://Scenes/map.tscn" id="2_8gbba"]
 [ext_resource type="PackedScene" uid="uid://cfawoaxm8fb7t" path="res://Scenes/pause_menu.tscn" id="4_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://4hk122pp7ou6" path="res://Scenes/resource_network.tscn" id="5_kry3j"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_37xuy"]
 panorama = ExtResource("1_8gbba")
@@ -35,6 +36,10 @@ spawn_path = NodePath("..")
 [node name="SpawnPoint" type="Node3D" parent="." unique_id=1833414244]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -144.37567, 87.80756, 35.892063)
 
-[node name="PauseMenu" parent="." unique_id=1941130843 instance=ExtResource("4_jjvhh")]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2008525826]
+
+[node name="PauseMenu" parent="CanvasLayer" unique_id=1941130843 instance=ExtResource("4_jjvhh")]
+
+[node name="ResourceNetwork" parent="." unique_id=1009406400 instance=ExtResource("5_kry3j")]
 
 [connection signal="spawned" from="MultiplayerSpawner" to="." method="_on_multiplayer_spawner_spawned"]

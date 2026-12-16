@@ -53,7 +53,12 @@ func _physics_process(delta: float) -> void:
 		var target = get_interactable(rayCast.get_collider())
 		if target:
 			if Input.is_action_just_pressed("interact"):
-				target.interact()
+				get_tree().current_scene.get_node("ResourceNetwork").rpc_id(
+				1,
+				"request_pickup",
+				target.get_path(),
+				self.get_path()
+				)
 		
 	
 	# Add the gravity.

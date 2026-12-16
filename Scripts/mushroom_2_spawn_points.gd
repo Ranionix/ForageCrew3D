@@ -12,5 +12,6 @@ func _ready():
 	for marker in markers:
 		if marker is Marker3D:
 			var mushroom = mushroom2_scene.instantiate()
+			mushroom.name = marker.name + "_Mushroom2"
 			add_child(mushroom)
 			mushroom.global_position = marker.global_position

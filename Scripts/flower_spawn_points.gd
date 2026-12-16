@@ -13,5 +13,6 @@ func _ready():
 	for marker in markers:
 		if marker is Marker3D:
 			var flower = flower_scene.instantiate()
+			flower.name = marker.name + "_flower"
 			add_child(flower)
 			flower.global_position = marker.global_position

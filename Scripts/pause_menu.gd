@@ -1,6 +1,7 @@
 extends Control
 
 var menu_toggle = false
+var button_type = null 
 
 func _ready() -> void:
 	self.visible = false
@@ -16,12 +17,12 @@ func show_hide_menu():
 	self.visible = menu_toggle
 
 	if menu_toggle:
-		move_to_front()
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	else:
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
 func _on_back_to_menu_pressed() -> void:
+	button_type = "Menu"
 	show_hide_menu()
 	get_tree().change_scene_to_file("res://Scenes/online_menu.tscn")
 
@@ -31,4 +32,5 @@ func _on_quit_pressed() -> void:
 
 
 func _on_resume_pressed() -> void:
+	button_type = "Resume"
 	show_hide_menu()

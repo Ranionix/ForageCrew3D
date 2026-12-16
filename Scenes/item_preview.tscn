@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://h17rom7i02pn"]
+
+[ext_resource type="PackedScene" uid="uid://brc0hpfw1baxs" path="res://Assets/Foliage/Mushroom/Mushroom_Common.gltf" id="1_sxo6i"]
+[ext_resource type="PackedScene" uid="uid://5inyaa4bkrmy" path="res://Assets/Foliage/Mushroom/Mushroom_Laetiporus.gltf" id="2_xotpc"]
+[ext_resource type="PackedScene" uid="uid://0tykeqteuocd" path="res://Assets/Foliage/Flowers/Flower_4_Single.gltf" id="3_go7e3"]
+
+[node name="itemPreview" type="SubViewport" unique_id=334256174]
+
+[node name="Mushroom1" type="Node3D" parent="." unique_id=1073544630]
+visible = false
+
+[node name="Mushroom_Common2" parent="Mushroom1" unique_id=2092065478 instance=ExtResource("1_sxo6i")]
+transform = Transform3D(0.84169334, 0.24552105, 0.48090714, -0.28002855, 0.9599917, 0, -0.4616669, -0.13466774, 0.8767715, 0, 0, -1)
+
+[node name="Mushroom2" type="Node3D" parent="." unique_id=2134282330]
+visible = false
+
+[node name="Mushroom_Laetiporus2" parent="Mushroom2" unique_id=1362407055 instance=ExtResource("2_xotpc")]
+transform = Transform3D(0.7317915, -0.050069783, -0.41952273, 0, 0.83904535, -0.10013955, 0.42250007, 0.086723395, 0.7266346, 0.13428512, -0.16945751, -1.8700402)
+
+[node name="Flower1" type="Node3D" parent="." unique_id=1604997092]
+visible = false
+
+[node name="Flower_4_Single2" parent="Flower1" unique_id=1990149245 instance=ExtResource("3_go7e3")]
+transform = Transform3D(0.345, 0, 0, 0, 0.345, 0, 0, 0, 0.345, 0, -0.13965696, -1.0758427)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1281411437]
+transform = Transform3D(1, 0, 0, 0, 0.64378875, 0.7652033, 0, -0.7652033, 0.64378875, 0, 1.6204889, -0.15245858)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2124230099]
+transform = Transform3D(1, 0, 0, 0, 0.9659259, 0.25881907, 0, -0.25881907, 0.9659258, 0, 0.61519617, 0.009966519)
+fov = 47.812492

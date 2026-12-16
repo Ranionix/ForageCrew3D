@@ -7,16 +7,11 @@ var is_being_picked_up = false
 func _ready():
 	prompt_label.visible = false
 
-func interact():
+func interact(player):
 	if is_being_picked_up:
 		return
 
 	is_being_picked_up = true
-
-	var player = get_tree().get_first_node_in_group("player")
-	if not player:
-		is_being_picked_up = false
-		return
 
 	var hold_point = player.find_child("HoldPoint", true, false)
 	if hold_point == null:
