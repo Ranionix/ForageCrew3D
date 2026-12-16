@@ -187,12 +187,25 @@ func request_use_item(player_path: NodePath, item_id: String) -> void:
 		return
 	if item_id not in ["mushroom_common", "flower", "mushroom_laetiporus"]:
 		return
-	rpc("sync_use_item", player_path, item_id)
+
+	# Calculate the consumable result once on the server. Peers receive absolute
+	# values rather than independently applying the healing/food bonus.
+	var new_health: float = player.health
+	var new_hunger: float = player.hunger
+	match item_id:
+		"mushroom_common":
+			new_hunger = minf(100.0, new_hunger + 10.0)
+		"flower":
+			new_health = minf(100.0, new_health + 10.0)
+		"mushroom_laetiporus":
+			new_hunger = minf(100.0, new_hunger + 20.0)
+
+	rpc("sync_consumable_result", player_path, item_id, new_health, new_hunger)
 
 
 @rpc("authority", "call_local", "reliable")
-func sync_use_item(player_path: NodePath, item_id: String) -> void:
+func sync_consumable_result(player_path: NodePath, item_id: String, new_health: float, new_hunger: float) -> void:
 	var player := get_node_or_null(player_path)
 	if player == null:
 		return
-	player.apply_consumable(item_id)
+	player.apply_consumable_result(item_id, new_health, new_hunger)
