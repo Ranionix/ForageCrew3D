@@ -12,9 +12,15 @@ var steam_available: bool = false
 
 
 func _ready() -> void:
-	steam_available = ClassDB.class_exists("Steam") and Steam.isSteamRunning()
+	# GodotSteam registers Steam as an Engine singleton, not a ClassDB class.
+	# ClassDB.class_exists("Steam") can therefore return false even when the
+	# extension is loaded and the Steam client is running.
+	steam_available = Engine.has_singleton("Steam")
+	if steam_available:
+		steam_available = Steam.isSteamRunning()
+
 	if not steam_available:
-		push_warning("Steam is not launched. Online multiplayer is unavailable.")
+		push_warning("Steam is not launched or GodotSteam could not detect it. Online multiplayer is unavailable.")
 		return
 
 	Steam.initRelayNetworkAccess()
