@@ -183,8 +183,15 @@ func _show_level_loading_screen() -> void:
 
 func _fade_loading_screen(layer: CanvasLayer) -> void:
 	await get_tree().create_timer(1.0).timeout
+
+	# CanvasLayer is not a CanvasItem, so fade its full-screen ColorRect instead.
+	var background := layer.get_node_or_null("ColorRect") as ColorRect
+	if background == null:
+		layer.queue_free()
+		return
+
 	var tween := create_tween()
-	tween.tween_property(layer, "modulate:a", 0.0, 0.6)
+	tween.tween_property(background, "modulate:a", 0.0, 0.6)
 	await tween.finished
 	layer.queue_free()
 
