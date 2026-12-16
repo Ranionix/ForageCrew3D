@@ -20,9 +20,17 @@ func request_pickup(item_path: NodePath, player_path: NodePath) -> void:
 		push_warning("Pickup request rejected: sender does not own this player.")
 		return
 
+	if player.is_dead or player.is_picking_up:
+		return
+
+	var hold_point := player.find_child("HoldPoint", true, false)
+	if hold_point == null or hold_point.get_child_count() > 0:
+		return
 	if not item.has_method("interact") or item.get("is_being_picked_up") == true:
 		return
 
+	# Lock this player's hand immediately so a second pickup cannot race the tween.
+	player.is_picking_up = true
 	# The server decides who gets the item, then every peer updates its local copy.
 	rpc("sync_pickup", item_path, player_path)
 
@@ -33,9 +41,12 @@ func sync_pickup(item_path: NodePath, player_path: NodePath) -> void:
 	var player := get_node_or_null(player_path)
 
 	if item == null or player == null:
+		if player:
+			player.is_picking_up = false
 		push_warning("Pickup synchronization failed: item or player was not found.")
 		return
 
+	player.is_picking_up = true
 	item.interact(player)
 
 
@@ -49,8 +60,8 @@ func request_drop(player_path: NodePath) -> void:
 		sender_id = 1
 
 	var player := get_node_or_null(player_path)
-	if player == null or player.get_multiplayer_authority() != sender_id:
-		push_warning("Drop request rejected: sender does not own this player.")
+	if player == null or player.get_multiplayer_authority() != sender_id or player.is_dead:
+		push_warning("Drop request rejected: sender does not own this player or is dead.")
 		return
 
 	var hold_point := player.find_child("HoldPoint", true, false)
@@ -107,8 +118,8 @@ func request_inventory_action(player_path: NodePath, slot_index: int) -> void:
 		sender_id = 1
 
 	var player := get_node_or_null(player_path)
-	if player == null or player.get_multiplayer_authority() != sender_id:
-		push_warning("Inventory request rejected: sender does not own this player.")
+	if player == null or player.get_multiplayer_authority() != sender_id or player.is_dead:
+		push_warning("Inventory request rejected: sender does not own this player or is dead.")
 		return
 
 	if slot_index < 0 or slot_index >= 4:
@@ -159,10 +170,20 @@ func request_survival_tick(player_path: NodePath) -> void:
 	if sender_id == 0:
 		sender_id = 1
 	var player := get_node_or_null(player_path)
-	if player == null or player.get_multiplayer_authority() != sender_id:
+	if player == null or player.get_multiplayer_authority() != sender_id or player.is_dead:
 		return
 	player.apply_survival_tick()
 	rpc("sync_survival_values", player_path, player.health, player.hunger)
+	if player.health <= 0.0 and not player.is_dead:
+		rpc("sync_player_death", player_path)
+
+
+@rpc("authority", "call_local", "reliable")
+func sync_player_death(player_path: NodePath) -> void:
+	var player := get_node_or_null(player_path)
+	if player == null:
+		return
+	player.apply_death_state()
 
 
 @rpc("authority", "call_local", "reliable")
@@ -181,7 +202,7 @@ func request_use_item(player_path: NodePath, item_id: String) -> void:
 	if sender_id == 0:
 		sender_id = 1
 	var player := get_node_or_null(player_path)
-	if player == null or player.get_multiplayer_authority() != sender_id:
+	if player == null or player.get_multiplayer_authority() != sender_id or player.is_dead:
 		return
 	if player.get_held_item_id() != item_id:
 		return
