@@ -53,12 +53,17 @@ func _physics_process(delta: float) -> void:
 		var target = get_interactable(rayCast.get_collider())
 		if target:
 			if Input.is_action_just_pressed("interact"):
-				get_tree().current_scene.get_node("ResourceNetwork").rpc_id(
-				1,
-				"request_pickup",
-				target.get_path(),
-				self.get_path()
-				)
+				var resource_network = get_tree().current_scene.get_node("ResourceNetwork")
+
+				if multiplayer.is_server():
+					resource_network.request_pickup(target.get_path(), get_path())
+				else:
+					resource_network.rpc_id(
+					1,
+					"request_pickup",
+					target.get_path(),
+					get_path()
+					)
 		
 	
 	# Add the gravity.
