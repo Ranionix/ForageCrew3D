@@ -8,14 +8,13 @@ func _ready() -> void:
 	Networking.client_joined.connect(_on_client_joined)
 	Networking.host_created.connect(_on_host_created)
 	Networking.connection_failed.connect(_on_connection_failed)
-
-	if not Networking.is_steam_available():
-		_show_steam_unavailable()
+	# Always keep the online menu as the first scene. Do not cover it with
+	# an error overlay or disable its buttons just because Steam is unavailable.
 
 
 func _on_host_pressed() -> void:
-	if not Networking.is_steam_available():
-		_show_steam_unavailable()
+	if not Networking.refresh_steam_status():
+		_show_message("Steam is not Launched")
 		return
 	_show_loading_screen("Creating Steam lobby...")
 	Networking.host_lobby()
@@ -43,14 +42,8 @@ func _on_play_pressed() -> void:
 	get_tree().quit()
 
 
-func _show_steam_unavailable() -> void:
-	var host_button := get_node_or_null("CanvasLayer/Control/Host") as Button
-	var quit_button := get_node_or_null("CanvasLayer/Control/Play") as Button
-	if host_button:
-		host_button.disabled = true
-	if quit_button:
-		quit_button.text = "RETURN / QUIT"
-	_show_message("Steam is not Launched")
+func _on_return_to_menu() -> void:
+	_remove_loading_screen()
 
 
 func _show_message(message: String) -> void:
@@ -79,14 +72,14 @@ func _show_message(message: String) -> void:
 	background.add_child(status_label)
 
 	var quit_button := Button.new()
-	quit_button.text = "RETURN / QUIT"
+	quit_button.text = "RETURN"
 	quit_button.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	quit_button.offset_left = -130.0
 	quit_button.offset_top = 30.0
 	quit_button.offset_right = 130.0
 	quit_button.offset_bottom = 90.0
 	quit_button.add_theme_font_size_override("font_size", 24)
-	quit_button.pressed.connect(_on_play_pressed)
+	quit_button.pressed.connect(_on_return_to_menu)
 	background.add_child(quit_button)
 
 
