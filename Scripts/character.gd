@@ -37,6 +37,20 @@ func _ready() -> void:
 	drop_prompt.visible = false
 
 func _input(event: InputEvent) -> void:
+	if not is_multiplayer_authority():
+		return
+
+	if event is InputEventKey and event.pressed and not event.echo:
+		match event.keycode:
+			KEY_1:
+				request_inventory_store(0)
+			KEY_2:
+				request_inventory_store(1)
+			KEY_3:
+				request_inventory_store(2)
+			KEY_4:
+				request_inventory_store(3)
+
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		return
 
@@ -44,6 +58,55 @@ func _input(event: InputEvent) -> void:
 		rotate_y(deg_to_rad(-event.relative.x * sens))
 		pivot.rotate_x(deg_to_rad(-event.relative.y * sens))
 		pivot.rotation.x = clamp(pivot.rotation.x, deg_to_rad(-90), deg_to_rad(45))
+
+func request_inventory_store(slot_index: int) -> void:
+	var inventory_ui = find_child("InvertoryUI", true, false)
+	if inventory_ui == null:
+		return
+
+	if inventory_ui.is_slot_full(slot_index):
+		inventory_ui.show_full_message(slot_index + 1)
+		return
+
+	var hold_point := find_child("HoldPoint", true, false)
+	if hold_point == null or hold_point.get_child_count() == 0:
+		return
+
+	var resource_network = get_tree().current_scene.get_node_or_null("ResourceNetwork")
+	if resource_network == null:
+		push_warning("ResourceNetwork was not found.")
+		return
+
+	if multiplayer.is_server():
+		resource_network.request_store_item(get_path(), slot_index)
+	else:
+		resource_network.rpc_id(1, "request_store_item", get_path(), slot_index)
+
+func get_held_item_id() -> String:
+	var hold_point := find_child("HoldPoint", true, false)
+	if hold_point == null or hold_point.get_child_count() == 0:
+		return ""
+
+	var held_item := hold_point.get_child(0)
+	if held_item.find_child("Mushroom_Common2", true, false):
+		return "mushroom_common"
+	if held_item.find_child("Mushroom_Laetiporus2", true, false):
+		return "mushroom_laetiporus"
+	if held_item.find_child("Flower_4_Single2", true, false):
+		return "flower"
+
+	return ""
+
+func store_held_item(slot_index: int, item_id: String) -> void:
+	var inventory_ui = find_child("InvertoryUI", true, false)
+	if inventory_ui == null or not inventory_ui.store_item(slot_index, item_id):
+		return
+
+	var hold_point := find_child("HoldPoint", true, false)
+	if hold_point and hold_point.get_child_count() > 0:
+		hold_point.get_child(0).queue_free()
+
+	drop_prompt.visible = false
 
 func _physics_process(delta: float) -> void:
 	if not is_multiplayer_authority():
