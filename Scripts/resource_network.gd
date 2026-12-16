@@ -1,5 +1,22 @@
 extends Node
 
+
+func _get_pickup_item_id(item: Node) -> String:
+	if item.find_child("Mushroom_Common2", true, false):
+		return "mushroom_common"
+	if item.find_child("Mushroom_Laetiporus2", true, false):
+		return "mushroom_laetiporus"
+	if item.find_child("Flower_4_Single2", true, false):
+		return "flower"
+	return ""
+
+
+@rpc("authority", "call_local", "reliable")
+func sync_collection_data(player_path: NodePath, counts: Dictionary) -> void:
+	var player := get_node_or_null(player_path)
+	if player:
+		player.apply_collection_data(counts)
+
 @rpc("any_peer", "call_remote", "reliable")
 func request_pickup(item_path: NodePath, player_path: NodePath) -> void:
 	if not multiplayer.is_server():
@@ -28,6 +45,12 @@ func request_pickup(item_path: NodePath, player_path: NodePath) -> void:
 		return
 	if not item.has_method("interact") or item.get("is_being_picked_up") == true:
 		return
+
+	# Record collection on the server and replicate the totals to every peer.
+	var collected_item_id := _get_pickup_item_id(item)
+	if not collected_item_id.is_empty():
+		player.collected_items[collected_item_id] = int(player.collected_items.get(collected_item_id, 0)) + 1
+		rpc("sync_collection_data", player_path, player.collected_items)
 
 	# Lock this player's hand immediately so a second pickup cannot race the tween.
 	player.is_picking_up = true
