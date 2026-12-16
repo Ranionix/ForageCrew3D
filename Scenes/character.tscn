@@ -145,6 +145,15 @@ mesh = SubResource("SphereMesh_0y7bb")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95807207, 0)
 shape = SubResource("CapsuleShape3D_qm8gh")
 
+[node name="UsernameLabel" type="Label3D" parent="." unique_id=1742910381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 0)
+billboard = 1
+font_size = 48
+outline_size = 8
+modulate = Color(1, 1, 1, 1)
+text = "Survivor"
+no_depth_test = true
+
 [node name="CameraOrigin" type="Node3D" parent="." unique_id=1622240089]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.028920412, 2.0652523, -1.2641513e-09)
 
