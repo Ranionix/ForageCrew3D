@@ -10,6 +10,7 @@ func _ready():
 
 func interact(player):
 	if is_being_picked_up:
+		player.is_picking_up = false
 		return
 	is_being_picked_up = true
 
