@@ -89,7 +89,8 @@ func store_item(slot_index: int, item_id: String) -> bool:
 		return false
 
 	slot_items[slot_index] = item_id
-	_update_slot_preview(slot_index, item_id)
+	if slot_index < preview_viewports.size():
+		_update_slot_preview(slot_index, item_id)
 	return true
 
 
@@ -107,6 +108,9 @@ func _update_slot_preview(slot_index: int, item_id: String) -> void:
 
 
 func show_full_message(slot_number: int) -> void:
+	if message_label == null:
+		return
+
 	message_label.text = "Slot %d is full!" % slot_number
 	message_label.show()
 
