@@ -57,7 +57,6 @@ func request_drop(player_path: NodePath) -> void:
 	if hold_point == null or hold_point.get_child_count() == 0:
 		return
 
-	var item := hold_point.get_child(0)
 	var drop_position := player.global_position - player.global_basis.z * 1.2
 
 	var space := player.get_world_3d().direct_space_state
@@ -73,16 +72,20 @@ func request_drop(player_path: NodePath) -> void:
 	else:
 		drop_position += Vector3.UP * 0.05
 
-	rpc("sync_drop", player_path, item.get_path(), drop_position)
+	# Resolve the held item locally on each peer to avoid a path changing
+	# while the pickup tween is finishing.
+	rpc("sync_drop", player_path, drop_position)
 
 
 @rpc("authority", "call_local", "reliable")
-func sync_drop(player_path: NodePath, item_path: NodePath, drop_position: Vector3) -> void:
+func sync_drop(player_path: NodePath, drop_position: Vector3) -> void:
 	var player := get_node_or_null(player_path)
-	var item := get_node_or_null(item_path)
-
-	if player == null or item == null:
-		push_warning("Drop synchronization failed: player or item was not found.")
+	if player == null:
+		push_warning("Drop synchronization failed: player was not found.")
 		return
 
-	player.drop_item_at(item, drop_position)
+	var hold_point := player.find_child("HoldPoint", true, false)
+	if hold_point == null or hold_point.get_child_count() == 0:
+		return
+
+	player.drop_item_at(hold_point.get_child(0), drop_position)
