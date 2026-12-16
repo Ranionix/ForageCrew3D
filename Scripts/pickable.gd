@@ -1,4 +1,3 @@
-
 extends Node3D
 
 @export var inventory_icon: Texture2D
@@ -12,7 +11,6 @@ func _ready():
 func interact(player):
 	if is_being_picked_up:
 		return
-
 	is_being_picked_up = true
 
 	var hold_point = player.find_child("HoldPoint", true, false)
@@ -23,9 +21,7 @@ func interact(player):
 
 	var body = $StaticBody3D
 	var collision = $StaticBody3D/CollisionShape3D
-
 	prompt_label.visible = false
-
 	body.set_deferred("collision_layer", 0)
 	body.set_deferred("collision_mask", 0)
 	collision.set_deferred("disabled", true)
@@ -37,14 +33,14 @@ func interact(player):
 		hold_point.global_position,
 		0.3
 	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
-
 	await tween.finished
 
 	reparent(hold_point)
 	position = Vector3.ZERO
 	rotation = Vector3.ZERO
 
-	player.drop_prompt.visible = true
+	if player.is_multiplayer_authority():
+		player.drop_prompt.visible = true
 
 func show_prompt():
 	if not is_being_picked_up:
