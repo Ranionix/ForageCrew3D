@@ -170,14 +170,13 @@ func apply_survival_tick() -> void:
 
 
 func apply_consumable_result(item_id: String, new_health: float, new_hunger: float) -> void:
-	var hold_point := find_child("HoldPoint", true, false)
-	if hold_point == null or hold_point.get_child_count() == 0:
-		return
-	if get_held_item_id() != item_id:
-		return
-
+	# Apply the server's absolute values on every peer; never add the bonus locally.
 	apply_survival_values(new_health, new_hunger)
-	hold_point.get_child(0).queue_free()
+
+	var hold_point := find_child("HoldPoint", true, false)
+	if hold_point != null and hold_point.get_child_count() > 0 and get_held_item_id() == item_id:
+		hold_point.get_child(0).queue_free()
+
 	update_held_item_prompt()
 
 
