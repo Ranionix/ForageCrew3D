@@ -42,7 +42,7 @@ func _input(event: InputEvent) -> void:
 		return
 
 	if event is InputEventKey and event.pressed and not event.echo:
-		var pressed_key := event.physical_keycode if event.physical_keycode != 0 else event.keycode
+		var pressed_key: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
 		match pressed_key:
 			KEY_1:
 				request_inventory_action(0)
