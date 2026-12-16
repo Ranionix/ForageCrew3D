@@ -172,7 +172,9 @@ func request_survival_tick(player_path: NodePath) -> void:
 	var player := get_node_or_null(player_path)
 	if player == null or player.get_multiplayer_authority() != sender_id or player.is_dead:
 		return
-	player.apply_survival_tick()
+	var world := get_tree().current_scene
+	var is_night: bool = world.has_method("is_night_time") and world.is_night_time()
+	player.apply_survival_tick(is_night)
 	rpc("sync_survival_values", player_path, player.health, player.hunger)
 	if player.health <= 0.0 and not player.is_dead:
 		rpc("sync_player_death", player_path)
