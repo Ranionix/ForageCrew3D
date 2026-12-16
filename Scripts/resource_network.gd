@@ -57,15 +57,21 @@ func request_drop(player_path: NodePath) -> void:
 	if hold_point == null or hold_point.get_child_count() == 0:
 		return
 
-	var drop_position := player.global_position - player.global_basis.z * 1.2
+	var drop_position: Vector3 = player.global_position - player.global_basis.z * 1.2
 
-	var space := player.get_world_3d().direct_space_state
-	var query := PhysicsRayQueryParameters3D.create(
+	var space: PhysicsDirectSpaceState3D = player.get_world_3d().direct_space_state
+	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(
 		drop_position + Vector3.UP * 2.0,
 		drop_position + Vector3.DOWN * 10.0
 	)
 	query.collision_mask = 2
-	var result := space.intersect_ray(query)
+
+	var result: Dictionary = space.intersect_ray(query)
+
+	if not result.is_empty():
+		drop_position = result["position"] + Vector3.UP * 0.05
+	else:
+		drop_position += Vector3.UP * 0.05
 
 	if result:
 		drop_position = result.position + Vector3.UP * 0.05
