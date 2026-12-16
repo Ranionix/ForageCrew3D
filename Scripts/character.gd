@@ -42,6 +42,7 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	apply_player_color()
 	_ensure_inventory_storage()
+	apply_survival_values(100.0, 100.0)
 	if not is_multiplayer_authority():
 		return
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
