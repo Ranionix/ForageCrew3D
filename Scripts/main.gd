@@ -41,11 +41,13 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if multiplayer.is_server() and not is_game_time_complete():
-		world_time_seconds = minf(world_time_seconds + delta, full_day_length_seconds * GAME_DURATION_DAYS - 0.001)
+	if multiplayer.is_server():
+		if not is_game_time_complete():
+			world_time_seconds = minf(world_time_seconds + delta, full_day_length_seconds * GAME_DURATION_DAYS - 0.001)
 		time_sync_timer += delta
 		if time_sync_timer >= 1.0:
 			time_sync_timer = 0.0
+			# Keep clients synchronized even after the three-day clock stops.
 			rpc("sync_world_clock", world_time_seconds)
 	_update_day_night_visuals()
 
