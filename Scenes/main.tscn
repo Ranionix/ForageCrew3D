@@ -20,6 +20,8 @@ glow_enabled = true
 [node name="Level" type="Node3D" unique_id=887948926]
 script = ExtResource("1_kry3j")
 
+[node name="PauseMenu" parent="." unique_id=1941130843 instance=ExtResource("4_jjvhh")]
+
 [node name="map" parent="." unique_id=1633611520 instance=ExtResource("2_8gbba")]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=141184019]
@@ -37,8 +39,6 @@ spawn_path = NodePath("..")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -144.37567, 87.80756, 35.892063)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2008525826]
-
-[node name="PauseMenu" parent="CanvasLayer" unique_id=1941130843 instance=ExtResource("4_jjvhh")]
 
 [node name="ResourceNetwork" parent="." unique_id=1009406400 instance=ExtResource("5_kry3j")]
 
