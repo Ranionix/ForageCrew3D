@@ -63,7 +63,6 @@ func _create_winner_models(winners: Array) -> void:
 		add_child(avatar)
 		avatar.global_transform = marker.global_transform
 		avatar.scale = Vector3.ONE * 1.7
-		avatar.rotation.y = marker.rotation.y
 
 		var collider := avatar.get_node_or_null("Collider") as CollisionShape3D
 		if collider:
