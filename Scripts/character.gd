@@ -20,15 +20,22 @@ var footstep_player: AudioStreamPlayer
 var sprint_player: AudioStreamPlayer
 var sfx_player: AudioStreamPlayer
 var footstep_timer: float = 0.0
+var was_on_floor: bool = true
 
 const FOOTSTEP_SOUND: AudioStream = preload("res://Assets/SFX/FootSteps.mp3")
 const SPRINT_SOUND: AudioStream = preload("res://Assets/SFX/Sprint.mp3")
+const JUMP_UP_SOUND: AudioStream = preload("res://Assets/SFX/JumpUp.mp3")
+const JUMP_LANDING_SOUND: AudioStream = preload("res://Assets/SFX/JumpLanding.mp3")
 const GAME_SFX: Dictionary = {
 	"mushroom_common": preload("res://Assets/SFX/MushroomPickup.mp3"),
 	"mushroom_laetiporus": preload("res://Assets/SFX/LaetiporusPickup.wav"),
 	"flower": preload("res://Assets/SFX/FlowePickup.mp3"),
+	"eat_mushroom": preload("res://Assets/SFX/MushroomsUse-eat.mp3"),
+	"eat_flower": preload("res://Assets/SFX/FlowerUse-eat.mp3"),
 	"slot": preload("res://Assets/SFX/ItemSnappingIntoSlot.mp3"),
-	"paper": preload("res://Assets/SFX/PaperRustling.mp3")
+	"paper": preload("res://Assets/SFX/PaperRustling.mp3"),
+	"jump_up": JUMP_UP_SOUND,
+	"jump_landing": JUMP_LANDING_SOUND
 }
 
 @onready var health_bar: ProgressBar = $"CharacterUI/HUD/VBoxContainer/HealthBar"
@@ -132,13 +139,13 @@ func _setup_character_audio() -> void:
 	footstep_player = AudioStreamPlayer.new()
 	footstep_player.name = "FootstepSFX"
 	footstep_player.stream = FOOTSTEP_SOUND
-	footstep_player.volume_db = -10.0
+	footstep_player.volume_db = -3.0
 	add_child(footstep_player)
 
 	sprint_player = AudioStreamPlayer.new()
 	sprint_player.name = "SprintSFX"
 	sprint_player.stream = SPRINT_SOUND
-	sprint_player.volume_db = -14.0
+	sprint_player.volume_db = -9.0
 	if sprint_player.stream is AudioStreamMP3:
 		(sprint_player.stream as AudioStreamMP3).loop = true
 	add_child(sprint_player)
@@ -174,9 +181,12 @@ func _update_movement_audio(delta: float, is_moving: bool, is_sprinting: bool) -
 
 	if is_moving:
 		footstep_timer += delta
-		if footstep_timer >= 0.48:
+		if footstep_timer >= 0.42:
 			footstep_timer = 0.0
 			if footstep_player:
+				# Restart each step so a longer sample cannot suppress later steps.
+				footstep_player.stop()
+				footstep_player.pitch_scale = randf_range(0.94, 1.06)
 				footstep_player.play()
 	else:
 		footstep_timer = 0.0
@@ -391,6 +401,8 @@ func _process(delta: float) -> void:
 func apply_consumable_result(item_id: String, new_health: float, new_hunger: float) -> void:
 	# Apply the server's absolute values on every peer; never add the bonus locally.
 	apply_survival_values(new_health, new_hunger)
+	if is_multiplayer_authority():
+		play_game_sfx("eat_flower" if item_id == "flower" else "eat_mushroom")
 
 	var hold_point := find_child("HoldPoint", true, false)
 	if hold_point != null and hold_point.get_child_count() > 0 and get_held_item_id() == item_id:
@@ -561,11 +573,13 @@ func _physics_process(delta: float) -> void:
 			else:
 				resource_network.rpc_id(1, "request_pickup", target.get_path(), get_path())
 
-	if not is_on_floor():
+	var was_grounded := is_on_floor()
+	if not was_grounded:
 		velocity += get_gravity() * delta
 
-	if Input.is_action_just_pressed("jump") and is_on_floor():
+	if Input.is_action_just_pressed("jump") and was_grounded:
 		velocity.y = JUMP_VELOCITY
+		play_game_sfx("jump_up")
 
 	if Input.is_action_just_pressed("drop"):
 		var resource_network = get_tree().current_scene.get_node("ResourceNetwork")
@@ -588,7 +602,13 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 
 	move_and_slide()
-	_update_movement_audio(delta, direction.length() > 0.1 and is_on_floor(), Input.is_action_pressed("sprint") and hunger >= STARVATION_THRESHOLD)
+	var landed := not was_grounded and is_on_floor()
+	if landed:
+		play_game_sfx("jump_landing")
+	var horizontal_speed := Vector2(velocity.x, velocity.z).length()
+	var moving_on_ground := is_on_floor() and horizontal_speed > 0.2
+	var sprinting_on_ground := moving_on_ground and Input.is_action_pressed("sprint") and hunger >= STARVATION_THRESHOLD
+	_update_movement_audio(delta, moving_on_ground, sprinting_on_ground)
 
 func check_hover():
 	if rayCast.is_colliding():
