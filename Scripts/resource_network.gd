@@ -197,6 +197,7 @@ func request_survival_tick(player_path: NodePath) -> void:
 		return
 	var world := get_tree().current_scene
 	var is_night: bool = world.has_method("is_night_time") and world.is_night_time()
+	player.survival_time_seconds += 1.0
 	player.apply_survival_tick(is_night)
 	rpc("sync_survival_values", player_path, player.health, player.hunger)
 	if player.health <= 0.0 and not player.is_dead:
@@ -233,6 +234,8 @@ func request_use_item(player_path: NodePath, item_id: String) -> void:
 		return
 	if item_id not in ["mushroom_common", "flower", "mushroom_laetiporus"]:
 		return
+
+	player.consumed_items += 1
 
 	# Calculate the consumable result once on the server. Peers receive absolute
 	# values rather than independently applying the healing/food bonus.
