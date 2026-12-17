@@ -34,6 +34,7 @@ const GAME_SFX: Dictionary = {
 	"eat_flower": preload("res://Assets/SFX/FlowerUse-eat.mp3"),
 	"slot": preload("res://Assets/SFX/ItemSnappingIntoSlot.mp3"),
 	"paper": preload("res://Assets/SFX/PaperRustling.mp3"),
+	"death": preload("res://Assets/SFX/Death.mp3"),
 	"jump_up": JUMP_UP_SOUND,
 	"jump_landing": JUMP_LANDING_SOUND
 }
@@ -145,7 +146,7 @@ func _setup_character_audio() -> void:
 	sprint_player = AudioStreamPlayer.new()
 	sprint_player.name = "SprintSFX"
 	sprint_player.stream = SPRINT_SOUND
-	sprint_player.volume_db = -9.0
+	sprint_player.volume_db = -17.0
 	if sprint_player.stream is AudioStreamMP3:
 		(sprint_player.stream as AudioStreamMP3).loop = true
 	add_child(sprint_player)
@@ -170,8 +171,6 @@ func play_game_sfx(sound_key: String) -> void:
 func _update_movement_audio(delta: float, is_moving: bool, is_sprinting: bool) -> void:
 	if is_sprinting and is_moving:
 		footstep_timer = 0.0
-		if footstep_player and footstep_player.playing:
-			footstep_player.stop()
 		if sprint_player and not sprint_player.playing:
 			sprint_player.play()
 		return
@@ -181,14 +180,12 @@ func _update_movement_audio(delta: float, is_moving: bool, is_sprinting: bool) -
 
 	if is_moving:
 		footstep_timer += delta
-		if footstep_timer >= 0.42:
+		if footstep_timer >= 0.42 and footstep_player and not footstep_player.playing:
 			footstep_timer = 0.0
-			if footstep_player:
-				# Restart each step so a longer sample cannot suppress later steps.
-				footstep_player.stop()
-				footstep_player.pitch_scale = randf_range(0.94, 1.06)
-				footstep_player.play()
+			footstep_player.pitch_scale = randf_range(0.94, 1.06)
+			footstep_player.play()
 	else:
+		# Do not stop a footstep sample that is already playing. Let it finish.
 		footstep_timer = 0.0
 
 
@@ -299,6 +296,8 @@ func apply_death_state() -> void:
 	is_dead = true
 	velocity = Vector3.ZERO
 	drop_prompt.hide()
+	if is_multiplayer_authority():
+		play_game_sfx("death")
 
 	var collider := get_node_or_null("Collider") as CollisionShape3D
 	if collider:
