@@ -14,9 +14,12 @@ const PREVIEW_NODE_NAMES := {
 	"mushroom_laetiporus": "Mushroom2",
 	"flower": "Flower1"
 }
+const PAPER_INVENTORY_ICON: Texture2D = preload("res://Assets/Texrures/paper_writing.png")
 
 var slot_items: Array[String] = ["", "", "", ""]
 var preview_viewports: Array[SubViewport] = []
+var preview_rects: Array[TextureRect] = []
+var paper_icon_rects: Array[TextureRect] = []
 var message_label: Label
 var message_tween: Tween
 
@@ -68,6 +71,22 @@ func _create_slot_previews() -> void:
 		preview_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		preview_rect.modulate = Color.WHITE
 		slot_panel.add_child(preview_rect)
+		preview_rects.append(preview_rect)
+
+		var paper_icon := TextureRect.new()
+		paper_icon.name = "PaperInventoryIcon"
+		paper_icon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		paper_icon.offset_left = 8.0
+		paper_icon.offset_top = 8.0
+		paper_icon.offset_right = -8.0
+		paper_icon.offset_bottom = -8.0
+		paper_icon.texture = PAPER_INVENTORY_ICON
+		paper_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		paper_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		paper_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		paper_icon.hide()
+		slot_panel.add_child(paper_icon)
+		paper_icon_rects.append(paper_icon)
 		preview_viewports.append(preview_viewport)
 
 
@@ -98,7 +117,7 @@ func store_item(slot_index: int, item_id: String) -> bool:
 		return false
 	if not slot_items[slot_index].is_empty():
 		return false
-	if not PREVIEW_NODE_NAMES.has(item_id):
+	if not PREVIEW_NODE_NAMES.has(item_id) and item_id != "tutorial_paper":
 		push_warning("No inventory preview is configured for item: " + item_id)
 		return false
 
@@ -123,7 +142,10 @@ func _set_slot_preview(slot_index: int, item_id: String) -> void:
 		if preview_model:
 			preview_model.visible = false
 
-	if item_id.is_empty():
+	var is_paper := item_id == "tutorial_paper"
+	preview_rects[slot_index].visible = not is_paper
+	paper_icon_rects[slot_index].visible = is_paper
+	if item_id.is_empty() or is_paper:
 		return
 
 	var selected_preview_name: String = PREVIEW_NODE_NAMES[item_id]
