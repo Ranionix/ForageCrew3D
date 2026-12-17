@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dpv0y7gvtmjla" path="res://Scripts/main.gd" id="1_kry3j"]
 [ext_resource type="PackedScene" uid="uid://8nh6k3jlhk1o" path="res://Scenes/map.tscn" id="2_8gbba"]
 [ext_resource type="PackedScene" uid="uid://4hk122pp7ou6" path="res://Scenes/resource_network.tscn" id="5_kry3j"]
+[ext_resource type="PackedScene" path="res://Scenes/tutorial_pickup.tscn" id="6_guide"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_37xuy"]
 panorama = ExtResource("1_8gbba")
