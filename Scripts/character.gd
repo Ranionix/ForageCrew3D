@@ -19,6 +19,7 @@ var spectator_label: Label
 var footstep_player: AudioStreamPlayer
 var sprint_player: AudioStreamPlayer
 var sfx_player: AudioStreamPlayer
+var death_player: AudioStreamPlayer
 var footstep_timer: float = 0.0
 var was_on_floor: bool = true
 
@@ -89,6 +90,12 @@ func _ready() -> void:
 	add_to_group("player")
 	drop_prompt.hide()
 	apply_survival_values(100.0, 100.0)
+	# Every peer creates this player so all players hear any death event.
+	death_player = AudioStreamPlayer.new()
+	death_player.name = "DeathSFX"
+	death_player.stream = preload("res://Assets/SFX/Death.mp3")
+	death_player.volume_db = -8.0
+	add_child(death_player)
 	if not is_multiplayer_authority():
 		cam.current = false
 		var hud := find_child("HUD", true, false) as Control
@@ -296,8 +303,9 @@ func apply_death_state() -> void:
 	is_dead = true
 	velocity = Vector3.ZERO
 	drop_prompt.hide()
-	if is_multiplayer_authority():
-		play_game_sfx("death")
+	if death_player:
+		death_player.stop()
+		death_player.play()
 
 	var collider := get_node_or_null("Collider") as CollisionShape3D
 	if collider:
