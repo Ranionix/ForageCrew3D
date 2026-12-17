@@ -22,19 +22,10 @@ func hide_prompt() -> void:
 
 
 func interact(player: Node) -> void:
-	if is_being_picked_up:
-		player.is_picking_up = false
-		return
-
-	is_being_picked_up = true
-	$Label3D.hide()
-	$StaticBody3D.set_deferred("collision_layer", 0)
-	$StaticBody3D.set_deferred("collision_mask", 0)
-	$StaticBody3D/CollisionShape3D.set_deferred("disabled", true)
-	hide()
-
+	# This is a shared field guide, not a consumable pickup. Keep it in the
+	# world so every player can open it whenever they need the instructions.
 	player.is_picking_up = false
-	if player.is_multiplayer_authority():
+	if player.is_multiplayer_authority() and page_layer == null:
 		player.play_game_sfx("paper")
 		_show_tutorial_page(player)
 
