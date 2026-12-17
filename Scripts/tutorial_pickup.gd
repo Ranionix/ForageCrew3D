@@ -8,7 +8,7 @@ var pause_menu: Control
 
 
 func _ready() -> void:
-	$Label3D.hide()
+	$Label3D.show()
 
 
 func show_prompt() -> void:
@@ -51,7 +51,7 @@ func _show_tutorial_page(player: Node) -> void:
 	shade.add_child(center)
 
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(760, 570)
+	panel.custom_minimum_size = Vector2(760, 640)
 	var panel_style := StyleBoxFlat.new()
 	panel_style.bg_color = Color(0.91, 0.87, 0.73, 1.0)
 	panel_style.border_color = Color(0.29, 0.23, 0.15, 1.0)
@@ -88,6 +88,26 @@ func _show_tutorial_page(player: Node) -> void:
 	_add_guide_row(layout, "Mushroom1", "COMMON MUSHROOMS", "Look beneath trees. They're common and restore 10% Hunger.", Color(0.45, 0.25, 0.14))
 	_add_guide_row(layout, "Mushroom2", "LAETIPORUS", "Head up the mountain to find it. Restores 20% Hunger.", Color(0.68, 0.39, 0.12))
 	_add_guide_row(layout, "Flower1", "FLOWERS", "Look around bushes. They restore 10% HP.", Color(0.25, 0.42, 0.25))
+
+	var warnings := VBoxContainer.new()
+	warnings.add_theme_constant_override("separation", 3)
+	layout.add_child(warnings)
+
+	var water_warning := Label.new()
+	water_warning.text = "AVOID WATER: Falling into the water will kill you."
+	water_warning.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	water_warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	water_warning.add_theme_font_size_override("font_size", 18)
+	water_warning.add_theme_color_override("font_color", Color(0.65, 0.12, 0.10))
+	warnings.add_child(water_warning)
+
+	var hunger_warning := Label.new()
+	hunger_warning.text = "HUNGER WARNING: You cannot sprint when Hunger is below 30%."
+	hunger_warning.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hunger_warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hunger_warning.add_theme_font_size_override("font_size", 18)
+	hunger_warning.add_theme_color_override("font_color", Color(0.65, 0.12, 0.10))
+	warnings.add_child(hunger_warning)
 
 	var goal := Label.new()
 	goal.text = "YOUR GOAL: SURVIVE FOR 3 DAYS."
@@ -171,6 +191,7 @@ func _close_tutorial_page() -> void:
 	if page_layer:
 		var player := page_layer.get_parent() as CharacterBody3D
 		if player:
+			player.play_game_sfx("paper")
 			player.set_physics_process(true)
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		page_layer.queue_free()
