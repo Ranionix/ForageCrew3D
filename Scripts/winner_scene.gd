@@ -12,6 +12,7 @@ func _ready() -> void:
 	var winners: Array = results.get("winners", [])
 	_create_winner_models(winners)
 	_create_results_ui(results)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
 func _create_stage() -> void:
