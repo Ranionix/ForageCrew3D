@@ -141,7 +141,7 @@ func _setup_background_music() -> void:
 
 
 func _update_background_music(cycle_progress: float) -> void:
-	# Morning is the first 40% of daylight, sunset is the final 10%,
+	# Daytime music plays for the first 40% of daylight, sunset is the final 10%,
 	# and the night track plays for the second half of each day.
 	var desired_track := "day"
 	if cycle_progress >= night_start_fraction:
