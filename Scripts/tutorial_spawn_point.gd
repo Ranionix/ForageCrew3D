@@ -22,6 +22,13 @@ func _ready() -> void:
 	if not multiplayer.is_server():
 		return
 
+	# The host can finish loading the map before a client has entered its scene.
+	# Give connected peers time to create their MultiplayerSpawner before the
+	# initial spawn event is sent.
+	await get_tree().create_timer(1.0).timeout
+	if not is_inside_tree() or not multiplayer.is_server():
+		return
+
 	for marker in get_children():
 		if marker is Marker3D:
 			var spawn_transform: Transform3D = get_parent().global_transform.affine_inverse() * marker.global_transform
