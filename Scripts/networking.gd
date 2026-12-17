@@ -9,6 +9,7 @@ const MAX_MEMBERS := 8
 
 var peer: SteamMultiplayerPeer
 var steam_available: bool = false
+var match_results: Dictionary = {}
 
 
 func _ready() -> void:
