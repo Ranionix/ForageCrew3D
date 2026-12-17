@@ -17,7 +17,8 @@ func show_prompt() -> void:
 
 
 func hide_prompt() -> void:
-	$Label3D.hide()
+	# Keep the guide marker visible even when the player looks away.
+	$Label3D.show()
 
 
 func interact(player: Node) -> void:
