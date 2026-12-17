@@ -251,6 +251,16 @@ func request_use_item() -> void:
 	var item_id := get_held_item_id()
 	if item_id.is_empty():
 		return
+
+	# Reading the paper is a local UI action; it does not consume or remove it.
+	if item_id == "tutorial_paper":
+		var hold_point := find_child("HoldPoint", true, false)
+		if hold_point and hold_point.get_child_count() > 0:
+			var paper := hold_point.get_child(0)
+			if paper.has_method("open_tutorial"):
+				paper.open_tutorial(self)
+		return
+
 	var resource_network = get_tree().current_scene.get_node_or_null("ResourceNetwork")
 	if resource_network == null:
 		return
@@ -481,7 +491,9 @@ func update_held_item_prompt() -> void:
 		return
 
 	var item_id := get_held_item_id()
-	if item_id in ["mushroom_common", "flower", "mushroom_laetiporus"]:
+	if item_id == "tutorial_paper":
+		drop_prompt.text = "Press F To Read  |  G To Drop"
+	elif item_id in ["mushroom_common", "flower", "mushroom_laetiporus"]:
 		drop_prompt.text = "Press F To Use  |  G To Drop"
 	else:
 		drop_prompt.text = "Press G To Drop"
@@ -500,6 +512,8 @@ func get_held_item_id() -> String:
 		return "mushroom_laetiporus"
 	if held_item.find_child("Flower_4_Single2", true, false):
 		return "flower"
+	if held_item.is_in_group("tutorial_paper"):
+		return "tutorial_paper"
 
 	return ""
 
