@@ -16,6 +16,20 @@ var spectate_targets: Array[Node3D] = []
 var spectate_index: int = 0
 var spectate_refresh_timer: float = 0.0
 var spectator_label: Label
+var footstep_player: AudioStreamPlayer
+var sprint_player: AudioStreamPlayer
+var sfx_player: AudioStreamPlayer
+var footstep_timer: float = 0.0
+
+const FOOTSTEP_SOUND: AudioStream = preload("res://Assets/SFX/FootSteps.mp3")
+const SPRINT_SOUND: AudioStream = preload("res://Assets/SFX/Sprint.mp3")
+const GAME_SFX: Dictionary = {
+	"mushroom_common": preload("res://Assets/SFX/MushroomPickup.mp3"),
+	"mushroom_laetiporus": preload("res://Assets/SFX/LaetiporusPickup.wav"),
+	"flower": preload("res://Assets/SFX/FlowePickup.mp3"),
+	"slot": preload("res://Assets/SFX/ItemSnappingIntoSlot.flac"),
+	"paper": preload("res://Assets/SFX/PaperRustling.mp3")
+}
 
 @onready var health_bar: ProgressBar = $"CharacterUI/HUD/VBoxContainer/HealthBar"
 @onready var hunger_bar: ProgressBar = $"CharacterUI/HUD/VBoxContainer/Hunger"
@@ -78,6 +92,7 @@ func _ready() -> void:
 	_create_hunger_threshold_marker()
 	_create_day_counter()
 	update_held_item_prompt()
+	_setup_character_audio()
 
 func _input(event: InputEvent) -> void:
 	if not is_multiplayer_authority():
@@ -111,6 +126,60 @@ func _input(event: InputEvent) -> void:
 		rotate_y(deg_to_rad(-event.relative.x * sens))
 		pivot.rotate_x(deg_to_rad(-event.relative.y * sens))
 		pivot.rotation.x = clamp(pivot.rotation.x, deg_to_rad(-90), deg_to_rad(45))
+
+
+func _setup_character_audio() -> void:
+	footstep_player = AudioStreamPlayer.new()
+	footstep_player.name = "FootstepSFX"
+	footstep_player.stream = FOOTSTEP_SOUND
+	footstep_player.volume_db = -10.0
+	add_child(footstep_player)
+
+	sprint_player = AudioStreamPlayer.new()
+	sprint_player.name = "SprintSFX"
+	sprint_player.stream = SPRINT_SOUND
+	sprint_player.volume_db = -14.0
+	if sprint_player.stream is AudioStreamMP3:
+		(sprint_player.stream as AudioStreamMP3).loop = true
+	add_child(sprint_player)
+
+	sfx_player = AudioStreamPlayer.new()
+	sfx_player.name = "GameplaySFX"
+	sfx_player.volume_db = -8.0
+	add_child(sfx_player)
+
+
+func play_game_sfx(sound_key: String) -> void:
+	if not is_multiplayer_authority() or sfx_player == null:
+		return
+	var stream := GAME_SFX.get(sound_key) as AudioStream
+	if stream == null:
+		return
+	sfx_player.stop()
+	sfx_player.stream = stream
+	sfx_player.play()
+
+
+func _update_movement_audio(delta: float, is_moving: bool, is_sprinting: bool) -> void:
+	if is_sprinting and is_moving:
+		footstep_timer = 0.0
+		if footstep_player and footstep_player.playing:
+			footstep_player.stop()
+		if sprint_player and not sprint_player.playing:
+			sprint_player.play()
+		return
+
+	if sprint_player and sprint_player.playing:
+		sprint_player.stop()
+
+	if is_moving:
+		footstep_timer += delta
+		if footstep_timer >= 0.48:
+			footstep_timer = 0.0
+			if footstep_player:
+				footstep_player.play()
+	else:
+		footstep_timer = 0.0
 
 
 func _ensure_inventory_storage() -> void:
@@ -437,6 +506,7 @@ func apply_inventory_action(slot_index: int) -> void:
 		if item_id.is_empty() or not inventory_ui.store_item(slot_index, item_id):
 			return
 
+		play_game_sfx("slot")
 		held_item.reparent(storage_slot, false)
 		held_item.hide()
 		var body := held_item.get_node_or_null("StaticBody3D") as StaticBody3D
@@ -458,6 +528,7 @@ func apply_inventory_action(slot_index: int) -> void:
 			push_warning("Inventory slot data exists but its stored item is missing.")
 			return
 
+		play_game_sfx("slot")
 		var stored_item := storage_slot.get_child(0) as Node3D
 		inventory_ui.remove_item(slot_index)
 		stored_item.reparent(hold_point, false)
@@ -508,7 +579,8 @@ func _physics_process(delta: float) -> void:
 	if direction:
 		velocity.x = direction.x * SPEED
 		velocity.z = direction.z * SPEED
-		if Input.is_action_pressed("sprint") and hunger >= STARVATION_THRESHOLD:
+		var should_sprint := Input.is_action_pressed("sprint") and hunger >= STARVATION_THRESHOLD
+		if should_sprint:
 			velocity.z *= SPRINT
 			velocity.x *= SPRINT
 	else:
@@ -516,6 +588,7 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 
 	move_and_slide()
+	_update_movement_audio(delta, direction.length() > 0.1 and is_on_floor(), Input.is_action_pressed("sprint") and hunger >= STARVATION_THRESHOLD)
 
 func check_hover():
 	if rayCast.is_colliding():
