@@ -34,6 +34,9 @@ var hunger_drain_accumulator: float = 0.0
 var hunger_threshold_marker: ColorRect
 var day_counter_label: Label
 var player_username: String = "Survivor"
+var consumed_items: int = 0
+var survival_time_seconds: float = 0.0
+var hp_lost_total: float = 0.0
 var collected_items: Dictionary = {
 	"mushroom_common": 0,
 	"mushroom_laetiporus": 0,
@@ -185,6 +188,7 @@ func apply_survival_tick(is_night: bool) -> void:
 	if is_dead:
 		return
 
+	var hp_before_tick := health
 	var drain_multiplier: float = NIGHT_DRAIN_MULTIPLIER if is_night else 1.0
 
 	# Hunger loses 1% per 5 seconds during the day (half as fast at night).
@@ -197,6 +201,7 @@ func apply_survival_tick(is_night: bool) -> void:
 	if hunger < STARVATION_THRESHOLD:
 		health = maxf(0.0, health - STARVATION_HP_LOSS_PER_SECOND * drain_multiplier)
 
+	hp_lost_total += maxf(0.0, hp_before_tick - health)
 	apply_survival_values(health, hunger)
 
 
