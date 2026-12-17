@@ -162,6 +162,7 @@ func _make_winner_card(entry: Dictionary) -> PanelContainer:
 	content.add_child(_make_label("Picked up: %d" % int(entry.get("pickups", 0)), 16, Color(0.82, 0.9, 0.92)))
 	content.add_child(_make_label("Consumed: %d" % int(entry.get("consumed", 0)), 16, Color(0.82, 0.9, 0.92)))
 	content.add_child(_make_label("Survived: %s" % _format_time(int(entry.get("survival_seconds", 0))), 16, Color(0.82, 0.9, 0.92)))
+	content.add_child(_make_label("HP lost: %d" % int(entry.get("hp_lost", 0)), 16, Color(0.82, 0.9, 0.92)))
 	content.add_child(_make_label("Award points: %d" % int(entry.get("score", 0)), 16, Color(0.95, 0.85, 0.55)))
 	return panel
 
