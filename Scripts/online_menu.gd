@@ -2,9 +2,19 @@ extends Node3D
 
 var loading_layer: CanvasLayer
 var status_label: Label
+var menu_music: AudioStreamPlayer
 
 
 func _ready() -> void:
+	menu_music = AudioStreamPlayer.new()
+	menu_music.name = "OnlineMenuMusic"
+	menu_music.stream = preload("res://Assets/SFX/OnlineMenuBackground.mp3")
+	menu_music.volume_db = -18.0
+	if menu_music.stream is AudioStreamMP3:
+		(menu_music.stream as AudioStreamMP3).loop = true
+	add_child(menu_music)
+	menu_music.play()
+
 	Networking.client_joined.connect(_on_client_joined)
 	Networking.host_created.connect(_on_host_created)
 	Networking.connection_failed.connect(_on_connection_failed)
@@ -29,6 +39,8 @@ func _on_client_joined() -> void:
 
 
 func _change_to_main_level() -> void:
+	if menu_music:
+		menu_music.stop()
 	_show_loading_screen("Connecting to the island...")
 	get_tree().change_scene_to_file("res://Scenes/main.tscn")
 
