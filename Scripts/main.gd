@@ -132,6 +132,20 @@ func spawn_player(peer_id: int) -> void:
 	# Send the new player's profile to every peer. The receiver queues it if
 	# MultiplayerSpawner has not created that player node yet.
 	rpc("sync_player_profile", new_player.get_path(), new_player.player_username)
+	if peer_id != multiplayer.get_unique_id():
+		_send_player_profiles_to_peer(peer_id)
+
+
+func _send_player_profiles_to_peer(peer_id: int) -> void:
+	# Retry briefly because the joining client may still be changing from the
+	# online menu into this scene when the peer_connected signal fires.
+	for attempt in range(6):
+		await get_tree().create_timer(0.5).timeout
+		if not multiplayer.get_peers().has(peer_id):
+			return
+		for existing_player in players:
+			if is_instance_valid(existing_player):
+				rpc_id(peer_id, "sync_player_profile", existing_player.get_path(), existing_player.player_username)
 
 
 func initialize_player(player: CharacterBody3D) -> void:
@@ -240,9 +254,14 @@ func _award_category_points(players_to_score: Array[Dictionary], stat_name: Stri
 			return int(a.peer_id) < int(b.peer_id)
 		return int(a[stat_name]) > int(b[stat_name])
 	)
+	var previous_value := -1
+	var previous_points := 0
 	for i in range(mini(3, ranked.size())):
-		var points := 3 - i
+		var current_value := int(ranked[i][stat_name])
+		var points := previous_points if i > 0 and current_value == previous_value else 3 - i
 		ranked[i]["score"] = int(ranked[i]["score"]) + points
+		previous_value = current_value
+		previous_points = points
 
 
 func _player_with_highest(entries: Array[Dictionary], stat_name: String) -> Dictionary:
