@@ -559,6 +559,11 @@ func apply_inventory_action(slot_index: int) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	# A peer can be disconnected while its character is being removed.
+	# Never ask CharacterBody3D/Jolt to move a body outside the active scene tree.
+	if not is_inside_tree() or is_queued_for_deletion():
+		set_physics_process(false)
+		return
 	if not is_multiplayer_authority() or is_dead:
 		return
 	check_hover()
@@ -574,11 +579,23 @@ func _physics_process(delta: float) -> void:
 	if rayCast.is_colliding():
 		var target = get_interactable(rayCast.get_collider())
 		if target and Input.is_action_just_pressed("interact"):
-			var resource_network = get_tree().current_scene.get_node("ResourceNetwork")
-			if multiplayer.is_server():
-				resource_network.request_pickup(target.get_path(), get_path())
+			var current_world := get_tree().current_scene
+			if current_world == null:
+				return
+			var resource_network = current_world.get_node_or_null("ResourceNetwork")
+			if resource_network == null:
+				return
+			# The field guide is a shared world interaction, not an inventory pickup.
+			if target.is_in_group("field_guide"):
+				if multiplayer.is_server():
+					resource_network.request_open_field_guide(target.get_path(), get_path())
+				else:
+					resource_network.rpc_id(1, "request_open_field_guide", target.get_path(), get_path())
 			else:
-				resource_network.rpc_id(1, "request_pickup", target.get_path(), get_path())
+				if multiplayer.is_server():
+					resource_network.request_pickup(target.get_path(), get_path())
+				else:
+					resource_network.rpc_id(1, "request_pickup", target.get_path(), get_path())
 
 	var was_grounded := is_on_floor()
 	if not was_grounded:
