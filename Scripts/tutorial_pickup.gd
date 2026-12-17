@@ -1,7 +1,6 @@
 extends Node3D
 
-const MUSHROOMS_IMAGE: Texture2D = preload("res://Assets/Foliage/Mushroom/Mushrooms.png")
-const FLOWERS_IMAGE: Texture2D = preload("res://Assets/Foliage/Flowers/Flowers.png")
+const ITEM_PREVIEW_SCENE: PackedScene = preload("res://Scenes/item_preview.tscn")
 
 var is_being_picked_up: bool = false
 var page_layer: CanvasLayer
@@ -86,9 +85,9 @@ func _show_tutorial_page(player: Node) -> void:
 	subtitle.add_theme_color_override("font_color", Color(0.34, 0.31, 0.24))
 	layout.add_child(subtitle)
 
-	_add_guide_row(layout, MUSHROOMS_IMAGE, "COMMON MUSHROOMS", "Look beneath trees. They're common and restore 10% Hunger.", Color(0.45, 0.25, 0.14))
-	_add_guide_row(layout, MUSHROOMS_IMAGE, "LAETIPORUS", "Head up the mountain to find it. Restores 20% Hunger.", Color(0.68, 0.39, 0.12))
-	_add_guide_row(layout, FLOWERS_IMAGE, "FLOWERS", "Look around bushes. They restore 10% HP.", Color(0.25, 0.42, 0.25))
+	_add_guide_row(layout, "Mushroom1", "COMMON MUSHROOMS", "Look beneath trees. They're common and restore 10% Hunger.", Color(0.45, 0.25, 0.14))
+	_add_guide_row(layout, "Mushroom2", "LAETIPORUS", "Head up the mountain to find it. Restores 20% Hunger.", Color(0.68, 0.39, 0.12))
+	_add_guide_row(layout, "Flower1", "FLOWERS", "Look around bushes. They restore 10% HP.", Color(0.25, 0.42, 0.25))
 
 	var goal := Label.new()
 	goal.text = "YOUR GOAL: SURVIVE FOR 3 DAYS."
@@ -107,14 +106,36 @@ func _show_tutorial_page(player: Node) -> void:
 	set_process_unhandled_input(true)
 
 
-func _add_guide_row(parent: VBoxContainer, icon_texture: Texture2D, heading_text: String, description: String, accent: Color) -> void:
+func _add_guide_row(parent: VBoxContainer, preview_name: String, heading_text: String, description: String, accent: Color) -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 18)
 	parent.add_child(row)
 
+	var preview := ITEM_PREVIEW_SCENE.instantiate() as SubViewport
+	preview.name = "GuidePreview_" + preview_name
+	preview.size = Vector2i(128, 128)
+	preview.own_world_3d = true
+	preview.world_3d = World3D.new()
+	preview.transparent_bg = true
+	var preview_environment := Environment.new()
+	preview_environment.background_mode = Environment.BG_COLOR
+	preview_environment.background_color = Color(0, 0, 0, 0)
+	preview_environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	preview_environment.ambient_light_color = Color.WHITE
+	preview_environment.ambient_light_energy = 0.8
+	preview.world_3d.environment = preview_environment
+	preview.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	for model_name in ["Mushroom1", "Mushroom2", "Flower1"]:
+		var model := preview.get_node_or_null(model_name) as Node3D
+		if model:
+			model.visible = model_name == preview_name
+	var preview_camera := preview.get_node("Camera3D") as Camera3D
+	preview_camera.current = true
+	page_layer.add_child(preview)
+
 	var icon := TextureRect.new()
 	icon.custom_minimum_size = Vector2(92, 82)
-	icon.texture = icon_texture
+	icon.texture = preview.get_texture()
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	row.add_child(icon)
