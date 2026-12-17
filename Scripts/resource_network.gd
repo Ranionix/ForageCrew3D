@@ -70,7 +70,10 @@ func sync_pickup(item_path: NodePath, player_path: NodePath) -> void:
 		return
 
 	player.is_picking_up = true
+	var collected_item_id := _get_pickup_item_id(item)
 	item.interact(player)
+	if not collected_item_id.is_empty() and player.is_multiplayer_authority():
+		player.play_game_sfx(collected_item_id)
 
 
 @rpc("any_peer", "call_remote", "reliable")
