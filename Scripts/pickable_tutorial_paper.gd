@@ -6,6 +6,7 @@ extends Node3D
 var is_being_picked_up = false
 
 func _ready():
+	add_to_group("tutorial_paper")
 	prompt_label.visible = false
 
 func interact(player):
@@ -55,3 +56,13 @@ func show_prompt():
 
 func hide_prompt():
 	prompt_label.visible = false
+
+
+func open_tutorial(player: Node) -> void:
+	if not player.is_multiplayer_authority():
+		return
+	var controller := get_tree().current_scene.get_node_or_null("FieldGuide")
+	if controller and controller.has_method("interact"):
+		controller.interact(player)
+	else:
+		push_warning("Field guide UI controller was not found in the current scene.")
