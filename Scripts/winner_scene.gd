@@ -17,9 +17,9 @@ func _ready() -> void:
 
 func _create_stage() -> void:
 	stage_camera = Camera3D.new()
-	stage_camera.position = Vector3(0.0, 3.8, 14.0)
+	stage_camera.position = Vector3(0.0, 4.8, 16.0)
 	add_child(stage_camera)
-	stage_camera.look_at(Vector3(0.0, 1.0, 0.0))
+	stage_camera.look_at(Vector3(0.0, 1.65, 0.0))
 	stage_camera.current = true
 
 	var key_light := DirectionalLight3D.new()
@@ -39,9 +39,9 @@ func _create_winner_models(winners: Array) -> void:
 		var avatar := CHARACTER_SCENE.instantiate() as CharacterBody3D
 		avatar.name = str(entry.get("peer_id", i + 1))
 		add_child(avatar)
-		avatar.position = Vector3((float(i) - float(winners.size() - 1) / 2.0) * 3.4, 0.0, 0.0)
+		avatar.position = Vector3((float(i) - float(winners.size() - 1) / 2.0) * 4.0, 0.0, 0.0)
 		avatar.rotation.y = PI
-		avatar.scale = Vector3.ONE * 0.9
+		avatar.scale = Vector3.ONE * 1.7
 		avatar.set_physics_process(false)
 		avatar.set_process(false)
 		avatar.set_process_input(false)
@@ -51,15 +51,34 @@ func _create_winner_models(winners: Array) -> void:
 		if collider:
 			collider.disabled = true
 
-		# Keep the real character model and hide gameplay-only nodes.
-		for child in avatar.get_children():
-			if child.name == "Body":
-				child.show()
-			elif child is Node3D or child is CanvasItem:
-				child.hide()
-			else:
-				child.set_process(false)
-				child.set_physics_process(false)
+		# Keep the character model, but remove every gameplay-only overlay.
+		var body := avatar.get_node_or_null("Body") as Node3D
+		if body:
+			body.show()
+
+		var username := avatar.get_node_or_null("UsernameLabel") as Label3D
+		if username:
+			username.hide()
+		var drop_prompt := avatar.get_node_or_null("drop-prompt") as CanvasItem
+		if drop_prompt:
+			drop_prompt.hide()
+		var crosshair := avatar.get_node_or_null("TextureRect") as CanvasItem
+		if crosshair:
+			crosshair.hide()
+
+		var inventory_layer := avatar.get_node_or_null("CharacterUI/Inventory/CanvasLayer") as CanvasLayer
+		if inventory_layer:
+			inventory_layer.visible = false
+		var gameplay_hud := avatar.get_node_or_null("CharacterUI/HUD") as CanvasItem
+		if gameplay_hud:
+			gameplay_hud.hide()
+
+		# Winner models are display-only; no player scripts should keep running.
+		for node in avatar.find_children("*", "", true, false):
+			node.set_process(false)
+			node.set_physics_process(false)
+			node.set_process_input(false)
+			node.set_process_unhandled_input(false)
 
 	stage_camera.current = true
 
@@ -103,10 +122,10 @@ func _create_results_ui(results: Dictionary) -> void:
 	var winners: Array = results.get("winners", [])
 	var cards := HBoxContainer.new()
 	cards.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	cards.anchor_top = 0.62
-	cards.anchor_bottom = 0.93
-	cards.offset_left = 45.0
-	cards.offset_right = -45.0
+	cards.anchor_top = 0.40
+	cards.anchor_bottom = 0.76
+	cards.offset_left = 35.0
+	cards.offset_right = -35.0
 	cards.add_theme_constant_override("separation", 18)
 	cards.alignment = BoxContainer.ALIGNMENT_CENTER
 	root.add_child(cards)
@@ -124,7 +143,7 @@ func _create_results_ui(results: Dictionary) -> void:
 	for entry in dead:
 		dead_names.append("%s — DIED" % str(entry.get("username", "Survivor")))
 	var dead_text := "DEAD: " + ", ".join(dead_names) if not dead_names.is_empty() else "Everyone survived!"
-	var dead_label := _make_label(dead_text, 17, Color(1.0, 0.65, 0.65))
+	var dead_label := _make_label(dead_text, 16, Color(1.0, 0.65, 0.65))
 	dead_label.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	dead_label.offset_left = 30.0
 	dead_label.offset_top = -43.0
@@ -146,7 +165,7 @@ func _create_results_ui(results: Dictionary) -> void:
 
 func _make_winner_card(entry: Dictionary) -> PanelContainer:
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(260.0, 190.0)
+	panel.custom_minimum_size = Vector2(280.0, 205.0)
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(0.025, 0.045, 0.06, 0.94)
 	style.border_color = Color(0.65, 0.56, 0.3, 0.95)
