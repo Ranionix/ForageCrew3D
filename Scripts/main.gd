@@ -27,6 +27,20 @@ var initial_background_energy: float = 1.0
 var results_sent: bool = false
 var game_ended_early: bool = false
 
+var music_player_a: AudioStreamPlayer
+var music_player_b: AudioStreamPlayer
+var current_music_player: AudioStreamPlayer
+var current_music_key: String = ""
+var music_transition_tween: Tween
+
+const MUSIC_TRACKS: Dictionary = {
+	"morning": preload("res://Assets/SFX/MorningBackground.mp3"),
+	"sunset": preload("res://Assets/SFX/SunsetBackground.mp3"),
+	"night": preload("res://Assets/SFX/NightBackground.mp3")
+}
+const MUSIC_VOLUME_DB: float = -22.0
+const MUSIC_CROSSFADE_SECONDS: float = 3.0
+
 
 func _ready() -> void:
 	_show_level_loading_screen()
@@ -44,6 +58,7 @@ func _ready() -> void:
 		Networking.connection_failed.connect(_on_network_connection_failed)
 	if multiplayer.is_server():
 		_start_server_player_spawning()
+	_setup_background_music()
 	_update_day_night_visuals()
 
 
@@ -94,6 +109,62 @@ func check_all_players_dead() -> void:
 	_finish_game()
 
 
+func _setup_background_music() -> void:
+	music_player_a = AudioStreamPlayer.new()
+	music_player_a.name = "BackgroundMusicA"
+	music_player_a.bus = "Master"
+	music_player_a.volume_db = -40.0
+	add_child(music_player_a)
+
+	music_player_b = AudioStreamPlayer.new()
+	music_player_b.name = "BackgroundMusicB"
+	music_player_b.bus = "Master"
+	music_player_b.volume_db = -40.0
+	add_child(music_player_b)
+
+
+func _update_background_music(cycle_progress: float) -> void:
+	# Morning is the first 40% of daylight, sunset is the final 10%,
+	# and the night track plays for the second half of each day.
+	var desired_track := "morning"
+	if cycle_progress >= night_start_fraction:
+		desired_track = "night"
+	elif cycle_progress >= night_start_fraction - 0.1:
+		desired_track = "sunset"
+
+	if desired_track == current_music_key:
+		return
+	_play_background_track(desired_track)
+
+
+func _play_background_track(track_key: String) -> void:
+	var next_player := music_player_b if current_music_player == music_player_a else music_player_a
+	var old_player := current_music_player
+	var stream := MUSIC_TRACKS.get(track_key) as AudioStream
+	if stream == null:
+		return
+
+	if stream is AudioStreamMP3:
+		(stream as AudioStreamMP3).loop = true
+
+	if music_transition_tween and music_transition_tween.is_running():
+		music_transition_tween.kill()
+
+	next_player.stop()
+	next_player.stream = stream
+	next_player.volume_db = -40.0
+	next_player.play()
+	current_music_player = next_player
+	current_music_key = track_key
+
+	music_transition_tween = create_tween()
+	music_transition_tween.set_parallel(true)
+	music_transition_tween.tween_property(next_player, "volume_db", MUSIC_VOLUME_DB, MUSIC_CROSSFADE_SECONDS)
+	if old_player and old_player.playing:
+		music_transition_tween.tween_property(old_player, "volume_db", -40.0, MUSIC_CROSSFADE_SECONDS)
+		music_transition_tween.chain().tween_callback(old_player.stop)
+
+
 func _update_day_night_visuals() -> void:
 	if full_day_length_seconds <= 0.0:
 		return
@@ -101,6 +172,7 @@ func _update_day_night_visuals() -> void:
 	day_number = get_day_number()
 	var cycle_progress := fposmod(world_time_seconds, full_day_length_seconds) / full_day_length_seconds
 	is_night = cycle_progress >= night_start_fraction
+	_update_background_music(cycle_progress)
 
 	if day_light:
 		var sun_angle := cycle_progress * TAU
