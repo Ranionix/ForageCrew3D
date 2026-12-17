@@ -3,9 +3,16 @@ extends Node3D
 const CHARACTER_SCENE: PackedScene = preload("res://Scenes/character.tscn")
 
 var stage_camera: Camera3D
+var winner_music: AudioStreamPlayer
 
 
 func _ready() -> void:
+	winner_music = AudioStreamPlayer.new()
+	winner_music.name = "WinnerSceneMusic"
+	winner_music.stream = preload("res://Assets/SFX/WinnerScene-NoLoop.mp3")
+	winner_music.volume_db = -12.0
+	add_child(winner_music)
+	winner_music.play()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_create_stage()
 	var results: Dictionary = Networking.match_results
