@@ -8,18 +8,28 @@ var pause_menu: Control
 
 
 func _ready() -> void:
+	# This node now only provides the tutorial page UI. The visible, pickable
+	# paper is placed in map.tscn and is the player's actual inventory item.
 	add_to_group("field_guide")
-	$Label3D.show()
+	hide()
+	var body := get_node_or_null("StaticBody3D") as StaticBody3D
+	if body:
+		body.collision_layer = 0
+		body.collision_mask = 0
+	var collision := get_node_or_null("StaticBody3D/CollisionShape3D") as CollisionShape3D
+	if collision:
+		collision.disabled = true
+	var marker := get_node_or_null("Label3D") as Label3D
+	if marker:
+		marker.hide()
 
 
 func show_prompt() -> void:
-	if not is_being_picked_up:
-		$Label3D.show()
+	return
 
 
 func hide_prompt() -> void:
-	# Keep the guide marker visible even when the player looks away.
-	$Label3D.show()
+	return
 
 
 func interact(player: Node) -> void:
