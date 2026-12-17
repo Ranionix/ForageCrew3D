@@ -10,6 +10,9 @@ const MAX_MEMBERS := 8
 var peer: SteamMultiplayerPeer
 var steam_available: bool = false
 var match_results: Dictionary = {}
+var active_lobby_id: int = 0
+var active_host_steam_id: int = 0
+var disconnect_reported: bool = false
 
 
 func _ready() -> void:
@@ -28,6 +31,7 @@ func _ready() -> void:
 	Steam.lobby_created.connect(on_lobby_created)
 	Steam.lobby_joined.connect(on_lobby_joined)
 	Steam.join_requested.connect(on_join_requested)
+	Steam.lobby_chat_update.connect(_on_lobby_chat_update)
 	multiplayer.server_disconnected.connect(on_server_disconnected)
 
 
@@ -56,8 +60,11 @@ func host_lobby() -> void:
 	Steam.createLobby(LOBBY_TYPE, MAX_MEMBERS)
 
 
-func on_lobby_created(result: int, _lobby_id: int) -> void:
+func on_lobby_created(result: int, lobby_id: int) -> void:
 	if result == Steam.RESULT_OK:
+		active_lobby_id = lobby_id
+		active_host_steam_id = Steam.getSteamID()
+		disconnect_reported = false
 		peer = SteamMultiplayerPeer.new()
 		peer.server_relay = true
 		var error := peer.create_host()
@@ -75,7 +82,11 @@ func on_lobby_joined(lobby_id: int, _lobby_permissions: int, _locked: bool, resp
 		connection_failed.emit("Could not join the Steam lobby. Error: %s" % response)
 		return
 
-	if Steam.getLobbyOwner(lobby_id) == Steam.getSteamID():
+	active_lobby_id = lobby_id
+	active_host_steam_id = Steam.getLobbyOwner(lobby_id)
+	disconnect_reported = false
+
+	if active_host_steam_id == Steam.getSteamID():
 		return
 
 	peer = SteamMultiplayerPeer.new()
@@ -93,5 +104,34 @@ func on_join_requested(lobby_id: int, _steam_id: int) -> void:
 		Steam.joinLobby(lobby_id)
 
 
+func _on_lobby_chat_update(lobby_id: int, changed_user_id: int, _making_change_id: int, chat_state: int) -> void:
+	if lobby_id != active_lobby_id or active_host_steam_id == 0:
+		return
+	if changed_user_id != active_host_steam_id or changed_user_id == Steam.getSteamID():
+		return
+
+	# Steam reports LEFT, DISCONNECTED, KICKED, and BANNED as bit flags.
+	var host_left := (chat_state & 0x0002) != 0
+	var host_disconnected := (chat_state & 0x0004) != 0
+	var host_kicked := (chat_state & 0x0008) != 0
+	var host_banned := (chat_state & 0x0010) != 0
+	if host_left or host_disconnected or host_kicked or host_banned:
+		_handle_server_disconnected()
+
+
 func on_server_disconnected() -> void:
+	_handle_server_disconnected()
+
+
+func _handle_server_disconnected() -> void:
+	if disconnect_reported:
+		return
+	disconnect_reported = true
 	connection_failed.emit("The host disconnected.")
+
+
+func leave_lobby() -> void:
+	if steam_available and active_lobby_id != 0:
+		Steam.leaveLobby(active_lobby_id)
+	active_lobby_id = 0
+	active_host_steam_id = 0
