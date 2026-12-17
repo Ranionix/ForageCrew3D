@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://bxx2p3ek648ed" path="res://Scripts/flower_spawn_points.gd" id="7_6q3n4"]
 [ext_resource type="PackedScene" uid="uid://b446sm3hsy8vy" path="res://Scenes/flower_1.tscn" id="7_w7jjh"]
 [ext_resource type="PackedScene" uid="uid://c0iuvvbq2vx6g" path="res://Assets/Foliage/Flowers/Flower_4_Group.gltf" id="9_4c2oa"]
+[ext_resource type="PackedScene" uid="uid://drcxlg7rmv47m" path="res://Scenes/pickable_tutorial_paper.tscn" id="10_olcgw"]
 
 [sub_resource type="Shader" id="Shader_ci6au"]
 code = "// NOTE: Shader automatically converted from Godot Engine 4.7.2.stable's StandardMaterial3D.
@@ -610,3 +611,6 @@ transform = Transform3D(0.22448991, 0.12254252, 0.4296365, -0.13218074, 0.477515
 
 [node name="Flower_4_Group19" parent="FlowerPack" unique_id=1203557239 instance=ExtResource("9_4c2oa")]
 transform = Transform3D(-0.37597698, 0.029161545, -0.3283151, 0.028656738, 0.4990455, 0.011509137, 0.32835954, -0.010162484, -0.37693053, 85.39904, 108.529495, -51.08525)
+
+[node name="PickableTutorialPaper" parent="." unique_id=337912658 instance=ExtResource("10_olcgw")]
+transform = Transform3D(0.4596472, -0.4501357, -0.7655732, 0, 0.8620333, -0.5068517, 0.8881016, 0.23297292, 0.39623123, -90.62181, 97.19075, 67.81511)
