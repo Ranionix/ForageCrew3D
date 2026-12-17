@@ -18,8 +18,8 @@ func _ready() -> void:
 func _create_stage() -> void:
 	stage_camera = Camera3D.new()
 	stage_camera.position = Vector3(0.0, 3.8, 14.0)
-	stage_camera.look_at(Vector3(0.0, 1.0, 0.0))
 	add_child(stage_camera)
+	stage_camera.look_at(Vector3(0.0, 1.0, 0.0))
 	stage_camera.current = true
 
 	var key_light := DirectionalLight3D.new()
@@ -55,9 +55,11 @@ func _create_winner_models(winners: Array) -> void:
 		for child in avatar.get_children():
 			if child.name == "Body":
 				child.show()
-			else:
+			elif child is Node3D or child is CanvasItem:
 				child.hide()
-		avatar.set_script(null)
+			else:
+				child.set_process(false)
+				child.set_physics_process(false)
 
 	stage_camera.current = true
 
@@ -77,7 +79,8 @@ func _create_results_ui(results: Dictionary) -> void:
 	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(background)
 
-	var title := _make_label("THREE DAYS SURVIVED", 42, Color.WHITE)
+	var title_text := "ALL PLAYERS ELIMINATED" if results.get("early_end", false) else "THREE DAYS SURVIVED"
+	var title := _make_label(title_text, 42, Color.WHITE)
 	title.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	title.offset_left = 20.0
 	title.offset_top = 18.0
@@ -181,7 +184,7 @@ func _build_awards_text(awards: Dictionary) -> String:
 
 
 func _format_time(total_seconds: int) -> String:
-	var minutes := int(total_seconds / 60)
+	var minutes := int(floor(float(total_seconds) / 60.0))
 	var seconds := total_seconds % 60
 	return "%02d:%02d" % [minutes, seconds]
 
