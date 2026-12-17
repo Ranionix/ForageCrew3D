@@ -618,8 +618,12 @@ script = ExtResource("10_olcgw")
 tutorial_scene = ExtResource("11_dlo4w")
 
 [node name="Marker3D" type="Marker3D" parent="TutorialSpawnPoint" unique_id=1501916680]
+<<<<<<< Updated upstream
 transform = Transform3D(0.4751306, -0.47218645, -0.74248964, 0, 0.84381944, -0.5366272, 0.8799153, 0.254968, 0.4009244, -94.60631, 97.53613, 62.69926)
 
 [node name="TutorialPaperSpawner" type="MultiplayerSpawner" parent="."]
 _spawnable_scenes = PackedStringArray("uid://drcxlg7rmv47m")
 spawn_path = NodePath("..")
+=======
+transform = Transform3D(0.4751306, -0.47218645, -0.74248964, 0, 0.84381944, -0.5366272, 0.8799153, 0.254968, 0.4009244, -113.66212, 100.04321, 23.444777)
+>>>>>>> Stashed changes
