@@ -207,7 +207,7 @@ func _populate_rank_panels(winners: Array) -> void:
 		content.add_theme_constant_override("separation", 5)
 		margin.add_child(content)
 
-		var place_text := ["", "FIRST PLACE", "SECOND PLACE", "THIRD PLACE"][place]
+		var place_text: String = ["", "FIRST PLACE", "SECOND PLACE", "THIRD PLACE"][place]
 		content.add_child(_make_label(place_text, 22, Color(0.98, 0.85, 0.45)))
 		if entry.is_empty():
 			content.add_child(_make_label("No player", 19, Color.WHITE))
