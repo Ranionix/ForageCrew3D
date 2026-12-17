@@ -27,7 +27,7 @@ const GAME_SFX: Dictionary = {
 	"mushroom_common": preload("res://Assets/SFX/MushroomPickup.mp3"),
 	"mushroom_laetiporus": preload("res://Assets/SFX/LaetiporusPickup.wav"),
 	"flower": preload("res://Assets/SFX/FlowePickup.mp3"),
-	"slot": preload("res://Assets/SFX/ItemSnappingIntoSlot.flac"),
+	"slot": preload("res://Assets/SFX/ItemSnappingIntoSlot.mp3"),
 	"paper": preload("res://Assets/SFX/PaperRustling.mp3")
 }
 
