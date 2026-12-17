@@ -405,6 +405,7 @@ func _on_network_connection_failed(message: String) -> void:
 		return
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	Networking.leave_lobby()
 	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
 	get_tree().change_scene_to_file("res://Scenes/online_menu.tscn")
 
