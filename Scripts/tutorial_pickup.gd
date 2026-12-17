@@ -8,6 +8,7 @@ var pause_menu: Control
 
 
 func _ready() -> void:
+	add_to_group("field_guide")
 	$Label3D.show()
 
 
