@@ -159,7 +159,7 @@ func _input(event: InputEvent) -> void:
 func _setup_esc_menu() -> void:
 	esc_menu = ESC_MENU_SCENE.instantiate() as CanvasLayer
 	add_child(esc_menu)
-	esc_menu.hide()
+	# The scene's Root Control starts hidden; keep the CanvasLayer active so it can be shown later.
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
