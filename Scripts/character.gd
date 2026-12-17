@@ -224,6 +224,11 @@ func apply_death_state() -> void:
 	var collider := get_node_or_null("Collider") as CollisionShape3D
 	if collider:
 		collider.set_deferred("disabled", true)
+	var body_model := get_node_or_null("Body") as Node3D
+	if body_model:
+		body_model.hide()
+	if username_label:
+		username_label.hide()
 
 	if not is_multiplayer_authority():
 		return
@@ -553,6 +558,7 @@ func drop_item_at(item: Node3D, drop_position: Vector3) -> void:
 		return
 
 	item.reparent(get_tree().current_scene, true)
+	item.show()
 	item.global_position = drop_position
 
 	var body = item.get_node("StaticBody3D")
