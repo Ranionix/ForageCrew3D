@@ -41,31 +41,43 @@ func _create_stage() -> void:
 
 
 func _create_winner_models(winners: Array) -> void:
-	for i in range(winners.size()):
-		var entry: Dictionary = winners[i]
+	# The marker positions are authored in the WinnerScene itself. Rank 1 is
+	# centered; ranks 2 and 3 use the matching side markers.
+	var marker_names := {
+		1: "First",
+		2: "Second",
+		3: "Third"
+	}
+
+	for entry in winners:
+		var place := int(entry.get("place", 0))
+		if not marker_names.has(place):
+			continue
+		var marker := get_node_or_null("TopCharacterMarkers/" + str(marker_names[place])) as Marker3D
+		if marker == null:
+			push_warning("Winner marker is missing for place %d." % place)
+			continue
+
 		var avatar := CHARACTER_SCENE.instantiate() as CharacterBody3D
-		avatar.name = str(entry.get("peer_id", i + 1))
+		avatar.name = str(entry.get("peer_id", place))
 		add_child(avatar)
-		avatar.position = Vector3((float(i) - float(winners.size() - 1) / 2.0) * 4.0, 0.0, 0.0)
-		avatar.rotation.y = PI
+		avatar.global_transform = marker.global_transform
 		avatar.scale = Vector3.ONE * 1.7
-		avatar.set_physics_process(false)
-		avatar.set_process(false)
-		avatar.set_process_input(false)
-		avatar.set_process_unhandled_input(false)
+		avatar.rotation.y = marker.rotation.y
 
 		var collider := avatar.get_node_or_null("Collider") as CollisionShape3D
 		if collider:
 			collider.disabled = true
 
-		# Keep the character model, but remove every gameplay-only overlay.
 		var body := avatar.get_node_or_null("Body") as Node3D
 		if body:
 			body.show()
 
 		var username := avatar.get_node_or_null("UsernameLabel") as Label3D
 		if username:
-			username.hide()
+			username.text = str(entry.get("username", "Survivor"))
+			username.show()
+
 		var drop_prompt := avatar.get_node_or_null("drop-prompt") as CanvasItem
 		if drop_prompt:
 			drop_prompt.hide()
@@ -81,6 +93,10 @@ func _create_winner_models(winners: Array) -> void:
 			gameplay_hud.hide()
 
 		# Winner models are display-only; no player scripts should keep running.
+		avatar.set_physics_process(false)
+		avatar.set_process(false)
+		avatar.set_process_input(false)
+		avatar.set_process_unhandled_input(false)
 		for node in avatar.find_children("*", "", true, false):
 			node.set_process(false)
 			node.set_physics_process(false)
@@ -127,23 +143,7 @@ func _create_results_ui(results: Dictionary) -> void:
 	root.add_child(awards_label)
 
 	var winners: Array = results.get("winners", [])
-	var cards := HBoxContainer.new()
-	cards.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	cards.anchor_top = 0.40
-	cards.anchor_bottom = 0.76
-	cards.offset_left = 35.0
-	cards.offset_right = -35.0
-	cards.add_theme_constant_override("separation", 18)
-	cards.alignment = BoxContainer.ALIGNMENT_CENTER
-	root.add_child(cards)
-
-	if winners.is_empty():
-		var no_winner := _make_label("No survivors this time.", 28, Color.WHITE)
-		no_winner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		cards.add_child(no_winner)
-	else:
-		for entry in winners:
-			cards.add_child(_make_winner_card(entry))
+	_populate_rank_panels(winners)
 
 	var dead: Array = results.get("dead", [])
 	var dead_names: Array[String] = []
@@ -168,6 +168,58 @@ func _create_results_ui(results: Dictionary) -> void:
 	menu_button.offset_bottom = -12.0
 	menu_button.pressed.connect(_return_to_menu)
 	root.add_child(menu_button)
+
+
+func _populate_rank_panels(winners: Array) -> void:
+	var board := get_node_or_null("Board") as CanvasLayer
+	if board:
+		# Keep the authored panel design above the translucent results overlay.
+		board.layer = 11
+
+	# The authored layout is Second / First / Third from left to right.
+	var panel_ranks: Array[Dictionary] = [
+		{"node": "Panel", "place": 2},
+		{"node": "Panel2", "place": 1},
+		{"node": "Panel3", "place": 3}
+	]
+
+	for config in panel_ranks:
+		var panel := get_node_or_null("Board/WinnerBoard/" + str(config.node)) as Panel
+		if panel == null:
+			push_warning("Winner stats panel is missing: " + str(config.node))
+			continue
+
+		var place := int(config.place)
+		var entry: Dictionary = {}
+		for candidate in winners:
+			if int(candidate.get("place", 0)) == place:
+				entry = candidate
+				break
+
+		var margin := MarginContainer.new()
+		margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		margin.add_theme_constant_override("margin_left", 16)
+		margin.add_theme_constant_override("margin_right", 16)
+		margin.add_theme_constant_override("margin_top", 12)
+		margin.add_theme_constant_override("margin_bottom", 12)
+		panel.add_child(margin)
+
+		var content := VBoxContainer.new()
+		content.add_theme_constant_override("separation", 5)
+		margin.add_child(content)
+
+		var place_text := ["", "FIRST PLACE", "SECOND PLACE", "THIRD PLACE"][place]
+		content.add_child(_make_label(place_text, 22, Color(0.98, 0.85, 0.45)))
+		if entry.is_empty():
+			content.add_child(_make_label("No player", 19, Color.WHITE))
+			continue
+
+		content.add_child(_make_label(str(entry.get("username", "Survivor")), 21, Color.WHITE))
+		content.add_child(_make_label("Picked up: %d" % int(entry.get("pickups", 0)), 16, Color(0.82, 0.9, 0.92)))
+		content.add_child(_make_label("Consumed: %d" % int(entry.get("consumed", 0)), 16, Color(0.82, 0.9, 0.92)))
+		content.add_child(_make_label("Survived: %s" % _format_time(int(entry.get("survival_seconds", 0))), 16, Color(0.82, 0.9, 0.92)))
+		content.add_child(_make_label("HP lost: %d" % int(entry.get("hp_lost", 0)), 16, Color(0.82, 0.9, 0.92)))
+		content.add_child(_make_label("Award points: %d" % int(entry.get("score", 0)), 16, Color(0.95, 0.85, 0.55)))
 
 
 func _make_winner_card(entry: Dictionary) -> PanelContainer:
