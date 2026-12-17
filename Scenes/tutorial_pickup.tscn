@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/tutorial_pickup.gd" id="1_script"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_book"]
+size = Vector3(0.82, 0.18, 0.62)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cover"]
+size = Vector3(0.82, 0.12, 0.62)
+
+[sub_resource type="StandardMaterial3D" id="Material_cover"]
+albedo_color = Color(0.22, 0.30, 0.20, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_pages"]
+size = Vector3(0.76, 0.035, 0.56)
+
+[sub_resource type="StandardMaterial3D" id="Material_pages"]
+albedo_color = Color(0.91, 0.86, 0.70, 1)
+roughness = 1.0
+
+[node name="FieldGuidePickup" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+position = Vector3(0, 0.12, 0)
+shape = SubResource("BoxShape3D_book")
+
+[node name="Cover" type="MeshInstance3D" parent="StaticBody3D"]
+position = Vector3(0, 0.08, 0)
+mesh = SubResource("BoxMesh_cover")
+surface_material_override/0 = SubResource("Material_cover")
+
+[node name="Pages" type="MeshInstance3D" parent="StaticBody3D"]
+position = Vector3(0, 0.16, 0)
+mesh = SubResource("BoxMesh_pages")
+surface_material_override/0 = SubResource("Material_pages")
+
+[node name="Label3D" type="Label3D" parent="."]
+position = Vector3(0, 0.82, 0)
+billboard = 1
+font_size = 30
+outline_size = 6
+text = "FIELD GUIDE\nPress E to Read"
+modulate = Color(1, 0.93, 0.72, 1)
+no_depth_test = true
