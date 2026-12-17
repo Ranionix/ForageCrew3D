@@ -18,6 +18,38 @@ func sync_collection_data(player_path: NodePath, counts: Dictionary) -> void:
 		player.apply_collection_data(counts)
 
 @rpc("any_peer", "call_remote", "reliable")
+func request_open_field_guide(item_path: NodePath, player_path: NodePath) -> void:
+	if not multiplayer.is_server():
+		return
+
+	var sender_id := multiplayer.get_remote_sender_id()
+	if sender_id == 0:
+		sender_id = 1
+
+	var item := get_node_or_null(item_path)
+	var player := get_node_or_null(player_path)
+	if item == null or player == null:
+		return
+	if player.get_multiplayer_authority() != sender_id or player.is_dead:
+		return
+	if not item.is_in_group("field_guide") or not item.has_method("interact"):
+		return
+
+	# Opening the guide does not occupy the player's hands or enter inventory.
+	rpc("sync_open_field_guide", item_path, player_path)
+
+
+@rpc("authority", "call_local", "reliable")
+func sync_open_field_guide(item_path: NodePath, player_path: NodePath) -> void:
+	var item := get_node_or_null(item_path)
+	var player := get_node_or_null(player_path)
+	if item == null or player == null:
+		return
+	if item.is_in_group("field_guide") and item.has_method("interact"):
+		item.interact(player)
+
+
+@rpc("any_peer", "call_remote", "reliable")
 func request_pickup(item_path: NodePath, player_path: NodePath) -> void:
 	if not multiplayer.is_server():
 		return
