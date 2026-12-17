@@ -32,9 +32,15 @@ var music_player_b: AudioStreamPlayer
 var current_music_player: AudioStreamPlayer
 var current_music_key: String = ""
 var music_transition_tween: Tween
+var ambience_players: Array[AudioStreamPlayer] = []
+
+const AMBIENCE_TRACKS: Array[AudioStream] = [
+	preload("res://Assets/SFX/CalmWaves.mp3"),
+	preload("res://Assets/SFX/EasyBreeze.mp3")
+]
 
 const MUSIC_TRACKS: Dictionary = {
-	"morning": preload("res://Assets/SFX/MorningBackground.mp3"),
+	"day": preload("res://Assets/SFX/Background.mp3"),
 	"sunset": preload("res://Assets/SFX/SunsetBackground.mp3"),
 	"night": preload("res://Assets/SFX/NightBackground.mp3")
 }
@@ -122,11 +128,22 @@ func _setup_background_music() -> void:
 	music_player_b.volume_db = -40.0
 	add_child(music_player_b)
 
+	for i in range(AMBIENCE_TRACKS.size()):
+		var ambience := AudioStreamPlayer.new()
+		ambience.name = "IslandAmbience%d" % (i + 1)
+		ambience.stream = AMBIENCE_TRACKS[i]
+		if ambience.stream is AudioStreamMP3:
+			(ambience.stream as AudioStreamMP3).loop = true
+		ambience.volume_db = -32.0 if i == 0 else -36.0
+		add_child(ambience)
+		ambience.play()
+		ambience_players.append(ambience)
+
 
 func _update_background_music(cycle_progress: float) -> void:
 	# Morning is the first 40% of daylight, sunset is the final 10%,
 	# and the night track plays for the second half of each day.
-	var desired_track := "morning"
+	var desired_track := "day"
 	if cycle_progress >= night_start_fraction:
 		desired_track = "night"
 	elif cycle_progress >= night_start_fraction - 0.1:
