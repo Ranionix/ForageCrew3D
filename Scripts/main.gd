@@ -22,6 +22,7 @@ var initial_light_rotation: Vector3
 var initial_light_energy: float = 1.0
 var initial_ambient_energy: float = 1.0
 var initial_background_energy: float = 1.0
+var results_sent: bool = false
 
 
 func _ready() -> void:
@@ -36,6 +37,8 @@ func _ready() -> void:
 		initial_background_energy = world_environment.environment.background_energy_multiplier
 
 	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
+	if not Networking.connection_failed.is_connected(_on_network_connection_failed):
+		Networking.connection_failed.connect(_on_network_connection_failed)
 	if multiplayer.is_server():
 		_start_server_player_spawning()
 	_update_day_night_visuals()
@@ -51,6 +54,8 @@ func _process(delta: float) -> void:
 			# Keep clients synchronized even after the three-day clock stops.
 			rpc("sync_world_clock", world_time_seconds)
 	_update_day_night_visuals()
+	if multiplayer.is_server() and is_game_time_complete() and not results_sent:
+		_finish_game()
 
 
 @rpc("authority", "call_remote", "unreliable")
@@ -113,8 +118,19 @@ func spawn_player(peer_id: int) -> void:
 	var new_player := CHARACTER.instantiate() as CharacterBody3D
 	new_player.name = str(peer_id)
 	new_player.player_username = _generate_player_username()
+	var existing_players := players.duplicate()
 	add_child(new_player)
 	initialize_player(new_player)
+
+	# A player joining later must also receive profiles for players who were
+	# already in the world (especially the host, whose first profile RPC
+	# happened before this client entered the game scene).
+	for existing_player in existing_players:
+		if is_instance_valid(existing_player):
+			rpc_id(peer_id, "sync_player_profile", existing_player.get_path(), existing_player.player_username)
+
+	# Send the new player's profile to every peer. The receiver queues it if
+	# MultiplayerSpawner has not created that player node yet.
 	rpc("sync_player_profile", new_player.get_path(), new_player.player_username)
 
 
@@ -141,6 +157,117 @@ func sync_player_profile(player_path: NodePath, username: String) -> void:
 		# The profile RPC can arrive just before the MultiplayerSpawner finishes
 		# creating the remote player. Keep it until the spawned signal arrives.
 		pending_player_profiles[str(player_path)] = username
+
+
+func _finish_game() -> void:
+	if results_sent:
+		return
+	results_sent = true
+	rpc("show_results_scene", _build_match_results())
+
+
+func _build_match_results() -> Dictionary:
+	var all_players: Array[Dictionary] = []
+	var survivors: Array[Dictionary] = []
+	var dead_players: Array[Dictionary] = []
+
+	for player in players:
+		if not is_instance_valid(player):
+			continue
+		var pickup_total := 0
+		for amount in player.collected_items.values():
+			pickup_total += int(amount)
+		var entry := {
+			"peer_id": player.name.to_int(),
+			"username": player.player_username,
+			"pickups": pickup_total,
+			"consumed": int(player.consumed_items),
+			"survival_seconds": int(player.survival_time_seconds),
+			"hp_lost": int(round(player.hp_lost_total)),
+			"dead": player.is_dead,
+			"score": 0,
+			"place": 0
+		}
+		all_players.append(entry)
+		if player.is_dead:
+			dead_players.append(entry)
+		else:
+			survivors.append(entry)
+
+	# Each category awards 3, 2, and 1 points to its top three players.
+	# Overall placement is based on the combined category points.
+	_award_category_points(survivors, "pickups")
+	_award_category_points(survivors, "consumed")
+	_award_category_points(survivors, "survival_seconds")
+
+	survivors.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		if int(a.score) != int(b.score):
+			return int(a.score) > int(b.score)
+		if int(a.pickups) != int(b.pickups):
+			return int(a.pickups) > int(b.pickups)
+		if int(a.consumed) != int(b.consumed):
+			return int(a.consumed) > int(b.consumed)
+		return int(a.peer_id) < int(b.peer_id)
+	)
+
+	for i in range(survivors.size()):
+		survivors[i]["place"] = i + 1
+
+	var awards := {}
+	if not survivors.is_empty():
+		awards["most_pickups"] = _player_with_highest(survivors, "pickups")
+		awards["most_consumed"] = _player_with_highest(survivors, "consumed")
+		awards["longest_survivor"] = _player_with_highest(survivors, "survival_seconds")
+
+	if not all_players.is_empty():
+		var hp_rank := all_players.duplicate()
+		hp_rank.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+			return int(a.hp_lost) > int(b.hp_lost)
+		)
+		awards["most_hp_lost"] = hp_rank[0]
+
+	return {
+		"winners": survivors.slice(0, mini(3, survivors.size())),
+		"dead": dead_players,
+		"awards": awards
+	}
+
+
+func _award_category_points(players_to_score: Array[Dictionary], stat_name: String) -> void:
+	var ranked := players_to_score.duplicate()
+	ranked.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		if int(a[stat_name]) == int(b[stat_name]):
+			return int(a.peer_id) < int(b.peer_id)
+		return int(a[stat_name]) > int(b[stat_name])
+	)
+	for i in range(mini(3, ranked.size())):
+		var points := 3 - i
+		ranked[i]["score"] = int(ranked[i]["score"]) + points
+
+
+func _player_with_highest(entries: Array[Dictionary], stat_name: String) -> Dictionary:
+	var best: Dictionary = entries[0]
+	for entry in entries:
+		if int(entry[stat_name]) > int(best[stat_name]):
+			best = entry
+	return best
+
+
+@rpc("authority", "call_local", "reliable")
+func show_results_scene(results: Dictionary) -> void:
+	Networking.match_results = results
+	get_tree().paused = false
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	get_tree().change_scene_to_file("res://Scenes/winner_scene.tscn")
+
+
+func _on_network_connection_failed(message: String) -> void:
+	if message != "The host disconnected.":
+		return
+	get_tree().paused = false
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
+	get_tree().change_scene_to_file("res://Scenes/online_menu.tscn")
 
 
 func _show_level_loading_screen() -> void:
