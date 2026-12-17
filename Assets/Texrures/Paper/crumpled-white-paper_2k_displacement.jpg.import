@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ddprscrpsofah"
-path.bptc="res://.godot/imported/ground037_alb_ht.png-0c4a30fcd207877807ef7c2911d79f6f.bptc.ctex"
+uid="uid://dad1wqlbrflpb"
+path.s3tc="res://.godot/imported/crumpled-white-paper_2k_displacement.jpg-3356e6e4f4b74eb6df4e2541033848c9.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,18 +11,18 @@ metadata={
 
 [deps]
 
-source_file="res://Assets/Texture/textures/ground037_alb_ht.png"
-dest_files=["res://.godot/imported/ground037_alb_ht.png-0c4a30fcd207877807ef7c2911d79f6f.bptc.ctex"]
+source_file="res://Assets/Texrures/Paper/crumpled-white-paper_2k_displacement.jpg"
+dest_files=["res://.godot/imported/crumpled-white-paper_2k_displacement.jpg-3356e6e4f4b74eb6df4e2541033848c9.s3tc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=2
+compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

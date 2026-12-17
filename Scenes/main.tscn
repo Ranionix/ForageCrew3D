@@ -3,7 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://dy78qtwysl24q" path="res://Assets/Sky_Day_BlueSky_Equirect.png" id="1_8gbba"]
 [ext_resource type="Script" uid="uid://dpv0y7gvtmjla" path="res://Scripts/main.gd" id="1_kry3j"]
 [ext_resource type="PackedScene" uid="uid://8nh6k3jlhk1o" path="res://Scenes/map.tscn" id="2_8gbba"]
-[ext_resource type="PackedScene" uid="uid://cfawoaxm8fb7t" path="res://Scenes/pause_menu.tscn" id="4_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://4hk122pp7ou6" path="res://Scenes/resource_network.tscn" id="5_kry3j"]
 [ext_resource type="PackedScene" path="res://Scenes/tutorial_pickup.tscn" id="6_guide"]
 
@@ -20,10 +19,6 @@ glow_enabled = true
 
 [node name="Level" type="Node3D" unique_id=887948926]
 script = ExtResource("1_kry3j")
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2008525826]
-
-[node name="PauseMenu" parent="CanvasLayer" unique_id=1941130843 instance=ExtResource("4_jjvhh")]
 
 [node name="map" parent="." unique_id=1633611520 instance=ExtResource("2_8gbba")]
 
