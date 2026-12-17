@@ -9,6 +9,8 @@ const USERNAME_NOUNS: Array[String] = ["Mushroom", "Fox", "Otter", "Fern", "Badg
 @export_range(0.0, 1.0) var night_start_fraction: float = 0.5
 @export var night_light_energy: float = 0.12
 @export var night_drain_multiplier: float = 0.5
+@export var water_surface_height: float = 83.58
+@export var player_body_height: float = 2.4
 
 var players: Array[CharacterBody3D] = []
 var pending_player_profiles: Dictionary = {}
@@ -23,6 +25,7 @@ var initial_light_energy: float = 1.0
 var initial_ambient_energy: float = 1.0
 var initial_background_energy: float = 1.0
 var results_sent: bool = false
+var game_ended_early: bool = false
 
 
 func _ready() -> void:
@@ -75,6 +78,20 @@ func is_game_time_complete() -> bool:
 
 func is_night_time() -> bool:
 	return is_night
+
+
+func is_player_fully_underwater(player: CharacterBody3D) -> bool:
+	return player.global_position.y + player_body_height < water_surface_height
+
+
+func check_all_players_dead() -> void:
+	if not multiplayer.is_server() or results_sent or players.is_empty():
+		return
+	for player in players:
+		if is_instance_valid(player) and not player.is_dead:
+			return
+	game_ended_early = true
+	_finish_game()
 
 
 func _update_day_night_visuals() -> void:
@@ -208,30 +225,33 @@ func _build_match_results() -> Dictionary:
 		else:
 			survivors.append(entry)
 
-	# Each category awards 3, 2, and 1 points to its top three players.
-	# Overall placement is based on the combined category points.
-	_award_category_points(survivors, "pickups")
-	_award_category_points(survivors, "consumed")
-	_award_category_points(survivors, "survival_seconds")
+	# If everyone died before Day 3 ended, rank all players using the data
+	# collected up to their deaths. Otherwise, only living players can win.
+	var ranking_pool: Array[Dictionary] = survivors if not survivors.is_empty() else all_players
+	_award_category_points(ranking_pool, "pickups")
+	_award_category_points(ranking_pool, "consumed")
+	_award_category_points(ranking_pool, "survival_seconds")
 
-	survivors.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+	ranking_pool.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		if int(a.score) != int(b.score):
 			return int(a.score) > int(b.score)
 		if int(a.pickups) != int(b.pickups):
 			return int(a.pickups) > int(b.pickups)
 		if int(a.consumed) != int(b.consumed):
 			return int(a.consumed) > int(b.consumed)
+		if int(a.survival_seconds) != int(b.survival_seconds):
+			return int(a.survival_seconds) > int(b.survival_seconds)
 		return int(a.peer_id) < int(b.peer_id)
 	)
 
-	for i in range(survivors.size()):
-		survivors[i]["place"] = i + 1
+	for i in range(ranking_pool.size()):
+		ranking_pool[i]["place"] = i + 1
 
 	var awards := {}
-	if not survivors.is_empty():
-		var pickup_leader := _player_with_highest(survivors, "pickups")
-		var consumption_leader := _player_with_highest(survivors, "consumed")
-		awards["longest_survivor"] = _player_with_highest(survivors, "survival_seconds")
+	if not ranking_pool.is_empty():
+		var pickup_leader := _player_with_highest(ranking_pool, "pickups")
+		var consumption_leader := _player_with_highest(ranking_pool, "consumed")
+		awards["longest_survivor"] = _player_with_highest(ranking_pool, "survival_seconds")
 		if int(pickup_leader.pickups) > 0:
 			awards["most_pickups"] = pickup_leader
 		if int(consumption_leader.consumed) > 0:
@@ -246,9 +266,10 @@ func _build_match_results() -> Dictionary:
 			awards["most_hp_lost"] = hp_rank[0]
 
 	return {
-		"winners": survivors.slice(0, mini(3, survivors.size())),
+		"winners": ranking_pool.slice(0, mini(3, ranking_pool.size())),
 		"dead": dead_players,
-		"awards": awards
+		"awards": awards,
+		"early_end": game_ended_early
 	}
 
 
