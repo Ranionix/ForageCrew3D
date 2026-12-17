@@ -5,6 +5,7 @@ const FLOWERS_IMAGE: Texture2D = preload("res://Assets/Foliage/Flowers/Flowers.p
 
 var is_being_picked_up: bool = false
 var page_layer: CanvasLayer
+var pause_menu: Control
 
 
 func _ready() -> void:
@@ -43,6 +44,11 @@ func _show_tutorial_page(player: Node) -> void:
 	page_layer.name = "FieldGuidePage"
 	page_layer.layer = 30
 	player.add_child(page_layer)
+	player.set_physics_process(false)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	pause_menu = get_tree().current_scene.get_node_or_null("CanvasLayer/PauseMenu") as Control
+	if pause_menu:
+		pause_menu.set_process_unhandled_input(false)
 
 	var shade := ColorRect.new()
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -151,6 +157,13 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _close_tutorial_page() -> void:
 	if page_layer:
+		var player := page_layer.get_parent() as CharacterBody3D
+		if player:
+			player.set_physics_process(true)
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		page_layer.queue_free()
 		page_layer = null
+	if pause_menu:
+		pause_menu.set_process_unhandled_input(true)
+		pause_menu = null
 	set_process_unhandled_input(false)
