@@ -22,6 +22,10 @@ var sfx_player: AudioStreamPlayer
 var death_player: AudioStreamPlayer
 var footstep_timer: float = 0.0
 var was_on_floor: bool = true
+var esc_menu: CanvasLayer
+var esc_menu_open: bool = false
+
+const ESC_MENU_SCENE: PackedScene = preload("res://Scenes/esc_menu.tscn")
 
 const FOOTSTEP_SOUND: AudioStream = preload("res://Assets/SFX/FootSteps.mp3")
 const SPRINT_SOUND: AudioStream = preload("res://Assets/SFX/Sprint.mp3")
@@ -108,9 +112,18 @@ func _ready() -> void:
 	_create_day_counter()
 	update_held_item_prompt()
 	_setup_character_audio()
+	_setup_esc_menu()
 
 func _input(event: InputEvent) -> void:
 	if not is_multiplayer_authority():
+		return
+
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+		_toggle_esc_menu()
+		get_viewport().set_input_as_handled()
+		return
+
+	if esc_menu_open:
 		return
 
 	if is_dead:
@@ -141,6 +154,21 @@ func _input(event: InputEvent) -> void:
 		rotate_y(deg_to_rad(-event.relative.x * sens))
 		pivot.rotate_x(deg_to_rad(-event.relative.y * sens))
 		pivot.rotation.x = clamp(pivot.rotation.x, deg_to_rad(-90), deg_to_rad(45))
+
+
+func _setup_esc_menu() -> void:
+	esc_menu = ESC_MENU_SCENE.instantiate() as CanvasLayer
+	add_child(esc_menu)
+	esc_menu.hide()
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _toggle_esc_menu() -> void:
+	if esc_menu == null:
+		return
+	esc_menu_open = not esc_menu_open
+	esc_menu.get_node("Root").visible = esc_menu_open
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if esc_menu_open else Input.MOUSE_MODE_CAPTURED
 
 
 func _setup_character_audio() -> void:
@@ -579,6 +607,12 @@ func _physics_process(delta: float) -> void:
 		set_physics_process(false)
 		return
 	if not is_multiplayer_authority() or is_dead:
+		return
+	if esc_menu_open:
+		survival_tick_timer += delta
+		if survival_tick_timer >= SURVIVAL_TICK_SECONDS:
+			survival_tick_timer -= SURVIVAL_TICK_SECONDS
+			request_survival_tick()
 		return
 	check_hover()
 	update_held_item_prompt()
