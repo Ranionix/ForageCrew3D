@@ -91,26 +91,22 @@ func request_drop(player_path: NodePath) -> void:
 	if hold_point == null or hold_point.get_child_count() == 0:
 		return
 
-	var drop_position: Vector3 = player.global_position - player.global_basis.z * 1.2
+	var drop_position: Vector3 = player.global_position - player.global_basis.z * 1.8
 
 	var space: PhysicsDirectSpaceState3D = player.get_world_3d().direct_space_state
 	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(
-		drop_position + Vector3.UP * 2.0,
-		drop_position + Vector3.DOWN * 10.0
+		drop_position + Vector3.UP * 3.0,
+		drop_position + Vector3.DOWN * 20.0
 	)
-	query.collision_mask = 2
+	# Terrain is on collision layer 1; layer 2 is reserved for pickable items.
+	query.collision_mask = 1
+	query.exclude = [player.get_rid()]
 
 	var result: Dictionary = space.intersect_ray(query)
-
 	if not result.is_empty():
-		drop_position = result["position"] + Vector3.UP * 0.05
+		drop_position = result["position"] + Vector3.UP * 0.15
 	else:
-		drop_position += Vector3.UP * 0.05
-
-	if result:
-		drop_position = result.position + Vector3.UP * 0.05
-	else:
-		drop_position += Vector3.UP * 0.05
+		drop_position += Vector3.UP * 0.15
 
 	# Resolve the held item locally on each peer to avoid a path changing
 	# while the pickup tween is finishing.
@@ -196,12 +192,18 @@ func request_survival_tick(player_path: NodePath) -> void:
 	if player == null or player.get_multiplayer_authority() != sender_id or player.is_dead:
 		return
 	var world := get_tree().current_scene
-	var is_night: bool = world.has_method("is_night_time") and world.is_night_time()
-	player.survival_time_seconds += 1.0
-	player.apply_survival_tick(is_night)
-	rpc("sync_survival_values", player_path, player.health, player.hunger)
+	if world.has_method("is_player_fully_underwater") and world.is_player_fully_underwater(player):
+		player.health = 0.0
+	else:
+		var is_night: bool = world.has_method("is_night_time") and world.is_night_time()
+		player.survival_time_seconds += 1.0
+		player.apply_survival_tick(is_night)
+		rpc("sync_survival_values", player_path, player.health, player.hunger)
+
 	if player.health <= 0.0 and not player.is_dead:
 		rpc("sync_player_death", player_path)
+		if world.has_method("check_all_players_dead"):
+			world.check_all_players_dead()
 
 
 @rpc("authority", "call_local", "reliable")
