@@ -229,16 +229,21 @@ func _build_match_results() -> Dictionary:
 
 	var awards := {}
 	if not survivors.is_empty():
-		awards["most_pickups"] = _player_with_highest(survivors, "pickups")
-		awards["most_consumed"] = _player_with_highest(survivors, "consumed")
+		var pickup_leader := _player_with_highest(survivors, "pickups")
+		var consumption_leader := _player_with_highest(survivors, "consumed")
 		awards["longest_survivor"] = _player_with_highest(survivors, "survival_seconds")
+		if int(pickup_leader.pickups) > 0:
+			awards["most_pickups"] = pickup_leader
+		if int(consumption_leader.consumed) > 0:
+			awards["most_consumed"] = consumption_leader
 
 	if not all_players.is_empty():
 		var hp_rank := all_players.duplicate()
 		hp_rank.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 			return int(a.hp_lost) > int(b.hp_lost)
 		)
-		awards["most_hp_lost"] = hp_rank[0]
+		if int(hp_rank[0].hp_lost) > 0:
+			awards["most_hp_lost"] = hp_rank[0]
 
 	return {
 		"winners": survivors.slice(0, mini(3, survivors.size())),
@@ -256,10 +261,11 @@ func _award_category_points(players_to_score: Array[Dictionary], stat_name: Stri
 	)
 	var previous_value := -1
 	var previous_points := 0
-	for i in range(mini(3, ranked.size())):
+	for i in range(ranked.size()):
 		var current_value := int(ranked[i][stat_name])
-		var points := previous_points if i > 0 and current_value == previous_value else 3 - i
-		ranked[i]["score"] = int(ranked[i]["score"]) + points
+		var points := previous_points if i > 0 and current_value == previous_value else maxi(0, 3 - i)
+		if points > 0:
+			ranked[i]["score"] = int(ranked[i]["score"]) + points
 		previous_value = current_value
 		previous_points = points
 
