@@ -25,7 +25,6 @@ func hide_prompt() -> void:
 func interact(player: Node) -> void:
 	# This is a shared field guide, not a consumable pickup. Keep it in the
 	# world so every player can open it whenever they need the instructions.
-	player.is_picking_up = false
 	if player.is_multiplayer_authority() and page_layer == null:
 		player.play_game_sfx("paper")
 		_show_tutorial_page(player)
