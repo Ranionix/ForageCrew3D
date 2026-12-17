@@ -468,7 +468,13 @@ func _on_multiplayer_spawner_spawned(node: Node) -> void:
 
 
 func _on_peer_disconnected(peer_id: int) -> void:
-	var player = get_node_or_null(str(peer_id))
+	# MultiplayerSpawner owns remote-player despawning. Only the server may
+	# remove a spawned player; doing queue_free() on clients makes them send
+	# an unauthorized despawn and leaves stale replication cache references.
+	if not multiplayer.is_server():
+		return
+
+	var player := get_node_or_null(str(peer_id))
 	if player:
 		players.erase(player)
 		player.queue_free()
