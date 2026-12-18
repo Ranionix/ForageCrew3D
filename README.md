@@ -4,7 +4,9 @@ A 3D co-op island survival game made with **Godot 4.7**. Explore an island, coll
 
 > **Status: playable prototype in development.** The project currently includes online multiplayer testing through Steam. Gameplay systems and presentation are still being developed.
 
-![ForageCrew 3D screenshot](docs/screenshot.jpg)
+![ForageCrew 3D gameplay screenshot](docs/gameplay-screenshot.webp)
+
+*In-game screenshot from the current playable prototype.*
 
 ## About the game
 
