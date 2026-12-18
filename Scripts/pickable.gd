@@ -10,13 +10,19 @@ func _ready():
 
 func interact(player):
 	if is_being_picked_up:
+		player.is_picking_up = false
 		return
 	is_being_picked_up = true
 
 	var hold_point = player.find_child("HoldPoint", true, false)
 	if hold_point == null:
 		is_being_picked_up = false
+		player.is_picking_up = false
 		push_error("HoldPoint not found!")
+		return
+	if hold_point.get_child_count() > 0:
+		is_being_picked_up = false
+		player.is_picking_up = false
 		return
 
 	var body = $StaticBody3D
@@ -39,8 +45,9 @@ func interact(player):
 	position = Vector3.ZERO
 	rotation = Vector3.ZERO
 
+	player.is_picking_up = false
 	if player.is_multiplayer_authority():
-		player.drop_prompt.visible = true
+		player.update_held_item_prompt()
 
 func show_prompt():
 	if not is_being_picked_up:

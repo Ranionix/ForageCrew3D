@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://cia48glcp2cky"]
+
+[ext_resource type="Script" uid="uid://3pa8jwtro8n7" path="res://Scripts/winner_scene.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://8nh6k3jlhk1o" path="res://Scenes/map.tscn" id="2_4oxud"]
+[ext_resource type="Texture2D" uid="uid://dy78qtwysl24q" path="res://Assets/Sky_Day_BlueSky_Equirect.png" id="2_hj6pb"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_0y7bb"]
+panorama = ExtResource("2_hj6pb")
+
+[sub_resource type="Sky" id="Sky_wt8pv"]
+sky_material = SubResource("PanoramaSkyMaterial_0y7bb")
+
+[sub_resource type="Environment" id="Environment_ecak1"]
+background_mode = 2
+sky = SubResource("Sky_wt8pv")
+
+[node name="WinnerScene" type="Node3D" unique_id=1569961734]
+script = ExtResource("1")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=476519490]
+environment = SubResource("Environment_ecak1")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2020088532]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Map" parent="." unique_id=931694904 instance=ExtResource("2_4oxud")]
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=97546534]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1616587933]
+size = Vector2i(1152, 647)
+
+[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport" unique_id=858245646]
+transform = Transform3D(0.970271, 0.029535465, -0.24021237, -0.031873077, 0.9994748, -0.0058513135, 0.23991339, 0.013333678, 0.9707027, -42.358303, 101.9795, 88.195786)
+
+[node name="TopCharacterMarkers" type="Node3D" parent="." unique_id=752495887]
+
+[node name="First" type="Marker3D" parent="TopCharacterMarkers" unique_id=1538370364]
+transform = Transform3D(-0.9698629, -0.04040326, 0.2402788, 0, 0.9861554, 0.1658236, -0.24365205, 0.1608261, -0.9564354, -40.534042, 102.860504, 80.396545)
+
+[node name="Second" type="Marker3D" parent="TopCharacterMarkers" unique_id=1829301711]
+transform = Transform3D(-0.96986294, -0.06485666, 0.23486154, 0, 0.9639218, 0.2661856, -0.24365205, 0.25816345, -0.9348718, -45.769104, 101.8268, 81.328445)
+
+[node name="Third" type="Marker3D" parent="TopCharacterMarkers" unique_id=1559435873]
+transform = Transform3D(-0.96986294, -0.06485666, 0.23486154, 0, 0.9639218, 0.2661856, -0.24365205, 0.25816345, -0.9348718, -36.08731, 102.54865, 83.96627)
+
+[node name="Board" type="CanvasLayer" parent="." unique_id=665359260]
+
+[node name="WinnerBoard" type="HBoxContainer" parent="Board" unique_id=1838327288]
+custom_minimum_size = Vector2(0, 100)
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -288.0
+offset_bottom = -57.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_position = Vector2(-0.04, 0)
+theme_override_constants/separation = 21
+
+[node name="Panel" type="Panel" parent="Board/WinnerBoard" unique_id=899266346]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(15, 0)
+
+[node name="Panel2" type="Panel" parent="Board/WinnerBoard" unique_id=1678426786]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(15, 0)
+
+[node name="Panel3" type="Panel" parent="Board/WinnerBoard" unique_id=1626458507]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(15, 0)
+
+[node name="WinnerLabel" type="Label" parent="." unique_id=1337604887]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -37.0
+offset_right = 37.0
+offset_bottom = 23.0
+grow_horizontal = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 2.8)
+theme_override_font_sizes/font_size = 68
+text = "WINNERS"
+horizontal_alignment = 1

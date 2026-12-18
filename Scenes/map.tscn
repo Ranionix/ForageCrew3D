@@ -9,6 +9,8 @@
 [ext_resource type="Script" uid="uid://bxx2p3ek648ed" path="res://Scripts/flower_spawn_points.gd" id="7_6q3n4"]
 [ext_resource type="PackedScene" uid="uid://b446sm3hsy8vy" path="res://Scenes/flower_1.tscn" id="7_w7jjh"]
 [ext_resource type="PackedScene" uid="uid://c0iuvvbq2vx6g" path="res://Assets/Foliage/Flowers/Flower_4_Group.gltf" id="9_4c2oa"]
+[ext_resource type="Script" uid="uid://dgrihlecaed56" path="res://Scripts/tutorial_spawn_point.gd" id="10_olcgw"]
+[ext_resource type="PackedScene" uid="uid://drcxlg7rmv47m" path="res://Scenes/pickable_tutorial_paper.tscn" id="11_dlo4w"]
 
 [sub_resource type="Shader" id="Shader_ci6au"]
 code = "// NOTE: Shader automatically converted from Godot Engine 4.7.2.stable's StandardMaterial3D.
@@ -610,3 +612,14 @@ transform = Transform3D(0.22448991, 0.12254252, 0.4296365, -0.13218074, 0.477515
 
 [node name="Flower_4_Group19" parent="FlowerPack" unique_id=1203557239 instance=ExtResource("9_4c2oa")]
 transform = Transform3D(-0.37597698, 0.029161545, -0.3283151, 0.028656738, 0.4990455, 0.011509137, 0.32835954, -0.010162484, -0.37693053, 85.39904, 108.529495, -51.08525)
+
+[node name="TutorialSpawnPoint" type="Node3D" parent="." unique_id=1326775178]
+script = ExtResource("10_olcgw")
+tutorial_scene = ExtResource("11_dlo4w")
+
+[node name="Marker3D" type="Marker3D" parent="TutorialSpawnPoint" unique_id=1501916680]
+transform = Transform3D(0.4751306, -0.47218645, -0.74248964, 0, 0.84381944, -0.5366272, 0.8799153, 0.254968, 0.4009244, -113.66212, 100.04321, 23.444777)
+
+[node name="TutorialPaperSpawner" type="MultiplayerSpawner" parent="."]
+_spawnable_scenes = PackedStringArray("uid://drcxlg7rmv47m")
+spawn_path = NodePath("..")
