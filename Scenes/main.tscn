@@ -19,7 +19,7 @@ glow_enabled = true
 
 [node name="Level" type="Node3D" unique_id=887948926]
 script = ExtResource("1_kry3j")
-full_day_length_seconds = 30.0
+full_day_length_seconds = 400.0
 
 [node name="map" parent="." unique_id=1633611520 instance=ExtResource("2_8gbba")]
 
